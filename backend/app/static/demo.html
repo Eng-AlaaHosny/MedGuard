@@ -21,7 +21,7 @@
     --gray-50:  #f8fafc;
     --gray-100: #f1f5f9;
     --gray-200: #e2e8f0;
-    --gray-400: #94a3b8;
+    --gray-400: #64748b;
     --gray-600: #475569;
     --gray-800: #1e293b;
 
@@ -37,13 +37,195 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html { font-size: calc(18px * var(--text-scale, 1)); }
+
   body {
     font-family: 'DM Sans', sans-serif;
     background: var(--white);
     color: var(--gray-800);
     min-height: 100vh;
     overflow-x: hidden;
+    font-size: 1rem;
+    line-height: 1.55;
+    padding-bottom: 7.5rem; /* room for fixed disclaimer footer */
   }
+
+  .access-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .text-size-toggle {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .text-size-toggle button {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0 .85rem;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--gray-800);
+    cursor: pointer;
+  }
+  .text-size-toggle button:hover { background: var(--blue-50); }
+  .text-size-toggle span {
+    display: flex;
+    align-items: center;
+    padding: 0 .65rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    border-left: 1px solid var(--gray-200);
+    border-right: 1px solid var(--gray-200);
+  }
+
+  .health-banner {
+    flex: 1;
+    min-width: 200px;
+    border-radius: 10px;
+    padding: .65rem 1rem;
+    font-size: .88rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .health-banner.ready { background: #dcfce7; color: #14532d; border: 1.5px solid #86efac; }
+  .health-banner.loading { background: #fffbeb; color: #78350f; border: 1.5px solid #fde68a; }
+  .health-banner.error { background: #fef2f2; color: #7f1d1d; border: 1.5px solid #fecaca; }
+
+  .site-footer-persistent {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 40; /* below sticky nav (so tabs stay clickable) */
+    background: var(--blue-900);
+    color: #e2e8f0;
+    padding: .55rem 1rem;
+    font-size: .85rem;
+    line-height: 1.4;
+    text-align: center;
+    border-top: 2px solid var(--blue-600);
+    box-shadow: 0 -4px 24px rgba(10,22,40,.25);
+    max-height: 4.8rem;
+    overflow: hidden;
+  }
+  .site-footer-persistent strong { color: var(--white); }
+  @media (max-width: 640px) {
+    body { padding-bottom: 6.5rem; }
+    .site-footer-persistent { font-size: .85rem; padding: .45rem .75rem; }
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: 999px;
+    padding: .28rem .65rem;
+    font-size: .85rem;
+    font-weight: 700;
+    margin: .25rem .35rem .25rem 0;
+  }
+  .chip-allergy { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+  .chip-data-limited { background: #fff7ed; color: #9a3412; border: 1.5px solid #fed7aa; }
+  .chip-rule { font-weight: 600; font-size: .85rem; opacity: .9; }
+
+  .today-period { margin-bottom: 1.25rem; }
+  .today-period h3 {
+    font-size: 1rem;
+    color: var(--blue-700);
+    margin-bottom: .55rem;
+    font-weight: 700;
+  }
+  .about-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: .65rem;
+    margin: 1rem 0;
+  }
+  .about-metric {
+    background: var(--blue-50);
+    border: 1.5px solid var(--blue-100);
+    border-radius: 10px;
+    padding: .75rem;
+    text-align: center;
+  }
+  .about-metric .val { font-size: 1.15rem; font-weight: 700; color: var(--blue-700); }
+  .about-metric .lbl { font-size: .85rem; color: var(--gray-600); margin-top: .25rem; line-height: 1.35; }
+  .about-diagram {
+    font-family: ui-monospace, monospace;
+    font-size: .85rem;
+    line-height: 1.45;
+    background: var(--gray-50);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 1rem;
+    overflow-x: auto;
+    color: var(--gray-800);
+    margin-top: 1rem;
+  }
+  .demo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1rem;
+  }
+  .demo-toolbar button {
+    min-height: 48px;
+    padding: .65rem 1rem;
+  }
+  .result-chips { margin-top: .5rem; }
+  .guidance-block {
+    background: var(--blue-50);
+    border: 1.5px solid var(--blue-100);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .why-block {
+    background: var(--gray-50);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  #analyze-progress {
+    font-size: .88rem;
+    color: var(--gray-600);
+    text-align: center;
+    margin-top: .65rem;
+    min-height: 1.25rem;
+  }
+
+
+  /* ── Evidence tab ───────────────────────────────── */
+  .ev-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:.5rem 0 1rem; }
+  .ev-table th { text-align:left; background:var(--blue-50); color:var(--blue-800); padding:.55rem .65rem; border-bottom:2px solid var(--blue-100); }
+  .ev-table td { padding:.55rem .65rem; border-bottom:1px solid var(--gray-200); vertical-align:top; }
+  .ev-scroll { overflow-x:auto; }
+  .ev-bar-row { display:grid; grid-template-columns: 9rem 1fr; gap:.6rem; align-items:center; margin:.35rem 0; font-size:.88rem; }
+  .ev-bar { height:1.1rem; border-radius:6px; background:var(--gray-100); overflow:hidden; position:relative; }
+  .ev-bar > i { display:block; height:100%; border-radius:6px; }
+  .ev-bar b { position:absolute; right:.4rem; top:0; font-size: .85rem; line-height:1.1rem; color:var(--gray-800); }
+  .ev-old { background:#cbd5e1; } .ev-new { background:var(--blue-500); }
+  .ev-tag { display:inline-block; border-radius:999px; padding:.15rem .6rem; font-size: .85rem; font-weight:700; white-space:nowrap; }
+  .ev-done { background:#dcfce7; color:#14532d; } .ev-part { background:#fef3c7; color:#78350f; }
+  .ev-no { background:#fee2e2; color:#7f1d1d; } .ev-plan { background:#e0e7ff; color:#312e81; }
+  .ev-note { background:var(--gray-50); border:1.5px solid var(--gray-200); border-radius:10px; padding:.85rem 1rem; font-size:.92rem; color:var(--gray-600); margin:.75rem 0; }
+  .ev-cm { border-collapse:collapse; font-size: .85rem; margin:.4rem 0 1rem; }
+  .ev-cm th, .ev-cm td { border:1px solid var(--gray-200); padding:.35rem .45rem; text-align:center; min-width:2.4rem; }
+  .ev-cm th { background:var(--blue-50); color:var(--blue-800); font-weight:700; }
+  .ev-cm td.rowh { text-align:left; background:var(--gray-50); font-weight:600; white-space:nowrap; }
+  .ev-cm td.diag { background:#dbeafe; font-weight:700; }
+  .pair-matrix .cell.na { background:#f1f5f9; color:#64748b; border:1.5px dashed #cbd5e1; }
 
   /* ── Header ─────────────────────────────────────── */
   header {
@@ -77,7 +259,7 @@
     border: 1px solid rgba(255,255,255,.18);
     border-radius: 999px;
     padding: .35rem 1rem;
-    font-size: .75rem;
+    font-size: .85rem;
     font-weight: 600;
     letter-spacing: .08em;
     color: var(--blue-300);
@@ -106,14 +288,225 @@
 
   /* ── Layout ─────────────────────────────────────── */
   main {
-    max-width: 860px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 2.5rem 1.5rem 5rem;
+    padding: 1.75rem 1.5rem 8rem; /* clear fixed footer */
   }
 
+  .site-top {
+    background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+    padding: .85rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    box-shadow: 0 4px 20px rgba(10,22,40,.2);
+  }
+  .site-top-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  .brand-link {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -.02em;
+  }
+  .brand-link:hover { color: var(--blue-300); }
+
+  .home-hero {
+    text-align: center;
+    padding: 2rem 0 1.5rem;
+  }
+  .home-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.25rem, 6vw, 3.4rem);
+    color: var(--blue-900);
+    margin-bottom: .65rem;
+    line-height: 1.08;
+  }
+  .home-hero .lead {
+    font-size: 1.05rem;
+    color: var(--gray-600);
+    max-width: 36rem;
+    margin: 0 auto 1.5rem;
+    line-height: 1.6;
+  }
+  .home-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .btn-primary, .btn-secondary {
+    min-height: 48px;
+    padding: .75rem 1.35rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity .2s, transform .15s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(37,99,235,.3);
+  }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--blue-700);
+    border: 1.5px solid var(--blue-300);
+  }
+  .btn-primary:hover, .btn-secondary:hover { opacity: .92; transform: translateY(-1px); }
+  .fact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: .75rem;
+    margin-bottom: 2rem;
+  }
+  .fact-card {
+    background: var(--blue-50);
+    border: 1.5px solid var(--blue-100);
+    border-radius: 12px;
+    padding: 1.1rem;
+    text-align: left;
+  }
+  .fact-card strong { display: block; color: var(--blue-800); font-size: .95rem; margin-bottom: .35rem; }
+  .fact-card span { font-size: .88rem; color: var(--gray-600); line-height: 1.5; }
+  .how-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .5rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 640px) { .how-strip { grid-template-columns: 1fr 1fr; } }
+  .how-step {
+    background: var(--gray-50);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    padding: .85rem;
+    font-size: .85rem;
+    text-align: center;
+  }
+  .how-step .num {
+    display: block;
+    font-weight: 700;
+    color: var(--blue-600);
+    margin-bottom: .25rem;
+  }
+
+  .progress-ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    background: var(--blue-50);
+    border: 1.5px solid var(--blue-100);
+    border-radius: 14px;
+    flex-wrap: wrap;
+  }
+  .progress-ring-wrap svg { flex-shrink: 0; }
+  .progress-ring-label { font-size: 1.05rem; font-weight: 600; color: var(--blue-800); }
+  .progress-ring-sub { font-size: .88rem; color: var(--gray-600); margin-top: .25rem; }
+
+  .pair-matrix-wrap { margin: 1.25rem 0; overflow-x: auto; }
+  .pair-matrix-wrap h3 {
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    margin-bottom: .75rem;
+  }
+  .pair-matrix {
+    display: inline-grid;
+    gap: 3px;
+    min-width: min-content;
+  }
+  .pair-matrix .cell {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: default;
+    border: 1px solid rgba(0,0,0,.06);
+  }
+  .pair-matrix .cell.header {
+    background: transparent;
+    border: none;
+    font-size: .85rem;
+    color: var(--gray-600);
+    font-weight: 600;
+    width: auto;
+    min-width: 2.75rem;
+    padding: 0 .15rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    height: 4.5rem;
+  }
+  .pair-matrix .cell.corner { border: none; background: transparent; }
+  .pair-matrix .cell.diag { background: var(--gray-100); color: var(--gray-400); }
+  .pair-matrix .cell.safe { background: #bbf7d0; color: #14532d; }
+  .pair-matrix .cell.caution { background: #fde68a; color: #78350f; }
+  .pair-matrix .cell.warning { background: #fed7aa; color: #7c2d12; }
+  .pair-matrix .cell.danger { background: #fecaca; color: #7f1d1d; }
+
+  .pipeline-visual {
+    background: var(--gray-50);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    overflow-x: auto;
+  }
+  .pipeline-visual svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .signals-panel {
+    border: 1.5px solid var(--blue-100);
+    background: var(--blue-50);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .signals-panel h3 { font-size: 1rem; color: var(--blue-800); margin-bottom: .65rem; }
+
+  .kg-explorer-wrap { margin-top: 1rem; }
+  .kg-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: .65rem;
+    align-items: end;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 560px) { .kg-form-row { grid-template-columns: 1fr; } }
+  .kg-svg-host {
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    background: var(--white);
+    min-height: 280px;
+    padding: .5rem;
+  }
+  .kg-detail {
+    margin-top: .75rem;
+    font-size: .88rem;
+    color: var(--gray-600);
+    min-height: 2.5rem;
+  }
   /* ── Section titles ─────────────────────────────── */
   .section-label {
-    font-size: .7rem;
+    font-size: .85rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -209,7 +602,7 @@
   }
   .autocomplete-item .pill-cat {
     margin-left: auto;
-    font-size: .68rem;
+    font-size: .85rem;
     font-weight: 600;
     background: var(--blue-100);
     color: var(--blue-700);
@@ -220,6 +613,7 @@
   /* ── Analyze button ─────────────────────────────── */
   #analyze-btn {
     width: 100%;
+    min-height: 48px;
     padding: .9rem;
     background: linear-gradient(135deg, var(--blue-600), var(--blue-500));
     color: var(--white);
@@ -255,7 +649,7 @@
 
   /* ── LLM assistant (Anthropic) ───────────────────── */
   .assistant-status {
-    font-size: .8rem;
+    font-size: .85rem;
     color: var(--gray-600);
     margin-bottom: .85rem;
     line-height: 1.55;
@@ -285,6 +679,7 @@
   }
   #assistant-send, #assistant-clear {
     flex: 1;
+    min-height: 48px;
     padding: .75rem;
     font-family: 'DM Sans', sans-serif;
     font-size: .92rem;
@@ -322,7 +717,7 @@
   .assistant-reply.muted { color: var(--gray-400); font-style: italic; }
 
   .assistant-examples-label {
-    font-size: .65rem;
+    font-size: .85rem;
     font-weight: 600;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -341,7 +736,7 @@
     border-radius: 999px;
     padding: .32rem .78rem;
     font-family: 'DM Sans', sans-serif;
-    font-size: .76rem;
+    font-size: .85rem;
     color: var(--gray-700);
     cursor: pointer;
     font-weight: 500;
@@ -368,7 +763,7 @@
     border-radius: 8px;
     padding: .5rem .75rem;
     font-family: 'DM Sans', sans-serif;
-    font-size: .82rem;
+    font-size: .85rem;
     font-weight: 500;
     color: var(--gray-600);
     cursor: pointer;
@@ -440,7 +835,7 @@
     box-shadow: 0 2px 12px rgba(0,0,0,.04);
   }
   .info-card h3 {
-    font-size: .72rem;
+    font-size: .85rem;
     font-weight: 600;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -483,13 +878,13 @@
     color: var(--blue-800);
     border-radius: 6px;
     padding: .28rem .65rem;
-    font-size: .83rem;
+    font-size: .85rem;
     font-weight: 600;
   }
 
   /* Confidence bars */
   .conf-bar-wrap { margin-bottom: .55rem; }
-  .conf-bar-top { display:flex; justify-content:space-between; font-size:.8rem; color:var(--gray-600); margin-bottom:.25rem; }
+  .conf-bar-top { display:flex; justify-content:space-between; font-size: .85rem; color:var(--gray-600); margin-bottom:.25rem; }
   .conf-bar-top span:last-child { font-weight:600; color:var(--gray-800); }
   .conf-bar-bg { height:6px; background:var(--gray-100); border-radius:99px; overflow:hidden; }
   .conf-bar-fill { height:100%; background:linear-gradient(90deg,var(--blue-400),var(--blue-600)); border-radius:99px; transition:width .6s cubic-bezier(.22,1,.36,1); }
@@ -505,6 +900,83 @@
     margin-top: .5rem;
     border-left: 3px solid var(--blue-300);
   }
+
+  /* Clarity / explainability */
+  .explain-card {
+    background: var(--gray-50);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .explain-card .section-label { margin-bottom: .55rem; }
+  .explain-line {
+    font-size: .88rem;
+    color: var(--gray-800);
+    line-height: 1.55;
+    margin-bottom: .35rem;
+  }
+  .explain-line:last-child { margin-bottom: 0; }
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .65rem 1rem;
+    margin-top: .65rem;
+  }
+  @media(max-width:560px){ .coverage-grid { grid-template-columns: 1fr; } }
+  .coverage-drug {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: .65rem .75rem;
+  }
+  .coverage-drug strong {
+    display: block;
+    font-size: .86rem;
+    color: var(--blue-700);
+    margin-bottom: .35rem;
+  }
+  .cov-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    font-size: .85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: .2rem .45rem;
+    margin: .15rem .2rem .15rem 0;
+  }
+  .cov-yes { background: #dcfce7; color: #166534; }
+  .cov-no  { background: #f1f5f9; color: #64748b; }
+  .tech-details {
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    background: var(--white);
+    margin-bottom: 0;
+  }
+  .tech-details > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1rem 1.25rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--blue-600);
+    user-select: none;
+  }
+  .tech-details > summary::-webkit-details-marker { display: none; }
+  .tech-details > summary::after {
+    content: 'Show';
+    float: right;
+    font-size: .85rem;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 500;
+    color: var(--gray-400);
+  }
+  .tech-details[open] > summary::after { content: 'Hide'; }
+  .tech-details-body { padding: 0 1.25rem 1.25rem; }
 
   /* Error state */
   .error-box {
@@ -523,25 +995,484 @@
   .footer-note {
     margin-top: 3rem;
     text-align: center;
-    font-size: .78rem;
+    font-size: .85rem;
     color: var(--gray-400);
     line-height: 1.6;
   }
   .footer-note strong { color: var(--gray-600); }
 
+  /* ── Same-page patient space ─────────────────────── */
+  .mode-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 0 auto 1.5rem;
+    max-width: 100%;
+  }
+  .mode-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: min(100%, 16rem);
+  }
+  .mode-nav-label {
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    padding-left: .35rem;
+  }
+  .mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    border-radius: 999px;
+    padding: .3rem;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .mode-tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--gray-600);
+    padding: .55rem 1rem;
+    min-height: 48px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .88rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mode-tabs button.active {
+    background: var(--blue-700);
+    color: var(--white);
+  }
+  .mode-tabs button:focus-visible,
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .patient-mini-btn:focus-visible,
+  .patient-row-actions button:focus-visible,
+  .text-size-toggle button:focus-visible,
+  #analyze-btn:focus-visible,
+  #assistant-send:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--blue-500);
+    outline-offset: 2px;
+  }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+  .patient-disclaimer {
+    background: var(--blue-50);
+    border-left: 3px solid var(--blue-500);
+    border-radius: 0 12px 12px 0;
+    padding: .85rem 1rem;
+    margin-bottom: 1rem;
+    font-size: .88rem;
+    color: var(--blue-800);
+    line-height: 1.55;
+  }
+  .patient-form-grid {
+    display: grid;
+    gap: .75rem;
+    margin-top: .5rem;
+  }
+  .patient-form-grid label {
+    display: grid;
+    gap: .3rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--gray-600);
+  }
+  .patient-form-grid input {
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    padding: .7rem .85rem;
+    font: inherit;
+  }
+  .patient-form-grid input:focus {
+    outline: none;
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  }
+  .patient-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+  }
+  .patient-hint {
+    font-size: .85rem;
+    color: var(--gray-600);
+  }
+  .patient-med {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .75rem;
+    align-items: start;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    padding: .9rem 1rem;
+    margin-bottom: .65rem;
+    background: var(--gray-50);
+  }
+  .patient-med.paused { opacity: .7; }
+  .patient-med h3 {
+    margin: 0 0 .2rem;
+    font-size: 1rem;
+    color: var(--gray-800);
+  }
+  .patient-med-meta {
+    font-size: .85rem;
+    color: var(--gray-400);
+  }
+  .patient-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: .45rem;
+  }
+  .patient-time-chip {
+    background: var(--blue-100);
+    color: var(--blue-700);
+    border-radius: 999px;
+    padding: .15rem .55rem;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+  .patient-row-actions {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+  .patient-row-actions button,
+  .patient-mini-btn {
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    border-radius: 10px;
+    padding: .4rem .7rem;
+    min-height: 48px;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--gray-800);
+  }
+  .patient-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: .75rem;
+  }
+  .patient-food-select {
+    margin-top: .45rem;
+    width: 100%;
+    max-width: 220px;
+    min-height: 48px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    padding: .5rem .65rem;
+    font: inherit;
+    background: var(--white);
+  }
+  .patient-row-actions button.danger {
+    color: #9f1239;
+    border-color: #fecdd3;
+    background: #fff1f2;
+  }
+  .patient-conflict {
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    padding: .9rem 1rem;
+    margin-top: .65rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .65rem 1rem;
+    align-items: start;
+  }
+  .patient-conflict .sev-icon { grid-row: 1 / span 2; }
+  .patient-conflict .patient-conflict-body { grid-column: 2; }
+  .patient-conflict.danger { background: var(--danger-bg); border-color: #fecaca; }
+  .patient-conflict.warning { background: var(--warning-bg); border-color: #fed7aa; }
+  .patient-conflict.caution { background: var(--caution-bg); border-color: #fde68a; }
+  .patient-conflict.safe { background: var(--safe-bg); border-color: #bbf7d0; }
+  .patient-conflict h3 { margin: .25rem 0 .4rem; font-size: .98rem; }
+  .patient-conflict p { margin: .35rem 0; font-size: .88rem; color: var(--gray-800); line-height: 1.5; }
+  .patient-pending-actions {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    align-items: center;
+    padding: .65rem .75rem;
+    margin: .5rem 0 .85rem;
+    background: rgba(248, 250, 252, .96);
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+  }
+  .drug-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: stretch;
+  }
+  .drug-input-row .drug-tags-box { flex: 1 1 14rem; }
+  #add-drug-btn {
+    min-height: 48px;
+    min-width: 4.5rem;
+    padding: 0 1rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--blue-600);
+    background: var(--blue-50);
+    color: var(--blue-800);
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .form-msg {
+    min-height: 1.25rem;
+    color: #9f1239;
+    font-weight: 600;
+    margin: .35rem 0 .5rem;
+  }
+  .form-msg:empty { margin: 0; min-height: 0; }
+  .patient-danger-zone {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1.5px dashed #fecaca;
+    border-radius: 12px;
+    background: #fffafa;
+  }
+  .patient-danger-zone .section-label { color: #9f1239; }
+  .patient-today-row {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr auto;
+    gap: .75rem;
+    align-items: center;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    padding: .75rem .9rem;
+    margin-bottom: .55rem;
+  }
+  .patient-today-row .t { font-weight: 700; color: var(--blue-700); font-variant-numeric: tabular-nums; }
+  .patient-today-row.done { opacity: .72; }
+  .patient-empty {
+    color: var(--gray-400);
+    font-size: .92rem;
+    padding: .5rem 0;
+  }
+  @media (max-width: 560px) {
+    .patient-med, .patient-today-row { grid-template-columns: 1fr; }
+    .patient-row-actions { flex-direction: row; flex-wrap: wrap; }
+  }
+
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo-pill"><span class="dot"></span> MedGuard AI</div>
-  <h1>Drug Interaction <span>Detection</span></h1>
-  <p>Enter two or more medications to detect interactions, classify severity, and identify named drug entities using Bio_ClinicalBERT multi-task learning.</p>
-</header>
+<div class="site-top">
+  <div class="site-top-inner">
+    <a href="#" class="brand-link" id="brand-home" aria-label="MedGuard home">MedGuard</a>
+    <span style="font-size:.78rem;color:rgba(255,255,255,.55)">Academic DDI demo</span>
+  </div>
+</div>
 
 <main>
 
-  
+  <div class="access-bar">
+    <div id="health-banner" class="health-banner loading" role="status" aria-live="polite">Checking server…</div>
+    <div class="text-size-toggle" role="group" aria-label="Text size">
+      <button type="button" id="text-size-down" title="Smaller text" aria-label="Smaller text">A−</button>
+      <span id="text-size-label" aria-live="polite">100%</span>
+      <button type="button" id="text-size-up" title="Larger text" aria-label="Larger text">A+</button>
+    </div>
+  </div>
+
+  <nav class="mode-nav" aria-label="MedGuard sections">
+    <div class="mode-nav-group">
+      <span class="mode-nav-label">Use</span>
+      <div class="mode-tabs" role="tablist" aria-label="Use MedGuard">
+        <button type="button" role="tab" aria-selected="true" aria-controls="mode-home" class="active" data-mode="home" id="tab-home">Home</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="mode-patient" data-mode="patient" id="tab-patient">My medications</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="mode-check" data-mode="check" id="tab-check">Check interactions</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="mode-today" data-mode="today" id="tab-today">Today</button>
+      </div>
+    </div>
+    <div class="mode-nav-group">
+      <span class="mode-nav-label">Learn</span>
+      <div class="mode-tabs" role="tablist" aria-label="Learn about MedGuard">
+        <button type="button" role="tab" aria-selected="false" aria-controls="mode-pipeline" data-mode="pipeline" id="tab-pipeline">How it works</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="mode-graph" data-mode="graph" id="tab-graph">Knowledge graph</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="mode-evidence" data-mode="evidence" id="tab-evidence">Evidence</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="mode-about" data-mode="about" id="tab-about">About</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mode-home" class="mode-panel active" role="tabpanel" aria-labelledby="tab-home">
+    <div class="home-hero">
+      <h1>MedGuard</h1>
+      <p class="lead">Check medication combinations with a clinical AI model — locally, privately.</p>
+      <div class="home-cta-row">
+        <button type="button" class="btn-primary" id="cta-patient">Check my medications</button>
+        <button type="button" class="btn-secondary" id="cta-check">Check interactions</button>
+      </div>
+    </div>
+    <div class="fact-cards">
+      <div class="fact-card"><strong>~4,500 drugs</strong><span>in the knowledge graph</span></div>
+      <div class="fact-card"><strong>Three AI tasks</strong><span>NER · interaction · severity</span></div>
+      <div class="fact-card"><strong>Runs locally</strong><span>your list stays in the browser</span></div>
+    </div>
+    <p class="patient-hint" style="text-align:center;margin:-.25rem 0 1rem">Privacy note: the optional chat assistant sends the text you type to an external AI service. The interaction checks do not.</p>
+    <div class="input-card">
+      <div class="section-label">How it works</div>
+      <div class="how-strip">
+        <div class="how-step"><span class="num">1</span>Enter drugs</div>
+        <div class="how-step"><span class="num">2</span>AI reads them</div>
+        <div class="how-step"><span class="num">3</span>Risk level</div>
+        <div class="how-step"><span class="num">4</span>What to do</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mode-patient" class="mode-panel" role="tabpanel" aria-labelledby="tab-patient">
+    <div class="demo-toolbar">
+      <button type="button" id="load-demo-btn" class="patient-mini-btn" style="background:var(--blue-600);color:#fff;border-color:var(--blue-600)">Load demo patient</button>
+    </div>
+    <div class="input-card" style="margin-bottom:1rem">
+      <div class="section-label">Your profile (optional, saved on this device)</div>
+      <div class="patient-profile-grid patient-form-grid">
+        <label>Age (years)
+          <input id="profile-age" type="number" min="0" max="130" placeholder="e.g. 72" autocomplete="off" />
+        </label>
+        <label>Conditions (free text)
+          <input id="profile-conditions" type="text" placeholder="e.g. atrial fibrillation" autocomplete="off" />
+        </label>
+        <label>Allergies (comma-separated)
+          <input id="profile-allergies" type="text" placeholder="e.g. penicillin, sulfa" autocomplete="off" />
+        </label>
+      </div>
+      <p class="patient-hint" style="margin-top:.5rem">Allergy names are compared to medicine names with a simple rule — not the AI model.</p>
+      <div id="profile-form-msg" class="patient-hint form-msg" role="alert"></div>
+    </div>
+    <div id="allergy-banner" style="margin-bottom:1rem"></div>
+    <div class="patient-disclaimer">
+      Academic demonstration only — not medical advice and not for clinical use.
+      Dose times are what you enter; MedGuard does not invent a clinical schedule.
+      Always confirm with a clinician or pharmacist.
+    </div>
+
+    <div class="input-card">
+      <div class="section-label">Your medication list</div>
+      <p class="patient-hint" id="patient-count" style="margin:.35rem 0 1rem">0 active · limit 12</p>
+      <div id="patient-list"><div class="patient-empty">No medications yet. Add one below.</div></div>
+    </div>
+
+    <div class="input-card" style="margin-top:1rem">
+      <div class="section-label">Add a medication</div>
+      <p class="patient-hint" style="margin:.35rem 0 .75rem">MedGuard will check the new name against every active medicine on your list.</p>
+      <div class="patient-form-grid">
+        <label>Medication name
+          <input id="patient-name" type="text" placeholder="e.g. Warfarin" autocomplete="off" />
+        </label>
+        <label>Note (optional)
+          <input id="patient-note" type="text" placeholder="e.g. evening dose" autocomplete="off" />
+        </label>
+        <label>Times (HH:MM, comma-separated)
+          <input id="patient-times" type="text" value="08:00, 20:00" placeholder="08:00, 20:00" autocomplete="off" />
+        </label>
+        <label>Food note (optional — your note only)
+          <select id="patient-food" class="patient-food-select">
+            <option value="">— no note —</option>
+            <option value="with food">with food</option>
+            <option value="empty stomach">empty stomach</option>
+          </select>
+        </label>
+        <div class="patient-actions">
+          <button type="button" id="patient-check-btn" class="patient-mini-btn" style="background:var(--blue-600);color:#fff;border-color:var(--blue-600);padding:.65rem 1rem">
+            Check conflicts, then save
+          </button>
+          <span class="patient-hint" id="patient-progress"></span>
+        </div>
+      </div>
+      <div id="patient-form-msg" class="patient-hint form-msg" role="alert"></div>
+      <div id="patient-pending" style="margin-top:1rem"></div>
+    </div>
+    <div class="patient-danger-zone">
+      <div class="section-label">Clear saved data</div>
+      <p class="patient-hint" style="margin:.35rem 0 .75rem">Removes medications and today’s checklist stored in this browser. Profile fields are kept.</p>
+      <button type="button" id="reset-demo-btn" class="patient-mini-btn" style="color:#9f1239;border-color:#fecdd3;background:#fff1f2">Delete all saved data on this device</button>
+      <div id="reset-form-msg" class="patient-hint form-msg" role="alert"></div>
+    </div>
+  </div>
+
+  <div id="mode-today" class="mode-panel" role="tabpanel" aria-labelledby="tab-today">
+    <div class="patient-disclaimer">
+      In-app checklist only (not phone push notifications). Keep this page open if you want to track today’s doses here.
+    </div>
+    <div class="input-card">
+      <div class="section-label">Today’s doses</div>
+      <p class="patient-hint" id="today-date-label" style="margin:.35rem 0 1rem"></p>
+      <div id="today-progress-ring" class="progress-ring-wrap" aria-live="polite"></div>
+      <div id="today-list"><div class="patient-empty">No active medicines with times yet.</div></div>
+    </div>
+  </div>
+
+  <div id="mode-pipeline" class="mode-panel" role="tabpanel" aria-labelledby="tab-pipeline">
+    <div class="input-card">
+      <div class="section-label">Engineering pipeline</div>
+      <div class="pipeline-visual" aria-hidden="false">
+        <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MedGuard pipeline from text to heads">
+          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2563eb"/></marker></defs>
+          <rect x="10" y="85" width="90" height="50" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="55" y="115" text-anchor="middle" font-size="12" fill="#0f2147">Text</text>
+          <line x1="100" y1="110" x2="130" y2="110" stroke="#2563eb" marker-end="url(#arr)"/>
+          <rect x="130" y="70" width="130" height="80" rx="8" fill="#eff6ff" stroke="#1e4d9b" stroke-width="2"/><text x="195" y="105" text-anchor="middle" font-size="11" fill="#0f2147">Bio_Clinical</text><text x="195" y="122" text-anchor="middle" font-size="11" fill="#0f2147">BERT</text>
+          <line x1="260" y1="95" x2="295" y2="55" stroke="#2563eb" marker-end="url(#arr)"/>
+          <line x1="260" y1="125" x2="295" y2="165" stroke="#2563eb" marker-end="url(#arr)"/>
+          <rect x="295" y="25" width="110" height="50" rx="8" fill="#f0fdf4" stroke="#16a34a"/><text x="350" y="55" text-anchor="middle" font-size="10" fill="#14532d">DrugBank KG</text>
+          <rect x="295" y="145" width="110" height="50" rx="8" fill="#fff7ed" stroke="#d97706"/><text x="350" y="168" text-anchor="middle" font-size="10" fill="#78350f">Lipinski</text>
+          <line x1="405" y1="50" x2="440" y2="90" stroke="#2563eb" marker-end="url(#arr)"/>
+          <line x1="405" y1="170" x2="440" y2="130" stroke="#2563eb" marker-end="url(#arr)"/>
+          <line x1="260" y1="110" x2="440" y2="110" stroke="#2563eb" marker-end="url(#arr)"/>
+          <rect x="440" y="55" width="250" height="110" rx="10" fill="#f8fafc" stroke="#64748b" stroke-dasharray="4 2"/>
+          <text x="565" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#1e4d9b">Three heads</text>
+          <rect x="455" y="98" width="65" height="52" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="487" y="128" text-anchor="middle" font-size="10">NER</text>
+          <rect x="532" y="98" width="72" height="52" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="568" y="128" text-anchor="middle" font-size="9">Interaction</text>
+          <rect x="616" y="98" width="62" height="52" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="647" y="128" text-anchor="middle" font-size="10">Severity</text>
+        </svg>
+      </div>
+      <p class="patient-hint" style="margin-bottom:1rem">Template inference text means drug identity, KG embeddings, and Lipinski features usually matter more than free clinical wording.</p>
+      <div class="signals-panel">
+        <h3>Which signals were used</h3>
+        <div id="pipeline-signals-content"><p class="patient-hint">Run a check on the <strong>Check interactions</strong> tab first; the last analyzed pair will appear here.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mode-graph" class="mode-panel" role="tabpanel" aria-labelledby="tab-graph">
+    <div class="input-card kg-explorer-wrap">
+      <div class="section-label">Knowledge graph</div>
+      <p class="patient-hint" style="margin-bottom:.75rem">DrugBank neighbours from the local knowledge graph (academic demo).</p>
+      <div class="kg-form-row patient-form-grid">
+        <label>Drug A<input id="kg-drug-a" type="text" placeholder="e.g. Warfarin" autocomplete="off" /></label>
+        <label>Drug B<input id="kg-drug-b" type="text" placeholder="e.g. Aspirin" autocomplete="off" /></label>
+        <button type="button" id="kg-load-btn" class="btn-primary" style="min-width:9rem">Load subgraph</button>
+      </div>
+      <p id="kg-error" class="patient-hint" style="color:#9f1239;min-height:1.25rem" role="alert"></p>
+      <div id="kg-svg-host" class="kg-svg-host" aria-label="Subgraph visualization"></div>
+      <div id="kg-detail" class="kg-detail"></div>
+    </div>
+  </div>
+
+  <div id="mode-check" class="mode-panel" role="tabpanel" aria-labelledby="tab-check">
   <div class="quick-section">
     <div class="section-label">Common medications — click to add</div>
     <div class="quick-grid" id="quick-grid"></div>
@@ -552,23 +1483,31 @@
     <div class="section-label" style="margin-bottom:0.5rem">Enter medication names</div>
 
     <div class="autocomplete-wrap">
-      <div class="drug-tags-box" id="tags-box">
-        <input id="drug-input" type="text" placeholder="Type a drug name and press Enter…" autocomplete="off" />
+      <div class="drug-input-row">
+        <div class="drug-tags-box" id="tags-box">
+          <input id="drug-input" type="text" placeholder="Type a drug name, then Add or press Enter…" autocomplete="off" />
+        </div>
+        <button type="button" id="add-drug-btn" aria-label="Add medication">Add</button>
       </div>
       <div class="autocomplete-list" id="autocomplete-list"></div>
     </div>
+    <div id="check-form-msg" class="patient-hint form-msg" role="alert"></div>
 
     <button id="analyze-btn" disabled>
       <span class="btn-text">Analyze Interactions</span>
       <div class="spinner"></div>
     </button>
+    <p id="analyze-progress" aria-live="polite"></p>
+    <div style="margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem">
+      <button type="button" id="print-summary-btn" class="patient-mini-btn" style="display:none">Print / export summary for pharmacist</button>
+    </div>
   </div>
 
   
   <div id="results"></div>
 
   
-  <div class="input-card" style="margin-top:2rem">
+  <div class="input-card" style="margin-top:2rem" id="assistant-card">
     <div class="section-label" style="margin-bottom:0.35rem">LLM assistant (Anthropic)</div>
     <p class="assistant-status" id="assistant-status">Checking configuration…</p>
     <div class="assistant-examples-label">Try an example — click to insert (then Send)</div>
@@ -590,13 +1529,177 @@
     </div>
     <div id="assistant-reply" class="assistant-reply muted">Reply appears here. Drug-interaction questions invoke MedGuard on the server as a tool; the model must stay consistent with that JSON.</div>
   </div>
+  </div><!-- /mode-check -->
 
-  <div class="footer-note">
-    <strong>MedGuard</strong> uses Bio_ClinicalBERT with multi-task learning (NER · DDI Classification · Severity Prediction) enriched by DrugBank Knowledge Graph embeddings.<br>
-    For academic demonstration only — not for clinical use.
+  <div id="mode-about" class="mode-panel" role="tabpanel" aria-labelledby="tab-about">
+    <div class="input-card">
+      <div class="section-label">Model card</div>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:.5rem;color:var(--blue-800)">MedGuard (demo build)</h2>
+      <p style="font-size:.95rem;color:var(--gray-600);line-height:1.6;margin-bottom:.5rem">SE 4004 Capstone II · Alaa Hosny (220717702). Live validation metrics from the defense-week evaluation snapshot. Numbers describe model behaviour on held-out data — not your personal risk.</p>
+      <div class="about-metrics">
+        <div class="about-metric"><div class="val">0.5098</div><div class="lbl">Interaction macro-F1<br>(pair-disjoint · CI 0.48–0.54)</div></div>
+        <div class="about-metric"><div class="val">0.4421</div><div class="lbl">Severity macro-F1<br>(n=260 · CI 0.39–0.50)</div></div>
+        <div class="about-metric"><div class="val">0.50</div><div class="lbl">Danger-class recall</div></div>
+        <div class="about-metric"><div class="val">0.25s</div><div class="lbl">Dual-forward latency<br>(under 500&nbsp;ms target)</div></div>
+      </div>
+      <p class="patient-hint"><strong>Metric source:</strong> all headline F1 / recall / latency figures above come from the pair-disjoint defense-week run in <code>backend/app/reports/defense_eval.json</code> (live span-trained checkpoints).</p>
+      <p id="health-metrics-note" class="patient-hint">Proposal target ~80–85% F1 was <strong>not met</strong>. Pair-disjoint evaluation is stricter; this is a multi-task end-to-end system, not a SemEval leaderboard entry. Server status is in the banner above.</p>
+      <h3 style="margin:1.25rem 0 .5rem;font-size:1rem;color:var(--gray-800)">Known limitations</h3>
+      <ul style="margin-left:1.25rem;font-size:.95rem;color:var(--gray-600);line-height:1.65">
+        <li>~23% DDInter label coverage in training — many real pairs are unseen.</li>
+        <li>Severity measured on 260 pair-disjoint pairs — bootstrap intervals are wide.</li>
+        <li>Demo uses a template sentence; predictions lean on drug identity + KG + Lipinski more than free clinical text.</li>
+        <li>INT8 and one-BERT-forward serving failed quality gates; live demo stays two FP32 forwards.</li>
+        <li>Not validated for clinical decision support or patient-facing care.</li>
+      </ul>
+      <div class="patient-disclaimer" style="margin-top:1.25rem">
+        <strong>Disclaimer:</strong> This tool predicts possible interactions from text and structured features. It can miss interactions, over-predict, or disagree with DrugBank. Always confirm medicines with a licensed clinician or pharmacist. In an emergency, call local emergency services.
+      </div>
+      <h3 style="margin:1.25rem 0 .5rem;font-size:1rem;color:var(--gray-800)">How it was built (overview)</h3>
+      <pre class="about-diagram" aria-label="Architecture diagram">Drug names + sentence text
+        │
+        ▼
+┌───────────────────┐     ┌─────────────────┐
+│ Bio_ClinicalBERT  │────▶│ Multi-task heads │
+│ token/CLS reps    │     │ DDI + severity   │
+└─────────┬─────────┘     └────────┬─────────┘
+          │                        │
+   ┌──────┴──────┐                 ▼
+   │ DrugBank KG │           Plain-language
+   │ embeddings  │           reason + guidance
+   └──────┬──────┘
+   ┌──────┴──────┐
+   │ Lipinski /  │
+   │ chem feats  │
+   └─────────────┘
+          │
+          ▼
+   FastAPI  /api/analyze  →  this demo UI</pre>
+    </div>
+  </div>
+
+  <div id="mode-evidence" class="mode-panel" role="tabpanel" aria-labelledby="tab-evidence">
+    <div class="input-card">
+      <div class="section-label">Evidence &amp; results</div>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:.5rem;color:var(--blue-800)">What was measured, and what it means</h2>
+      <p style="font-size:.95rem;color:var(--gray-600);line-height:1.6">Numbers below come from the defense-week evaluation of the <strong>live span-trained checkpoints</strong> on pairs that never appeared in training (pair-disjoint). They describe model behaviour on held-out data, not your personal risk.</p>
+      <div class="about-metrics">
+        <div class="about-metric"><div class="val">0.5098</div><div class="lbl">Interaction macro-F1<br>CI 0.48–0.54 · n=1,687</div></div>
+        <div class="about-metric"><div class="val">0.4421</div><div class="lbl">Severity macro-F1<br>CI 0.39–0.50 · n=260</div></div>
+        <div class="about-metric"><div class="val">0.50</div><div class="lbl">Danger-class recall</div></div>
+        <div class="about-metric"><div class="val">0.22</div><div class="lbl">Simple DrugBank-edge baseline (interaction F1)</div></div>
+        <div class="about-metric"><div class="val">0.25 s</div><div class="lbl">Per pair, two FP32 forwards (target &lt;0.5 s)</div></div>
+        <div class="about-metric"><div class="val">0.9517</div><div class="lbl">NER macro-F1 (B+I)<br>May validation split</div></div>
+      </div>
+
+      <h3 style="margin:1.25rem 0 .4rem;font-size:1.05rem;color:var(--blue-800)">1 · The fix that mattered: train/serve pooling mismatch</h3>
+      <p style="font-size:.92rem;color:var(--gray-600)">Training used the sentence [CLS] vector; the demo used span-mean pooling of the drug names. Retraining Stages 2–3 with span pooling (grey = before, blue = after, pair-disjoint set):</p>
+      <div class="ev-bar-row"><span>Interaction macro-F1</span><div>
+          <div class="ev-bar" title="before"><i class="ev-old" style="width:20.2%"></i><b>0.2024</b></div>
+          <div class="ev-bar" style="margin-top:3px" title="after"><i class="ev-new" style="width:51.0%"></i><b>0.5098</b></div></div></div>
+      <div class="ev-bar-row"><span>Severity macro-F1</span><div>
+          <div class="ev-bar" title="before"><i class="ev-old" style="width:32.9%"></i><b>0.3285</b></div>
+          <div class="ev-bar" style="margin-top:3px" title="after"><i class="ev-new" style="width:44.2%"></i><b>0.4421</b></div></div></div>
+      <div class="ev-bar-row"><span>Interaction accuracy</span><div>
+          <div class="ev-bar" title="before"><i class="ev-old" style="width:24.0%"></i><b>0.24</b></div>
+          <div class="ev-bar" style="margin-top:3px" title="after"><i class="ev-new" style="width:81.0%"></i><b>0.81</b></div></div></div>
+      <div class="ev-bar-row"><span>Danger recall</span><div>
+          <div class="ev-bar" title="before"><i class="ev-old" style="width:15.0%"></i><b>0.15</b></div>
+          <div class="ev-bar" style="margin-top:3px" title="after"><i class="ev-new" style="width:50.0%"></i><b>0.5</b></div></div></div>
+
+      <h3 style="margin:1.25rem 0 .4rem;font-size:1.05rem;color:var(--blue-800)">1b · Per-class F1 (pair-disjoint · from defense_eval.json)</h3>
+      <p class="patient-hint">Source: <code>backend/app/reports/defense_eval.json</code> / DEFENSE_EVAL_SUMMARY.md. Rows = gold labels.</p>
+      <div class="ev-scroll"><table class="ev-table">
+        <tr><th>Interaction class</th><th>F1</th><th>Support</th></tr>
+        <tr><td>false</td><td>0.8804</td><td>1321</td></tr>
+        <tr><td>mechanism</td><td>0.5439</td><td>97</td></tr>
+        <tr><td>effect</td><td>0.6325</td><td>172</td></tr>
+        <tr><td>advise</td><td>0.4921</td><td>85</td></tr>
+        <tr><td>int</td><td>0.0000</td><td>12</td></tr>
+      </table></div>
+      <div class="ev-scroll"><table class="ev-table">
+        <tr><th>Severity class</th><th>F1</th><th>Support</th></tr>
+        <tr><td>safe</td><td>0.7863</td><td>149</td></tr>
+        <tr><td>caution</td><td>0.0714</td><td>7</td></tr>
+        <tr><td>warning</td><td>0.5273</td><td>58</td></tr>
+        <tr><td>danger</td><td>0.3833</td><td>46</td></tr>
+      </table></div>
+
+      <h3 style="margin:1.25rem 0 .4rem;font-size:1.05rem;color:var(--blue-800)">1c · Confusion matrices (pair-disjoint)</h3>
+      <p style="font-size:.9rem;color:var(--gray-600)">Interaction · predicted columns, gold rows · n=1,687</p>
+      <div class="ev-scroll"><table class="ev-cm" aria-label="Interaction confusion matrix">
+        <tr><th></th><th>false</th><th>mech</th><th>effect</th><th>advise</th><th>int</th></tr>
+        <tr><td class="rowh">false</td><td class="diag">1141</td><td>66</td><td>62</td><td>52</td><td>0</td></tr>
+        <tr><td class="rowh">mechanism</td><td>32</td><td class="diag">62</td><td>2</td><td>1</td><td>0</td></tr>
+        <tr><td class="rowh">effect</td><td>52</td><td>3</td><td class="diag">111</td><td>6</td><td>0</td></tr>
+        <tr><td class="rowh">advise</td><td>35</td><td>0</td><td>3</td><td class="diag">47</td><td>0</td></tr>
+        <tr><td class="rowh">int</td><td>11</td><td>0</td><td>1</td><td>0</td><td class="diag">0</td></tr>
+      </table></div>
+      <p style="font-size:.9rem;color:var(--gray-600)">Severity · predicted columns, gold rows · n=260 (wide CIs — say so)</p>
+      <div class="ev-scroll"><table class="ev-cm" aria-label="Severity confusion matrix">
+        <tr><th></th><th>safe</th><th>caution</th><th>warning</th><th>danger</th></tr>
+        <tr><td class="rowh">safe</td><td class="diag">103</td><td>11</td><td>10</td><td>25</td></tr>
+        <tr><td class="rowh">caution</td><td>0</td><td class="diag">1</td><td>1</td><td>5</td></tr>
+        <tr><td class="rowh">warning</td><td>3</td><td>5</td><td class="diag">29</td><td>21</td></tr>
+        <tr><td class="rowh">danger</td><td>7</td><td>4</td><td>12</td><td class="diag">23</td></tr>
+      </table></div>
+
+      <h3 style="margin:1.25rem 0 .4rem;font-size:1.05rem;color:var(--blue-800)">2 · Optimisation experiments with pre-set quality gates</h3>
+      <div class="ev-scroll"><table class="ev-table">
+        <tr><th>Experiment</th><th>Gain</th><th>Quality result</th><th>Decision</th></tr>
+        <tr><td>Frozen-trunk Stage 3</td><td>One shared trunk</td><td>Severity 0.3214, inside pre-set band 0.2915–0.4271</td><td><span class="ev-tag ev-done">Gate passed</span> experiment only</td></tr>
+        <tr><td>Single-encoder serving</td><td>0.243 → 0.121 s · RAM 1388 → 1153 MB</td><td>Known interacting pairs often predicted false</td><td><span class="ev-tag ev-no">Rejected</span></td></tr>
+        <tr><td>Dynamic INT8 quantization</td><td>423 → 171 MB · 0.132 → 0.066 s</td><td>Severity 0.3173 → 0.1647; caution/warning/danger F1 = 0</td><td><span class="ev-tag ev-no">Rejected</span></td></tr>
+        <tr><td>Span-consistent retraining</td><td>Matches the demo path</td><td>Interaction 0.20 → 0.51; severity 0.33 → 0.44</td><td><span class="ev-tag ev-done">Deployed</span></td></tr>
+      </table></div>
+      <p class="patient-hint">Rule used throughout: keep an optimisation only if quality gates hold. Faster-but-wrong was rejected.</p>
+
+      <h3 style="margin:1.25rem 0 .4rem;font-size:1.05rem;color:var(--blue-800)">3 · Honest findings</h3>
+      <div class="ev-note"><strong>Knowledge graph and chemistry features.</strong> Zeroing KG and Lipinski inputs at inference barely changes interaction F1 (about 0.51 → 0.50). This is a sensitivity check, not a retrained ablation, so a full ablation remains future work. Likely reason: the demo sends a template sentence, so the model leans on drug identity more than free text. The KG's demonstrated value here is the evidence text and context shown to the user.</div>
+      <div class="ev-note"><strong>Evaluation leakage.</strong> With the original sentence-level split, 49.11% of interaction validation pairs and 22.62% of severity validation pairs also appeared in training. Deployment decisions therefore use pair-disjoint scores only.</div>
+      <div class="ev-note"><strong>Not claimed.</strong> MedGuard does not beat SemEval-2013 leaderboard systems (about 0.80–0.84 macro-F1 under a different, single-task protocol). Severity labels cover only 23.31% of pairs (DDInter linking), and metrics come from a single training run.</div>
+
+      <h3 style="margin:1.25rem 0 .4rem;font-size:1.05rem;color:var(--blue-800)">3b · Error analysis (live demo probes)</h3>
+      <p style="font-size:.92rem;color:var(--gray-600);line-height:1.55">Hand-checked pairs on the live span demo (template sentence). Three <em>different</em> error kinds — do not mix them. <strong>Do not</strong> present Vitamin C + Vitamin D as a success case.</p>
+      <div class="ev-scroll"><table class="ev-table">
+        <tr><th>Category</th><th>Pair</th><th>Model said</th><th>What it means</th></tr>
+        <tr><td><span class="ev-tag ev-no">False alarm</span></td><td>Vitamin C + Vitamin D</td><td>false / <strong>warning</strong></td><td>No meaningful DDI expected; severity over-predicted.</td></tr>
+        <tr><td><span class="ev-tag ev-no">False alarm</span></td><td>Multivitamin + Loratadine</td><td>advise / <strong>danger</strong></td><td>Routine OTC pair; danger is an over-call.</td></tr>
+        <tr><td><span class="ev-tag ev-no">False alarm</span></td><td>Loratadine + Cetirizine</td><td>advise / <strong>danger</strong></td><td>Duplicate antihistamine therapy may deserve caution, not danger.</td></tr>
+        <tr><td><span class="ev-tag ev-no">True miss</span></td><td>St John’s Wort + Warfarin</td><td>effect / <strong>safe</strong></td><td>Documented interaction called safe — worst safety case in this probe set.</td></tr>
+        <tr><td><span class="ev-tag ev-part">Head disagreement</span></td><td>Warfarin + Ibuprofen</td><td><strong>false</strong> / danger</td><td>Interaction and severity heads contradict; banner still warns via severity.</td></tr>
+        <tr><td><span class="ev-tag ev-part">Head disagreement</span></td><td>Amiodarone + Digoxin</td><td><strong>false</strong> / danger</td><td>Same pattern — not counted as a miss, because the UI still surfaces danger.</td></tr>
+      </table></div>
+      <div class="ev-note"><strong>Head disagreement (hypothesis, not a proven root cause).</strong> The interaction and severity heads sit on separate checkpoints with no consistency layer between them (heads are independent). A working hypothesis is that this architecture allows contradictory labels. <strong>UI policy:</strong> when the heads disagree, we show the safer warning (severity-driven banner) plus the DrugBank reference where available; the display shows “Model category: false (not severity)” and “Model heads disagree…” instead of a bare Advisory next to a red banner.</div>
+      <div class="ev-note"><strong>DrugBank check before calling a “real interaction”:</strong> true-miss and head-disagreement rows were cross-checked against a DrugBank edge in the local KG where available. St John’s Wort + Warfarin is treated as a documented interaction (true miss when the model says safe). Warfarin + Ibuprofen / Amiodarone + Digoxin have known clinical risk; they are classified as head disagreement when the interaction head says false but severity still warns.</div>
+      <div class="ev-note"><strong>Demo policy:</strong> Live walkthrough uses classic pairs (e.g. Warfarin + Aspirin). Vitamin C + Vitamin D is reserved as a spoken false-alarm example. St John’s Wort + Warfarin is the true-miss example if asked about safety failures.</div>
+      <p class="patient-hint"><strong>Metric source:</strong> F1 / confusion figures in sections 1–1c come from the pair-disjoint set in <code>defense_eval.json</code>; error-analysis rows are hand probes on the live span demo (template sentence).</p>
+
+      <h3 style="margin:1.25rem 0 .4rem;font-size:1.05rem;color:var(--blue-800)">4 · Proposal vs delivered</h3>
+      <div class="ev-scroll"><table class="ev-table">
+        <tr><th>Proposal item</th><th>Status</th><th>Note</th></tr>
+        <tr><td>Fine-tuned biomedical transformer</td><td><span class="ev-tag ev-done">Done</span></td><td>Bio_ClinicalBERT encoder</td></tr>
+        <tr><td>Multi-task heads (NER, interaction, severity)</td><td><span class="ev-tag ev-done">Done</span></td><td>Trained as a staged curriculum, not jointly</td></tr>
+        <tr><td>Specialised attention mechanism</td><td><span class="ev-tag ev-no">Not done</span></td><td>Replaced by entity-span pooling + pair representation</td></tr>
+        <tr><td>DrugBank knowledge-graph integration</td><td><span class="ev-tag ev-part">Partly</span></td><td>Implemented (node2vec 128-d); measured F1 contribution is small</td></tr>
+        <tr><td>80–85% F1 target</td><td><span class="ev-tag ev-no">Not met</span></td><td>Interaction 0.51, severity 0.44 (pair-disjoint)</td></tr>
+        <tr><td>Patient profile, real-time check, daily schedule</td><td><span class="ev-tag ev-done">Done</span></td><td>Single-file web app; data stays in the browser</td></tr>
+        <tr><td>&lt;500 ms inference</td><td><span class="ev-tag ev-done">Met</span></td><td>0.25 s per pair without ONNX</td></tr>
+        <tr><td>Ablations and baseline comparison</td><td><span class="ev-tag ev-part">Partly</span></td><td>Frozen-trunk, sensitivity check, rule baseline; no retrained ablation</td></tr>
+        <tr><td>User testing with SUS</td><td><span class="ev-tag ev-part">Not done</span></td><td>Heuristic review instead (see defense/HEURISTIC_EVAL.md); SUS pack ready, sessions not completed</td></tr>
+        <tr><td>Cloud deployment (ONNX)</td><td><span class="ev-tag ev-no">Not done</span></td><td>Runs locally; INT8 failed quality gates</td></tr>
+        <tr><td>Documentation, repo, demo video</td><td><span class="ev-tag ev-part">Partly</span></td><td>README and checkpoint guide aligned; video optional</td></tr>
+      </table></div>
+      <div class="patient-disclaimer"><strong>Disclaimer:</strong> Academic demonstration. Not validated for clinical decision support. Confirm medicines with a licensed clinician or pharmacist.</div>
+    </div>
   </div>
 
 </main>
+
+<footer class="site-footer-persistent" role="contentinfo">
+  <strong>Not for clinical use.</strong> MedGuard is an academic drug–interaction demonstration (Bio_ClinicalBERT + DrugBank KG). Predictions are not a guarantee of safety. Confirm all medicines with a qualified clinician or pharmacist.
+  <span style="display:block;margin-top:.25rem;opacity:.85">SE 4004 Capstone II · Alaa Hosny · 220717702</span>
+</footer>
 
 <script>
 const MEDICATIONS = [
@@ -801,6 +1904,313 @@ document.getElementById('tags-box').addEventListener('click', () => {
 document.getElementById('analyze-btn').addEventListener('click', analyze);
 
 const SEVERITY_RANK = { safe: 0, caution: 1, warning: 2, danger: 3 };
+const PATIENT_PROFILE_KEY = 'medguard_patient_profile_v1';
+const TEXT_SCALE_KEY = 'medguard_text_scale_v1';
+const TEXT_SCALE_STEPS = [0.9, 1, 1.12, 1.25];
+
+function loadPatientProfile() {
+  try {
+    const raw = localStorage.getItem(PATIENT_PROFILE_KEY);
+    return raw ? JSON.parse(raw) : { age: '', conditions: '', allergies: '' };
+  } catch { return { age: '', conditions: '', allergies: '' }; }
+}
+
+function savePatientProfile(profile) {
+  localStorage.setItem(PATIENT_PROFILE_KEY, JSON.stringify(profile));
+}
+
+function getAllergyTokens() {
+  const allergies = (loadPatientProfile().allergies || '').trim();
+  if (!allergies) return [];
+  return allergies.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+}
+
+function drugMatchesAllergy(drugName) {
+  const n = String(drugName || '').trim().toLowerCase();
+  if (!n) return false;
+  return getAllergyTokens().some(token => n === token || n.includes(token) || token.includes(n));
+}
+
+function renderAllergyBannerForName(name) {
+  const box = document.getElementById('allergy-banner');
+  if (!box) return;
+  if (name && drugMatchesAllergy(name)) {
+    box.innerHTML = `<div class="patient-disclaimer" style="border-left-color:#dc2626">${allergyChipHtml()} Possible match between <strong>${name}</strong> and your allergy list. Review with a clinician — this check is rule-based, not AI.</div>`;
+  } else {
+    box.innerHTML = '';
+  }
+}
+
+let currentTextScale = 1;
+
+function applyTextScale(scale) {
+  const idx = TEXT_SCALE_STEPS.indexOf(scale);
+  const safe = idx >= 0 ? scale : 1;
+  currentTextScale = safe;
+  document.documentElement.style.setProperty('--text-scale', String(safe));
+  localStorage.setItem(TEXT_SCALE_KEY, String(safe));
+  const label = document.getElementById('text-size-label');
+  if (label) label.textContent = `${Math.round(safe * 100)}%`;
+}
+
+function initTextScale() {
+  const stored = parseFloat(localStorage.getItem(TEXT_SCALE_KEY) || '1');
+  const nearest = TEXT_SCALE_STEPS.reduce((a, b) => Math.abs(b - stored) < Math.abs(a - stored) ? b : a, 1);
+  applyTextScale(nearest);
+}
+
+async function refreshHealthBanner() {
+  const el = document.getElementById('health-banner');
+  if (!el) return;
+  try {
+    const r = await fetch(`${API_BASE}/api/health`);
+    const d = await r.json();
+    if (d.status === 'ready' && d.model_loaded) {
+      el.className = 'health-banner ready';
+      el.textContent = 'Server ready — models loaded';
+    } else {
+      el.className = 'health-banner loading';
+      el.textContent = 'Server not ready — models still loading. Try again shortly.';
+    }
+  } catch {
+    el.className = 'health-banner error';
+    el.textContent = 'Server not ready — cannot reach /api/health';
+  }
+}
+
+function timeOfDayBucket(hhmm) {
+  const h = Number(String(hhmm).split(':')[0]);
+  if (h >= 5 && h < 11) return 'morning';
+  if (h >= 11 && h < 17) return 'afternoon';
+  if (h >= 17 && h < 21) return 'evening';
+  return 'night';
+}
+
+const TODAY_PERIOD_META = {
+  morning:   { title: 'Morning (05:00–10:59)' },
+  afternoon: { title: 'Afternoon (11:00–16:59)' },
+  evening:   { title: 'Evening (17:00–20:59)' },
+  night:     { title: 'Night (21:00–04:59)' },
+};
+
+/** Last analyze context for pipeline + graph sections */
+let lastAnalyzeContext = {
+  drugA: '',
+  drugB: '',
+  result: null,
+  pairResults: [],
+  drugs: [],
+};
+
+function setLastAnalyzeFromSingle(data, drugs) {
+  lastAnalyzeContext = {
+    drugA: drugs[0] || '',
+    drugB: drugs[1] || '',
+    result: data,
+    pairResults: [{ drugA: drugs[0], drugB: drugs[1], result: data }],
+    drugs: [...drugs],
+  };
+}
+
+function setLastAnalyzeFromMulti(pairResults, drugs) {
+  const sorted = [...pairResults].sort((a, b) =>
+    (SEVERITY_RANK[b.result.severity_label] ?? 0) - (SEVERITY_RANK[a.result.severity_label] ?? 0));
+  const top = sorted[0];
+  lastAnalyzeContext = {
+    drugA: top?.drugA || '',
+    drugB: top?.drugB || '',
+    result: top?.result || null,
+    pairResults: sorted,
+    drugs: [...drugs],
+  };
+}
+
+function pairKey(a, b) {
+  return [a, b].sort((x, y) => x.localeCompare(y)).join('||');
+}
+
+function findPairResult(pairResults, a, b) {
+  const k = pairKey(a, b);
+  return pairResults.find(p => pairKey(p.drugA, p.drugB) === k);
+}
+
+function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const _formMsgTimers = {};
+function showFormMsg(elId, msg, ms = 5000) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.textContent = msg || '';
+  if (_formMsgTimers[elId]) clearTimeout(_formMsgTimers[elId]);
+  if (msg) {
+    _formMsgTimers[elId] = setTimeout(() => {
+      if (el.textContent === msg) el.textContent = '';
+    }, ms);
+  }
+}
+
+function commitDrugInput() {
+  const input = document.getElementById('drug-input');
+  const name = (input?.value || '').trim();
+  if (!name) {
+    showFormMsg('check-form-msg', 'Type a medication name, then click Add.');
+    return;
+  }
+  addDrug(name);
+}
+
+function buildPairMatrixHtml(drugs, pairResults) {
+  if (!drugs || drugs.length < 2) return '';
+  const n = drugs.length;
+  let html = '<div class="pair-matrix-wrap" id="pair-matrix-heatmap"><h3>Pair matrix heatmap</h3><div class="pair-matrix" role="grid" aria-label="Drug pair severity heatmap">';
+  html += '<div class="cell corner"></div>';
+  drugs.forEach(d => { html += `<div class="cell header" title="${esc(d)}">${esc(d.length > 10 ? d.slice(0, 9) + '…' : d)}</div>`; });
+  drugs.forEach((rowDrug, i) => {
+    html += `<div class="cell header" style="writing-mode:horizontal-tb;transform:none;height:auto;width:4.5rem;justify-content:flex-end;padding-right:.35rem" title="${esc(rowDrug)}">${esc(rowDrug.length > 12 ? rowDrug.slice(0, 11) + '…' : rowDrug)}</div>`;
+    drugs.forEach((colDrug, j) => {
+      if (i === j) {
+        html += '<div class="cell diag" role="gridcell" aria-label="same drug">—</div>';
+        return;
+      }
+      const pr = findPairResult(pairResults, rowDrug, colDrug);
+      const sev = pr ? (pr.result?.severity_label || 'safe').toLowerCase() : 'na';
+      const intType = pr ? getDisplayInteractionLabel(pr.result.interaction_type, pr.result.severity_label) : 'Not analyzed';
+      const icon = sev === 'na' ? '?' : (SEV_ICONS[sev] || '');
+      const tip = `${esc(rowDrug)} + ${esc(colDrug)}: ${SEVERITY_LABELS_NICE[sev] || sev} — ${intType}`;
+      html += `<div class="cell ${sev}" role="gridcell" title="${tip.replace(/"/g, '&quot;')}" aria-label="${tip.replace(/"/g, '')}">${icon}</div>`;
+    });
+  });
+  html += '</div><p class="patient-hint" style="margin-top:.5rem">Colour and icon indicate the <em>model&#39;s</em> severity (it can be wrong); grey ? means not analyzed; diagonal is same-drug. Hover for interaction type.</p></div>';
+  return html;
+}
+
+function renderPipelineSignals() {
+  const el = document.getElementById('pipeline-signals-content');
+  if (!el) return;
+  const ctx = lastAnalyzeContext;
+  if (!ctx.result || !ctx.drugA) {
+    el.innerHTML = '<p class="patient-hint">Run a check on the <strong>Check interactions</strong> tab first; the last analyzed pair will appear here.</p>';
+    return;
+  }
+  const data = ctx.result;
+  const drugs = [ctx.drugA, ctx.drugB].filter(Boolean);
+  const kg = data.kg_context || {};
+  const edge = kg.known_interaction ? 'Known KG edge (reference)' : 'No known edge for this pair';
+  el.innerHTML = `
+    <p style="font-size:.92rem;margin-bottom:.75rem"><strong>Last pair:</strong> ${ctx.drugA} + ${ctx.drugB} · ${SEVERITY_LABELS_NICE[data.severity_label] || data.severity_label} · ${getDisplayInteractionLabel(data.interaction_type, data.severity_label)}</p>
+    ${buildCoverageHtml(data, drugs)}
+  <h4 style="margin:.85rem 0 .45rem;font-size:.88rem;color:var(--blue-700)">KG edge</h4>
+  <p class="explain-line">${edge}${kg.known_interaction?.description ? ' — ' + kg.known_interaction.description.slice(0, 200) : ''}</p>
+  <h4 style="margin:.85rem 0 .45rem;font-size:.88rem;color:var(--blue-700)">Model outputs</h4>
+  <p class="explain-line">Interaction: <strong>${getDisplayInteractionLabel(data.interaction_type, data.severity_label)}</strong> · Severity: <strong>${SEVERITY_LABELS_NICE[data.severity_label] || data.severity_label}</strong></p>`;
+}
+
+function renderProgressRing(total, taken, skipped) {
+  const host = document.getElementById('today-progress-ring');
+  if (!host) return;
+  if (!total) { host.innerHTML = ''; return; }
+  const done = taken + skipped;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const r = 44;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - done / total);
+  host.innerHTML = `
+    <svg class="progress-ring" width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="#dbeafe" stroke-width="10"/>
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="${c}" stroke-dashoffset="${offset}" transform="rotate(-90 50 50)"/>
+    </svg>
+    <div>
+      <div class="progress-ring-label">${done} of ${total} doses done</div>
+      <div class="progress-ring-sub">${taken} taken · ${skipped} skipped · ${pct}% complete</div>
+    </div>`;
+}
+
+async function loadKgSubgraph() {
+  const a = (document.getElementById('kg-drug-a')?.value || '').trim();
+  const b = (document.getElementById('kg-drug-b')?.value || '').trim();
+  const errEl = document.getElementById('kg-error');
+  const host = document.getElementById('kg-svg-host');
+  const detail = document.getElementById('kg-detail');
+  errEl.textContent = '';
+  detail.textContent = '';
+  if (!a || !b) { errEl.textContent = 'Enter both drug names.'; return; }
+  host.innerHTML = '<p class="patient-hint" style="padding:1rem">Loading subgraph…</p>';
+  try {
+    const url = `${API_BASE}/api/kg/subgraph?drug_a=${encodeURIComponent(a)}&drug_b=${encodeURIComponent(b)}&limit=8`;
+    const r = await fetch(url);
+    if (r.status === 404 || r.status === 503) {
+      errEl.textContent = r.status === 404
+        ? 'Subgraph endpoint not found yet — update the API or try again after deploy.'
+        : 'Knowledge graph service unavailable (503). Is DrugBank data loaded on the server?';
+      host.innerHTML = '';
+      return;
+    }
+    if (!r.ok) {
+      const body = await r.json().catch(() => ({}));
+      errEl.textContent = body.detail || `Request failed (${r.status}).`;
+      host.innerHTML = '';
+      return;
+    }
+    const json = await r.json();
+    renderKgSubgraphSvg(json, host);
+    detail.textContent = `Resolved: ${json.resolved_a || a} · ${json.resolved_b || b}. Click a neighbour node for its description.`;
+  } catch {
+    errEl.textContent = 'Could not load subgraph — check that the API is running.';
+    host.innerHTML = '';
+  }
+}
+
+function renderKgSubgraphSvg(data, host) {
+  const nodes = data.nodes || [];
+  const edges = data.edges || [];
+  const w = 480, h = 360;
+  const cx = w / 2, cy = h / 2;
+  const focal = nodes.filter(n => n.focal);
+  const others = nodes.filter(n => !n.focal);
+  const pos = new Map();
+  focal.forEach((n, i) => {
+    const angle = i === 0 ? Math.PI : 0;
+    pos.set(n.id, { x: cx + Math.cos(angle) * 70, y: cy + Math.sin(angle) * 40, n });
+  });
+  const ring = others.length ? (Math.min(w, h) * 0.38) : 0;
+  others.forEach((n, i) => {
+    const ang = (2 * Math.PI * i) / others.length - Math.PI / 2;
+    pos.set(n.id, { x: cx + Math.cos(ang) * ring, y: cy + Math.sin(ang) * ring, n });
+  });
+  let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:360px">`;
+  edges.forEach(e => {
+    const s = pos.get(e.source), t = pos.get(e.target);
+    if (!s || !t) return;
+    const col = e.severity === 'danger' ? '#dc2626' : e.severity === 'warning' ? '#ea580c' : e.severity === 'caution' ? '#d97706' : '#94a3b8';
+    svg += `<line x1="${s.x}" y1="${s.y}" x2="${t.x}" y2="${t.y}" stroke="${col}" stroke-width="2" opacity=".65"/>`;
+  });
+  pos.forEach(({ x, y, n }) => {
+    const fill = n.focal ? '#2563eb' : '#dbeafe';
+    const stroke = n.focal ? '#1e3a8a' : '#93c5fd';
+    const label = (n.name || n.id || '').slice(0, 14);
+    svg += `<g class="kg-node" data-desc="${(n.description || '').replace(/"/g, '&quot;')}" style="cursor:pointer">
+      <circle cx="${x}" cy="${y}" r="${n.focal ? 22 : 16}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+      <text x="${x}" y="${y + 36}" text-anchor="middle" font-size="10" fill="#1e293b">${label}</text>
+    </g>`;
+  });
+  svg += '</svg>';
+  host.innerHTML = svg;
+  host.querySelectorAll('.kg-node').forEach(g => {
+    g.addEventListener('click', () => {
+      const desc = g.getAttribute('data-desc');
+      document.getElementById('kg-detail').textContent = desc || 'No description for this node.';
+    });
+  });
+}
+
+function prefillGraphFromLastCheck() {
+  const a = document.getElementById('kg-drug-a');
+  const b = document.getElementById('kg-drug-b');
+  if (!a || !b || !lastAnalyzeContext.drugA) return;
+  if (!a.value) a.value = lastAnalyzeContext.drugA;
+  if (!b.value) b.value = lastAnalyzeContext.drugB;
+}
 
 async function analyzePair(drugA, drugB) {
   const text = `The combination of ${drugA} and ${drugB} may result in a drug interaction.`;
@@ -820,16 +2230,26 @@ async function analyze() {
   if (selectedDrugs.length < 2) return;
 
   const btn = document.getElementById('analyze-btn');
+  const progressEl = document.getElementById('analyze-progress');
   btn.classList.add('loading');
   btn.disabled = true;
 
   const resultsEl = document.getElementById('results');
   resultsEl.classList.remove('visible');
 
+  const allergyOnSelection = selectedDrugs.filter(d => drugMatchesAllergy(d));
+  if (allergyOnSelection.length) {
+    resultsEl.innerHTML = `<div class="guidance-block">${allergyChipHtml()} <span style="font-size:.95rem">Listed allergy token matches: <strong>${allergyOnSelection.join(', ')}</strong>. The AI check still runs; this warning is rule-based only.</span></div>`;
+    resultsEl.classList.add('visible');
+  }
+
   try {
     if (selectedDrugs.length === 2) {
+      if (progressEl) progressEl.textContent = 'Checking pair 1 of 1…';
       const data = await analyzePair(selectedDrugs[0], selectedDrugs[1]);
+      setLastAnalyzeFromSingle(data, selectedDrugs);
       showResults(data, selectedDrugs);
+      if (progressEl) progressEl.textContent = 'Done — 1 of 1 pairs';
     } else {
       const pairs = [];
       for (let i = 0; i < selectedDrugs.length; i++) {
@@ -837,19 +2257,25 @@ async function analyze() {
           pairs.push([selectedDrugs[i], selectedDrugs[j]]);
         }
       }
-
+      const total = pairs.length;
+      let done = 0;
+      if (progressEl) progressEl.textContent = `Checking pair 1 of ${total}…`;
       const pairResults = await Promise.all(
-        pairs.map(async ([a, b]) => ({
-          drugA: a,
-          drugB: b,
-          result: await analyzePair(a, b),
-        }))
+        pairs.map(async ([a, b]) => {
+          const result = await analyzePair(a, b);
+          done += 1;
+          if (progressEl) progressEl.textContent = `Checking pair ${Math.min(done + 1, total)} of ${total}… (${done} finished)`;
+          return { drugA: a, drugB: b, result };
+        })
       );
+      setLastAnalyzeFromMulti(pairResults, selectedDrugs);
       showMultiResults(pairResults, selectedDrugs);
+      if (progressEl) progressEl.textContent = `Done — ${total} of ${total} pairs`;
     }
 
   } catch (err) {
     showError(`Could not reach the MedGuard API at <strong>${API_BASE || '(same origin)'}/api/analyze</strong>.<br>From <code>backend/</code> run <code>python main.py</code> and open the URL it prints (default port 8000; may use 8001+ if 8000 is busy).<br>If you opened this file via <code>file://</code> and the API is not on 8000, add <code>?api=http://127.0.0.1:YOUR_PORT</code> to this page's URL.`);
+    if (progressEl) progressEl.textContent = '';
   } finally {
     btn.classList.remove('loading');
     btn.disabled = selectedDrugs.length < 2;
@@ -858,7 +2284,7 @@ async function analyze() {
 const SEV_ICONS = { safe:'✅', caution:'⚠️', warning:'🔶', danger:'🚨' };
 const SEVERITY_LABELS_NICE = { safe:'Safe', caution:'Caution', warning:'Warning', danger:'Danger' };
 const DDI_LABELS = {
-  false:     'No interaction detected',
+  false:     'No interaction predicted. This is not a guarantee of safety.',
   mechanism: 'Pharmacokinetic / Mechanism-based',
   effect:    'Pharmacodynamic / Effect-based',
   advise:    'Advisory / Monitoring required',
@@ -872,10 +2298,106 @@ function severityGap(sevConf) {
 }
 
 function getDisplayInteractionLabel(interactionType, severityLabel) {
+  // Prefer raw category wording in banners; keep this for tables/legacy call sites.
   if (interactionType === 'false' && severityLabel && severityLabel !== 'safe') {
-    return 'Potential interaction (model uncertainty)';
+    return 'false (heads may disagree — see note)';
   }
-  return DDI_LABELS[interactionType] || interactionType;
+  if (interactionType === 'false') {
+    return 'false (no interaction predicted)';
+  }
+  if (interactionType === 'advise') {
+    return 'advise';
+  }
+  return interactionType || 'unknown';
+}
+
+function modelCategoryLineHtml(interactionType) {
+  const raw = interactionType || 'unknown';
+  return `<div class="sev-sub"><strong>Model category:</strong> ${esc(raw)} (not severity)</div>`;
+}
+
+function headsDisagreeNoteHtml(interactionType, severityLabel) {
+  const sev = String(severityLabel || '').toLowerCase();
+  if (interactionType === 'false' && (sev === 'warning' || sev === 'danger')) {
+    return `<div class="sev-sub" style="font-weight:700">Model heads disagree. The safer warning is shown.</div>`;
+  }
+  return '';
+}
+
+/** Reference-only strip when DrugBank knows an edge but the model is quiet. Never label as the model prediction. */
+function drugBankFallbackStripHtml(data) {
+  const edge = data?.kg_context?.known_interaction;
+  const sev = String(data?.severity_label || '').toLowerCase();
+  const modelQuiet = sev === 'safe' || data?.interaction_type === 'false';
+  if (!(edge && modelQuiet)) return '';
+  return `<div class="ev-note" style="border-color:#fed7aa;background:#fff7ed;margin:.75rem 0" role="status">
+    <strong>DrugBank lists an interaction for this pair.</strong>
+    <span class="chip chip-rule">reference — not the model prediction</span>
+    The model did not flag it as high risk. Please verify with a pharmacist.
+  </div>`;
+}
+
+function isDataLimited(data) {
+  const cov = data.modality_coverage || {};
+  const names = [data.kg_context?.drug_a, data.kg_context?.drug_b].filter(Boolean);
+  const checkNames = names.length ? names : Object.keys(cov);
+  return checkNames.some(name => {
+    const c = cov[name] || {};
+    return !c.kg_embedding || !c.lipinski_features;
+  });
+}
+
+function dataLimitedChipHtml() {
+  return '<span class="chip chip-data-limited">Data limited</span>';
+}
+
+function allergyChipHtml() {
+  return '<span class="chip chip-allergy"><span class="chip-rule">rule-based, not AI</span> Allergy match</span>';
+}
+
+let lastPrintPayload = null;
+
+function coveragePill(ok, label) {
+  return `<span class="cov-pill ${ok ? 'cov-yes' : 'cov-no'}">${ok ? '✓' : '–'} ${label}</span>`;
+}
+
+function buildCoverageHtml(data, drugs) {
+  const cov = data.modality_coverage || {};
+  const names = (drugs && drugs.length ? drugs : Object.keys(cov)).slice(0, 2);
+  if (!names.length) {
+    return '<div class="explain-line" style="color:var(--gray-600)">Input coverage was not returned for this request.</div>';
+  }
+  return `<div class="coverage-grid">${names.map(name => {
+    const c = cov[name] || {};
+    return `<div class="coverage-drug">
+      <strong>${name}</strong>
+      ${coveragePill(!!c.token_span_found, 'Name found in text')}
+      ${coveragePill(!!c.kg_embedding, 'KG embedding')}
+      ${coveragePill(!!c.lipinski_features, 'Lipinski features')}
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function buildHowBuiltHtml(data) {
+  const kg = data.kg_context || {};
+  const known = kg.known_interaction;
+  let kgDetail = 'used as model input when embeddings exist; no direct interaction edge for this pair.';
+  if (known) {
+    const kgSev = known.severity_label ? ` (DrugBank severity: ${known.severity_label})` : '';
+    kgDetail = `known interaction edge found${kgSev}. Shown as reference evidence; it does not replace the model prediction.`;
+  } else if (kg.status) {
+    kgDetail = `${kg.status}.`;
+  }
+  return `
+    <div class="explain-card">
+      <div class="section-label">How this answer was built</div>
+      <div class="explain-line"><strong>Prediction:</strong> trained MedGuard model (interaction + severity heads).</div>
+      <div class="explain-line"><strong>DrugBank KG:</strong> ${kgDetail}</div>
+      <div class="explain-line"><strong>Lipinski:</strong> chemistry features fed into the model when the drug is in the dataset (not a separate risk score).</div>
+      <div class="section-label" style="margin-top:.85rem">What inputs were available</div>
+      ${isDataLimited(data) ? `<div class="result-chips">${dataLimitedChipHtml()}<span class="explain-line" style="display:inline;font-size:.82rem">Missing KG embedding and/or Lipinski features for at least one drug.</span></div>` : ''}
+      ${buildCoverageHtml(data, [data.kg_context?.drug_a, data.kg_context?.drug_b].filter(Boolean))}
+    </div>`;
 }
 
 function showResults(data, drugs) {
@@ -885,7 +2407,7 @@ function showResults(data, drugs) {
   const intType = getDisplayInteractionLabel(data.interaction_type, sev);
   const uncertain = severityGap(data.confidence?.severity) < 0.03;
 
-  const detected = data.detected_entities.filter(e => e.label === 'B-DRUG');
+  const detected = (data.detected_entities || []).filter(e => e.label === 'B-DRUG');
   const detectedHtml = detected.length
     ? detected.map(e => `<span class="detected-drug-tag">${e.text}</span>`).join('')
     : drugs.map(d => `<span class="detected-drug-tag">${d}</span>`).join('');
@@ -894,7 +2416,7 @@ function showResults(data, drugs) {
     .sort((a,b) => b[1]-a[1])
     .map(([label, prob]) => {
       const pct = Math.round(prob * 100);
-      const nice = DDI_LABELS[label] || label;
+      const nice = label === 'false' ? DDI_LABELS.false : (DDI_LABELS[label] || label);
       return `<div class="conf-bar-wrap">
         <div class="conf-bar-top"><span>${nice}</span><span>${pct}%</span></div>
         <div class="conf-bar-bg"><div class="conf-bar-fill" style="width:${pct}%"></div></div>
@@ -920,14 +2442,16 @@ function showResults(data, drugs) {
     ['Status', kgStatus],
     kg.drug_a ? ['Drug A in Graph', kg.drug_a_in_graph ? '✓ Yes' : '✗ No'] : null,
     kg.drug_b ? ['Drug B in Graph', kg.drug_b_in_graph ? '✓ Yes' : '✗ No'] : null,
-    kg.known_interaction?.severity != null ? ['KG Severity', kg.known_interaction.severity_label] : null,
+    kg.known_interaction?.severity != null ? ['KG Severity (reference)', kg.known_interaction.severity_label] : null,
   ].filter(Boolean);
 
   const kgRowsHtml = kgRows.map(([k,v]) => `
     <div class="kv-row"><span class="kv-key">${k}</span><span class="kv-val">${v}</span></div>`).join('');
   const lip = data.lipinski_context || {};
-  const lipHtml = Object.entries(lip).map(([name, info]) => {
-    if (!info.available) return `<div class="kv-row"><span class="kv-key">${name}</span><span class="kv-val" style="color:#94a3b8">Not in dataset</span></div>`;
+  const lipHtml = Object.entries(lip).filter(([k]) => k !== 'status').map(([name, info]) => {
+    if (!info || typeof info !== 'object' || !info.available) {
+      return `<div class="kv-row"><span class="kv-key">${name}</span><span class="kv-val" style="color:#94a3b8">Not in dataset</span></div>`;
+    }
     return `
       <div style="margin-bottom:.5rem">
         <div class="kv-row"><span class="kv-key" style="font-weight:600;color:var(--blue-700)">${name}</span><span class="kv-val" style="font-size:.75rem;color:var(--gray-400)">Ro5: ${info.ro5_fulfilled?'✓':'✗'}</span></div>
@@ -938,101 +2462,164 @@ function showResults(data, drugs) {
       </div>`;
   }).join('') || '<div class="kv-row"><span class="kv-key">Status</span><span class="kv-val">No data</span></div>';
 
+  const limited = isDataLimited(data);
+  const allergyHits = drugs.filter(d => drugMatchesAllergy(d));
+  const chipRow = `
+    <div class="result-chips">
+      ${limited ? dataLimitedChipHtml() : ''}
+      ${allergyHits.length ? allergyChipHtml() : ''}
+    </div>`;
+  const intConfPct = Math.round((intConf[data.interaction_type] || 0) * 100);
+  const topSevProb = Math.max(...Object.values(sevConf).map(Number).filter(Number.isFinite), 0);
+  const confLine = `Interaction confidence: ${intConfPct}% · Severity confidence: ${Math.round(topSevProb * 100)}%`;
+
+  lastPrintPayload = { type: 'single', data, drugs, sevNice, intType };
+  const printBtn = document.getElementById('print-summary-btn');
+  if (printBtn) { printBtn.style.display = 'inline-flex'; }
+
+  const heatmap = buildPairMatrixHtml(drugs, [{ drugA: drugs[0], drugB: drugs[1], result: data }]);
+
   el.innerHTML = `
-    
     <div class="severity-banner ${sev}">
       <div class="sev-icon">${SEV_ICONS[sev] || '💊'}</div>
       <div>
-        <div class="sev-label">${sevNice} — ${intType}</div>
-        ${uncertain ? `<div class="sev-sub">Uncertain: the top two severity classes are within 3 points. The label above is still ${sevNice}.</div>` : ''}
-        <div class="sev-sub">Severity level ${data.severity_level}/3 · Interaction type: <strong>${data.interaction_type}</strong> · Interaction source: <strong>${data.interaction_source === "drugbank_kg" ? "🗄️ DrugBank KG" : "🤖 Trained Model"}</strong> · Severity source: <strong>${data.severity_source === "drugbank_kg" ? "🗄️ DrugBank KG" : "🤖 Trained Model"}</strong></div>
+        <div class="sev-label">${sevNice}</div>
+        ${modelCategoryLineHtml(data.interaction_type)}
+        ${headsDisagreeNoteHtml(data.interaction_type, sev)}
+        ${uncertain ? `<div class="sev-sub">Uncertain: the top two severity classes are within 3 percentage points. Displayed label: ${sevNice}.</div>` : ''}
+        <div class="sev-sub">Severity level ${data.severity_level}/3 · ${confLine}</div>
+        ${chipRow}
       </div>
+    </div>
+    ${drugBankFallbackStripHtml(data)}
+
+    <div class="guidance-block">
+      <div class="section-label" style="margin-bottom:.4rem">What to do</div>
+      <p style="font-size:.95rem;color:var(--gray-800);line-height:1.65">${data.plain_guidance || 'Consult your clinician or pharmacist for personalized advice.'}</p>
     </div>
 
-    
-    <div style="background:var(--blue-50);border:1.5px solid var(--blue-200,#bfdbfe);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;gap:.75rem;align-items:flex-start;">
-      <span style="font-size:1.2rem;flex-shrink:0">💬</span>
-      <div>
-        <div style="font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-500);margin-bottom:.3rem">Interaction Reason</div>
-        <div style="font-size:.92rem;color:var(--gray-800);line-height:1.6">${data.interaction_reason || 'No reason available.'}</div>
-        ${data.evidence_text ? `<div style="margin-top:.6rem;padding:.65rem .75rem;border-radius:8px;background:#f8fafc;border-left:3px solid #93c5fd;font-size:.85rem;color:#334155"><strong>Pair-specific evidence:</strong> ${data.evidence_text}</div>` : ''}
-        <div style="margin-top:.6rem;padding:.65rem .75rem;border-radius:8px;background:#f8fafc;border-left:3px solid #86efac;font-size:.85rem;color:#334155"><strong>What to do:</strong> ${data.plain_guidance || 'Consult your clinician/pharmacist for personalized advice.'}</div>
-      </div>
+    <div class="why-block">
+      <div class="section-label" style="margin-bottom:.4rem">Why (reason &amp; evidence)</div>
+      <div style="font-size:.95rem;color:var(--gray-800);line-height:1.65">${data.interaction_reason || 'No model reason returned for this pair.'}</div>
+      ${data.evidence_text ? `<div style="margin-top:.65rem;padding:.65rem .75rem;border-radius:8px;background:#fff;border-left:3px solid #93c5fd;font-size:.9rem;color:#334155"><strong>DrugBank evidence (reference):</strong> ${esc(data.evidence_text)}</div>` : ''}
     </div>
 
-    
-    <div class="cards-row">
-      <div class="info-card">
-        <h3>Named Entity Recognition</h3>
-        <div class="section-label" style="font-size:.68rem;margin-bottom:.35rem">Detected drug entities</div>
-        <div class="detected-drugs">${detectedHtml}</div>
-        <div style="margin-top:1rem">
-          <div class="kv-row"><span class="kv-key">Total detected</span><span class="kv-val">${detected.length || drugs.length} drugs</span></div>
-          <div class="kv-row"><span class="kv-key">Inference text</span><span class="kv-val" style="font-size:.78rem">${data.inference_text || ''}</span></div>
-        </div>
-      </div>
-      <div class="info-card">
-        <h3>Knowledge Graph</h3>
-        ${kgRowsHtml}
-        ${kgHtml}
-      </div>
-    </div>
+    ${buildHowBuiltHtml(data)}
 
-    
-    <div class="cards-row">
-      <div class="info-card">
-        <h3>Interaction Head Output</h3>
-        <div class="kv-row">
-          <span class="kv-key">Predicted class</span>
-          <span class="kv-val" style="color:var(--blue-700)">${intType}</span>
-        </div>
-        <div class="kv-row">
-          <span class="kv-key">Confidence</span>
-          <span class="kv-val">${Math.round((intConf[data.interaction_type]||0)*100)}%</span>
-        </div>
-        <div style="margin-top:.75rem">
-          <div class="section-label" style="font-size:.65rem;margin-bottom:.4rem">All class probabilities</div>
-          ${intBarsHtml}
-        </div>
-      </div>
-      <div class="info-card">
-        <h3>Severity Head Output</h3>
-        <div class="kv-row">
-          <span class="kv-key">Model prediction</span>
-          <span class="kv-val" style="color:var(--blue-700)">${sevNice}${uncertain ? ' (uncertain)' : ''}</span>
-        </div>
-        <div class="kv-row">
-          <span class="kv-key">Source</span>
-          <span class="kv-val">${data.severity_source === "drugbank_kg" ? "🗄️ DrugBank KG" : "🤖 Bio_ClinicalBERT (fine-tuned)"}</span>
-        </div>
-        ${data.kg_context?.known_interaction ? `<div class="kv-row"><span class="kv-key">KG severity</span><span class="kv-val" style="text-transform:capitalize">🗄️ ${data.kg_context.known_interaction.severity_label} (DrugBank)</span></div>` : ''}
-        <div style="margin-top:.75rem">
-          <div class="section-label" style="font-size:.65rem;margin-bottom:.4rem">All class probabilities</div>
-          ${sevBarsHtml}
-        </div>
-      </div>
-    </div>
+    ${heatmap}
 
-    
-    <div class="info-card" style="margin-bottom:0">
-      <h3>Lipinski Physicochemical Properties</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem">
-        ${lipHtml}
+    <details class="tech-details">
+      <summary>Technical details</summary>
+      <div class="tech-details-body">
+        <div class="cards-row">
+          <div class="info-card">
+            <h3>Named Entity Recognition</h3>
+            <div class="section-label" style="font-size:.68rem;margin-bottom:.35rem">Detected drug entities</div>
+            <div class="detected-drugs">${detectedHtml}</div>
+            <div style="margin-top:1rem">
+              <div class="kv-row"><span class="kv-key">Total detected</span><span class="kv-val">${detected.length || drugs.length} drugs</span></div>
+              <div class="kv-row"><span class="kv-key">Inference text</span><span class="kv-val" style="font-size:.78rem">${data.inference_text || ''}</span></div>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3>Knowledge Graph (reference)</h3>
+            ${kgRowsHtml}
+            ${kgHtml}
+          </div>
+        </div>
+
+        <div class="cards-row">
+          <div class="info-card">
+            <h3>Interaction Head Output</h3>
+            <div class="kv-row">
+              <span class="kv-key">Predicted class</span>
+              <span class="kv-val" style="color:var(--blue-700)">${intType}</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Confidence</span>
+              <span class="kv-val">${Math.round((intConf[data.interaction_type]||0)*100)}%</span>
+            </div>
+            <div style="margin-top:.75rem">
+              <div class="section-label" style="font-size:.65rem;margin-bottom:.4rem">All class probabilities</div>
+              ${intBarsHtml}
+            </div>
+          </div>
+          <div class="info-card">
+            <h3>Severity Head Output</h3>
+            <div class="kv-row">
+              <span class="kv-key">Model prediction</span>
+              <span class="kv-val" style="color:var(--blue-700)">${sevNice}${uncertain ? ' (uncertain)' : ''}</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">Source</span>
+              <span class="kv-val">Trained model (Bio_ClinicalBERT)</span>
+            </div>
+            ${data.kg_context?.known_interaction ? `<div class="kv-row"><span class="kv-key">KG severity (reference)</span><span class="kv-val" style="text-transform:capitalize">${data.kg_context.known_interaction.severity_label}</span></div>` : ''}
+            <div style="margin-top:.75rem">
+              <div class="section-label" style="font-size:.65rem;margin-bottom:.4rem">All class probabilities</div>
+              ${sevBarsHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card" style="margin-bottom:0">
+          <h3>Lipinski Physicochemical Properties</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem">
+            ${lipHtml}
+          </div>
+        </div>
       </div>
-    </div>
+    </details>
   `;
 
   el.classList.add('visible');
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function openPrintableSummary() {
+  if (!lastPrintPayload) return;
+  const w = window.open('', '_blank', 'noopener');
+  if (!w) { showFormMsg('check-form-msg', 'Allow pop-ups to print the summary.'); return; }
+  const profile = loadPatientProfile();
+  const meds = activePatientMeds(loadPatientMeds());
+  let body = '';
+  if (lastPrintPayload.type === 'single') {
+    const { data, drugs, sevNice, intType } = lastPrintPayload;
+    body = `
+      <h2>MedGuard pair summary</h2>
+      <p><strong>Drugs:</strong> ${drugs.join(' + ')}</p>
+      <p><strong>Prediction:</strong> ${sevNice} — ${intType}</p>
+      <p><strong>What to do:</strong> ${data.plain_guidance || '—'}</p>
+      <p><strong>Why:</strong> ${data.interaction_reason || '—'}</p>
+      ${data.evidence_text ? `<p><strong>DrugBank evidence:</strong> ${esc(data.evidence_text)}</p>` : ''}
+      ${isDataLimited(data) ? '<p><em>Data limited — missing KG and/or Lipinski features for one or both drugs.</em></p>' : ''}
+    `;
+  } else {
+    body = `<h2>MedGuard multi-pair summary</h2><p><strong>Medications:</strong> ${lastPrintPayload.drugs.join(', ')}</p>`;
+    lastPrintPayload.pairResults.forEach(({ drugA, drugB, result }) => {
+      const intType = getDisplayInteractionLabel(result.interaction_type, result.severity_label);
+      body += `<hr><p><strong>${drugA} + ${drugB}</strong> — ${result.severity_label} · ${intType}</p>
+        <p>${result.plain_guidance || ''}</p>`;
+    });
+  }
+  w.document.write(`<!DOCTYPE html><html><head><title>MedGuard summary</title>
+    <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;line-height:1.5;font-size:14px}h2{color:#1e4d9b}hr{margin:1rem 0;border:0;border-top:1px solid #e2e8f0}</style></head><body>
+    <p style="font-size:12px;color:#64748b">Academic demo — not for clinical use. Generated ${new Date().toLocaleString()}.</p>
+    ${profile.age ? `<p><strong>Age:</strong> ${profile.age}</p>` : ''}
+    ${profile.conditions ? `<p><strong>Conditions:</strong> ${profile.conditions}</p>` : ''}
+    ${profile.allergies ? `<p><strong>Allergies (user-entered):</strong> ${profile.allergies}</p>` : ''}
+    ${meds.length ? `<p><strong>Active medicines on device:</strong> ${meds.map(m => m.name).join(', ')}</p>` : ''}
+    ${body}
+    <p style="margin-top:2rem;font-size:12px">Confirm all information with your pharmacist or clinician.</p>
+    </body></html>`);
+  w.document.close();
+  w.focus();
+  w.print();
+}
+
 function showMultiResults(pairResults, drugs) {
   const el = document.getElementById('results');
-  const sorted = [...pairResults].sort((a, b) => {
-    const ra = SEVERITY_RANK[a.result.severity_label] ?? 0;
-    const rb = SEVERITY_RANK[b.result.severity_label] ?? 0;
-    return rb - ra;
-  });
+  const sorted = sortPairsBySeverityDesc(pairResults);
   const top = sorted[0]?.result || { severity_label: 'safe', severity_level: 0 };
   const topSev = top.severity_label || 'safe';
   const riskyCount = sorted.filter(p => (SEVERITY_RANK[p.result.severity_label] ?? 0) > 0).length;
@@ -1053,16 +2640,25 @@ function showMultiResults(pairResults, drugs) {
   });
   const grouped = Array.from(reasonGroups.values()).slice(0, 4);
 
+  lastPrintPayload = { type: 'multi', pairResults: sorted, drugs };
+  const printBtn = document.getElementById('print-summary-btn');
+  if (printBtn) printBtn.style.display = 'inline-flex';
+
   const pairCards = sorted.map(({ drugA, drugB, result }) => {
     const sev = result.severity_label || 'safe';
-    const intType = getDisplayInteractionLabel(result.interaction_type, sev);
-    const source = result.severity_source === 'drugbank_kg' ? 'DrugBank KG' : 'Model';
+    const rawCat = result.interaction_type || 'unknown';
+    const hasKg = !!(result.kg_context && result.kg_context.known_interaction);
+    const support = hasKg ? 'Model prediction · DrugBank edge as reference' : 'Model prediction · no DrugBank edge';
+    const limited = isDataLimited(result);
     return `
       <div class="info-card" style="margin-bottom:.85rem;border-left:4px solid ${result.severity_color || '#93c5fd'}">
         <div class="kv-row"><span class="kv-key"><strong>${drugA} + ${drugB}</strong></span><span class="kv-val" style="text-transform:capitalize">${sev}</span></div>
-        <div class="kv-row"><span class="kv-key">Interaction</span><span class="kv-val">${intType}</span></div>
-        <div class="kv-row"><span class="kv-key">Source</span><span class="kv-val">${source}</span></div>
-        ${result.evidence_text ? `<div class="kg-desc"><strong>Evidence:</strong> ${result.evidence_text}</div>` : ''}
+        <div class="kv-row"><span class="kv-key">Model category</span><span class="kv-val">${esc(rawCat)} (not severity)</span></div>
+        ${headsDisagreeNoteHtml(result.interaction_type, sev)}
+        ${limited ? `<div class="result-chips">${dataLimitedChipHtml()}</div>` : ''}
+        <div class="kv-row"><span class="kv-key">How built</span><span class="kv-val">${support}</span></div>
+        ${drugBankFallbackStripHtml(result)}
+        ${result.evidence_text ? `<div class="kg-desc"><strong>DrugBank evidence (reference):</strong> ${esc(result.evidence_text)}</div>` : ''}
         <div class="kg-desc">${result.interaction_reason || 'No additional reason available.'}</div>
         <div class="kg-desc" style="border-left-color:#86efac"><strong>What to do:</strong> ${result.plain_guidance || 'Consult clinician/pharmacist for personalized advice.'}</div>
       </div>
@@ -1077,11 +2673,13 @@ function showMultiResults(pairResults, drugs) {
 
   const groupedHtml = grouped.map(g => `
     <div style="margin-bottom:.75rem;padding:.7rem .8rem;border:1px solid var(--gray-100);border-radius:8px;background:#fff">
-      <div style="font-size:.82rem;color:var(--gray-700);margin-bottom:.35rem"><strong style="text-transform:capitalize">${g.severity}</strong> · ${DDI_LABELS[g.interactionType] || g.interactionType}</div>
+      <div style="font-size:.82rem;color:var(--gray-700);margin-bottom:.35rem"><strong style="text-transform:capitalize">${g.severity}</strong> · ${getDisplayInteractionLabel(g.interactionType, g.severity)}</div>
       <div style="font-size:.82rem;color:var(--gray-600);margin-bottom:.35rem">${g.reason}</div>
       <div style="font-size:.8rem;color:var(--gray-500)">Pairs: ${g.pairs.join(', ')}</div>
     </div>
   `).join('');
+
+  const heatmapMulti = buildPairMatrixHtml(drugs, sorted);
 
   el.innerHTML = `
     <div class="severity-banner ${topSev}">
@@ -1091,6 +2689,7 @@ function showMultiResults(pairResults, drugs) {
         <div class="sev-sub">${drugs.length} medications · ${pairResults.length} pairs analyzed · ${riskyCount} pair(s) with caution/warning/danger</div>
       </div>
     </div>
+    ${heatmapMulti}
     <div class="cards-row">
       <div class="info-card">
         <h3>Top Critical Pairs</h3>
@@ -1128,8 +2727,8 @@ async function refreshAssistantStatus() {
     const r = await fetch(`${API_BASE}/api/assistant/status`);
     const d = await r.json();
     const problems = [];
-    if (!d.anthropic_sdk_installed) problems.push('Anthropic SDK missing (pip install -r requirements-llm.txt).');
-    if (!d.anthropic_api_key_configured) problems.push('ANTHROPIC_API_KEY not set on the server (set env var, restart python main.py).');
+    if (!d.anthropic_sdk_installed) problems.push('The optional chat assistant is not installed on this server.');
+    if (!d.anthropic_api_key_configured) problems.push('The optional chat assistant is not enabled on this server (all checks above still work).');
     if (problems.length) {
       el.textContent = problems.join(' ');
       sendBtn.disabled = true;
@@ -1215,6 +2814,471 @@ document.getElementById('assistant-input').addEventListener('keydown', e => {
 });
 
 refreshAssistantStatus();
+
+/* ── Same-page patient medication space (localStorage) ── */
+const PATIENT_MAX = 12;
+const PATIENT_MEDS_KEY = 'medguard_patient_meds_v1';
+const PATIENT_TODAY_KEY = 'medguard_patient_today_v1';
+
+function patientTodayDate() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function loadPatientMeds() {
+  try {
+    const raw = localStorage.getItem(PATIENT_MEDS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
+
+function savePatientMeds(meds) {
+  localStorage.setItem(PATIENT_MEDS_KEY, JSON.stringify(meds));
+}
+
+function loadPatientToday() {
+  const date = patientTodayDate();
+  try {
+    const raw = localStorage.getItem(PATIENT_TODAY_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (!parsed || parsed.date !== date) return { date, entries: {} };
+    return { date, entries: parsed.entries || {} };
+  } catch { return { date, entries: {} }; }
+}
+
+function savePatientToday(log) {
+  localStorage.setItem(PATIENT_TODAY_KEY, JSON.stringify(log));
+}
+
+function parsePatientTimes(text) {
+  return String(text || '').split(/[,;\s]+/).map(t => t.trim()).filter(Boolean).map(t => {
+    const m = t.match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return '';
+    const hh = Math.min(23, Math.max(0, Number(m[1])));
+    const mm = Math.min(59, Math.max(0, Number(m[2])));
+    return `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+  }).filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).sort();
+}
+
+function activePatientMeds(meds) {
+  return meds.filter(m => m.active);
+}
+
+function setMode(mode) {
+  document.querySelectorAll('.mode-tabs button').forEach(b => {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll('.mode-panel').forEach(p => {
+    const on = p.id === `mode-${mode}`;
+    p.classList.toggle('active', on);
+    p.hidden = !on;
+  });
+  if (mode === 'today') renderToday();
+  if (mode === 'patient') renderPatientList();
+  if (mode === 'pipeline') renderPipelineSignals();
+  if (mode === 'graph') prefillGraphFromLastCheck();
+  if (mode === 'check') refreshAssistantStatus();
+}
+
+document.querySelectorAll('.mode-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => setMode(btn.dataset.mode));
+});
+document.querySelector('.mode-nav')?.addEventListener('keydown', e => {
+  const tabs = [...document.querySelectorAll('.mode-tabs button')];
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  let next = -1;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+  if (e.key === 'Home') next = 0;
+  if (e.key === 'End') next = tabs.length - 1;
+  if (next < 0) return;
+  e.preventDefault();
+  tabs[next].focus();
+  setMode(tabs[next].dataset.mode);
+});
+
+document.getElementById('add-drug-btn')?.addEventListener('click', () => commitDrugInput());
+
+['patient-name', 'patient-note', 'patient-times'].forEach(id => {
+  document.getElementById(id)?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      document.getElementById('patient-check-btn')?.click();
+    }
+  });
+});
+
+function renderPatientList() {
+  const meds = loadPatientMeds();
+  const active = activePatientMeds(meds).length;
+  document.getElementById('patient-count').textContent =
+    `${active} active / ${meds.length} total · limit ${PATIENT_MAX} active`;
+  const el = document.getElementById('patient-list');
+  if (!meds.length) {
+    el.innerHTML = '<div class="patient-empty">No medications yet. Add one below.</div>';
+    return;
+  }
+  el.innerHTML = meds.map(m => `
+    <article class="patient-med ${m.active ? '' : 'paused'}" data-id="${m.id}">
+      <div>
+        <h3>${m.name} ${drugMatchesAllergy(m.name) ? allergyChipHtml() : ''}</h3>
+        <div class="patient-med-meta">${m.active ? 'Active' : 'Paused'}${m.note ? ' · ' + m.note : ''}${m.foodNote ? ' · Food: ' + m.foodNote : ''}</div>
+        <span class="patient-hint" style="display:block;margin-top:.35rem">Food note (your label)</span>
+        <select class="patient-food-select" data-food-for="${m.id}" aria-label="Food note for ${m.name}">
+          <option value="" ${!m.foodNote ? 'selected' : ''}>— no note —</option>
+          <option value="with food" ${m.foodNote === 'with food' ? 'selected' : ''}>with food</option>
+          <option value="empty stomach" ${m.foodNote === 'empty stomach' ? 'selected' : ''}>empty stomach</option>
+        </select>
+        <div class="patient-times" data-times-for="${m.id}">${(m.times||[]).map(t => `<span class="patient-time-chip">${t}</span>`).join('') || '<span class="patient-hint">No times</span>'}</div>
+        <div class="patient-times-edit" data-edit-for="${m.id}" hidden style="margin-top:.5rem;display:none;gap:.45rem;flex-wrap:wrap;align-items:center">
+          <input type="text" class="patient-times-input" value="${esc((m.times||[]).join(', ') || '08:00, 20:00')}" aria-label="Edit times for ${esc(m.name)}" style="min-height:48px;min-width:12rem;padding:.45rem .65rem;border:1.5px solid var(--gray-200);border-radius:10px;font:inherit" />
+          <button type="button" data-act="save-times" class="patient-mini-btn" style="background:var(--blue-600);color:#fff;border-color:var(--blue-600)">Save times</button>
+          <button type="button" data-act="cancel-times" class="patient-mini-btn">Cancel</button>
+        </div>
+      </div>
+      <div class="patient-row-actions">
+        <button type="button" data-act="edit-times">Edit times</button>
+        <button type="button" data-act="toggle">${m.active ? 'Pause' : 'Activate'}</button>
+        <button type="button" class="danger" data-act="remove">Remove</button>
+      </div>
+    </article>`).join('');
+  el.querySelectorAll('.patient-med').forEach(row => {
+    const id = row.getAttribute('data-id');
+    const foodSel = row.querySelector('[data-food-for]');
+    if (foodSel) {
+      foodSel.addEventListener('change', () => {
+        const list = loadPatientMeds();
+        const target = list.find(x => x.id === id);
+        if (!target) return;
+        target.foodNote = foodSel.value;
+        savePatientMeds(list);
+        renderPatientList();
+      });
+    }
+    const timesView = row.querySelector(`[data-times-for="${id}"]`);
+    const timesEdit = row.querySelector(`[data-edit-for="${id}"]`);
+    row.querySelector('[data-act="edit-times"]')?.addEventListener('click', () => {
+      if (timesView) timesView.style.display = 'none';
+      if (timesEdit) { timesEdit.hidden = false; timesEdit.style.display = 'flex'; }
+    });
+    row.querySelector('[data-act="cancel-times"]')?.addEventListener('click', () => {
+      if (timesEdit) { timesEdit.hidden = true; timesEdit.style.display = 'none'; }
+      if (timesView) timesView.style.display = '';
+    });
+    row.querySelector('[data-act="save-times"]')?.addEventListener('click', () => {
+      const raw = timesEdit?.querySelector('.patient-times-input')?.value || '';
+      const times = parsePatientTimes(raw);
+      if (!times.length) {
+        showFormMsg('patient-form-msg', 'Enter at least one time as HH:MM (example: 08:00, 20:00).');
+        return;
+      }
+      const list = loadPatientMeds();
+      const target = list.find(x => x.id === id);
+      if (!target) return;
+      target.times = times;
+      savePatientMeds(list);
+      renderPatientList();
+      renderToday();
+    });
+    row.querySelector('[data-act="toggle"]').addEventListener('click', () => {
+      const list = loadPatientMeds();
+      const target = list.find(x => x.id === id);
+      if (!target) return;
+      if (!target.active && activePatientMeds(list).length >= PATIENT_MAX) {
+        showFormMsg('patient-form-msg', `Active medication limit is ${PATIENT_MAX}.`);
+        return;
+      }
+      target.active = !target.active;
+      savePatientMeds(list);
+      renderPatientList();
+    });
+    row.querySelector('[data-act="remove"]').addEventListener('click', () => {
+      savePatientMeds(loadPatientMeds().filter(x => x.id !== id));
+      renderPatientList();
+    });
+  });
+}
+
+function renderTodayRowHtml(med, time, log) {
+  const key = `${med.id}|${time}`;
+  const status = log.entries[key];
+  const food = med.foodNote ? ` · Food: ${med.foodNote}` : '';
+  return `<div class="patient-today-row ${status ? 'done' : ''}" data-key="${key}">
+      <div class="t">${time}</div>
+      <div>
+        <strong>${med.name}</strong>
+        <div class="patient-med-meta">${status === 'taken' ? 'Marked taken' : status === 'skipped' ? 'Marked skipped' : 'Due'}${med.note ? ' · ' + med.note : ''}${food}</div>
+      </div>
+      <div class="patient-row-actions" style="flex-direction:row">
+        <button type="button" data-st="taken">Taken</button>
+        <button type="button" data-st="skipped">Skip</button>
+        ${status ? '<button type="button" data-st="">Undo</button>' : ''}
+      </div>
+    </div>`;
+}
+
+function renderToday() {
+  const meds = activePatientMeds(loadPatientMeds());
+  const log = loadPatientToday();
+  document.getElementById('today-date-label').textContent = log.date;
+  const slots = [];
+  meds.forEach(m => (m.times || []).forEach(t => slots.push({ med: m, time: t, bucket: timeOfDayBucket(t) })));
+  let taken = 0, skipped = 0;
+  slots.forEach(({ med, time }) => {
+    const st = log.entries[`${med.id}|${time}`];
+    if (st === 'taken') taken += 1;
+    if (st === 'skipped') skipped += 1;
+  });
+  renderProgressRing(slots.length, taken, skipped);
+
+  const el = document.getElementById('today-list');
+  if (!slots.length) {
+    el.innerHTML = '<div class="patient-empty">No active medicines with times yet. Add times under My medications.</div>';
+    return;
+  }
+  const order = ['morning', 'afternoon', 'evening', 'night'];
+  el.innerHTML = order.map(bucket => {
+    const group = slots.filter(s => s.bucket === bucket).sort((a, b) => a.time.localeCompare(b.time) || a.med.name.localeCompare(b.med.name));
+    if (!group.length) return '';
+    const rows = group.map(({ med, time }) => renderTodayRowHtml(med, time, log)).join('');
+    return `<section class="today-period"><h3>${TODAY_PERIOD_META[bucket].title}</h3>${rows}</section>`;
+  }).join('');
+  el.querySelectorAll('.patient-today-row').forEach(row => {
+    const key = row.getAttribute('data-key');
+    row.querySelectorAll('button[data-st]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = loadPatientToday();
+        const st = btn.getAttribute('data-st');
+        if (!st) delete next.entries[key];
+        else next.entries[key] = st;
+        savePatientToday(next);
+        renderToday();
+      });
+    });
+  });
+}
+
+let patientPending = null;
+
+function severityRankOf(result) {
+  const sev = String(result?.severity_label || 'safe').toLowerCase().trim();
+  return SEVERITY_RANK[sev] ?? 0;
+}
+
+function sortPairsBySeverityDesc(pairs) {
+  return [...(pairs || [])].sort((a, b) => {
+    const rb = severityRankOf(b.result);
+    const ra = severityRankOf(a.result);
+    if (rb !== ra) return rb - ra; // danger first
+    const nameA = `${a.drugA} ${a.drugB}`.toLowerCase();
+    const nameB = `${b.drugA} ${b.drugB}`.toLowerCase();
+    return nameA.localeCompare(nameB);
+  });
+}
+
+function renderPatientPending() {
+  const box = document.getElementById('patient-pending');
+  if (!patientPending) { box.innerHTML = ''; return; }
+  const { draft } = patientPending;
+  const pairs = sortPairsBySeverityDesc(patientPending.pairs);
+  patientPending.pairs = pairs; // keep stored order identical to on-screen order
+  const cards = pairs.map(p => {
+    const sev = String(p.result.severity_label || 'safe').toLowerCase().trim();
+    const rawCat = p.result.interaction_type || 'unknown';
+    const limited = isDataLimited(p.result);
+    return `<article class="patient-conflict ${sev}" data-severity-rank="${severityRankOf(p.result)}">
+      <div class="sev-icon" aria-hidden="true">${SEV_ICONS[sev] || '💊'}</div>
+      <div class="patient-conflict-body">
+        <div class="sev-label" style="text-transform:capitalize;font-weight:700;color:var(--blue-700)">${esc(sev)}</div>
+        <p style="margin:.2rem 0"><strong>Model category:</strong> ${esc(rawCat)} (not severity)</p>
+        ${headsDisagreeNoteHtml(p.result.interaction_type, sev)}
+        <h3>${esc(p.drugA)} + ${esc(p.drugB)}</h3>
+        ${limited ? dataLimitedChipHtml() : ''}
+        ${drugBankFallbackStripHtml(p.result)}
+        <p>${esc(p.result.interaction_reason || '')}</p>
+        ${p.result.evidence_text ? `<p><strong>DrugBank evidence (reference):</strong> ${esc(p.result.evidence_text)}</p>` : ''}
+        <p><strong>What to do:</strong> ${esc(p.result.plain_guidance || '')}</p>
+      </div>
+    </article>`;
+  }).join('');
+  box.innerHTML = `
+    <div class="patient-disclaimer">
+      Ready to add <strong>${esc(draft.name)}</strong>${drugMatchesAllergy(draft.name) ? ` ${allergyChipHtml()}` : ''}${pairs.length ? ` · ${pairs.length} pair check${pairs.length===1?'':'s'}` : ' · first medicine on your list'}.
+      Conflict cards are ordered by severity (danger → warning → caution → safe). Times are yours. Guidance below is from MedGuard.
+    </div>
+    <div class="patient-pending-actions">
+      <button type="button" id="patient-save-btn" class="patient-mini-btn" style="background:var(--blue-600);color:#fff;border-color:var(--blue-600)">Save to my list</button>
+      <button type="button" id="patient-cancel-btn" class="patient-mini-btn">Cancel</button>
+      <span class="patient-hint">Save stays visible while you scroll the cards.</span>
+    </div>
+    ${cards || '<div class="patient-empty">No other active medicines to compare against.</div>'}`;
+  document.getElementById('patient-save-btn').addEventListener('click', () => {
+    const list = loadPatientMeds();
+    list.push({
+      id: (crypto.randomUUID ? crypto.randomUUID() : `m_${Date.now()}`),
+      name: draft.name,
+      note: draft.note,
+      times: draft.times,
+      foodNote: draft.foodNote || '',
+      active: true,
+      createdAt: new Date().toISOString(),
+    });
+    savePatientMeds(list);
+    patientPending = null;
+    document.getElementById('patient-name').value = '';
+    document.getElementById('patient-note').value = '';
+    document.getElementById('patient-times').value = '08:00, 20:00';
+    renderPatientPending();
+    renderPatientList();
+    setMode('patient');
+  });
+  document.getElementById('patient-cancel-btn').addEventListener('click', () => {
+    patientPending = null;
+    renderPatientPending();
+  });
+}
+
+document.getElementById('patient-check-btn').addEventListener('click', async () => {
+  const progress = document.getElementById('patient-progress');
+  const btn = document.getElementById('patient-check-btn');
+  const name = (document.getElementById('patient-name').value || '').trim().replace(/\s+/g, ' ');
+  const note = (document.getElementById('patient-note').value || '').trim();
+  const times = parsePatientTimes(document.getElementById('patient-times').value);
+  const foodNote = (document.getElementById('patient-food').value || '').trim();
+  const list = loadPatientMeds();
+  patientPending = null;
+  renderPatientPending();
+  renderAllergyBannerForName(name);
+  if (!name) { showFormMsg('patient-form-msg', 'Enter a medication name.'); return; }
+  if (drugMatchesAllergy(name)) {
+    renderAllergyBannerForName(name);
+  }
+  if (!times.length) { showFormMsg('patient-form-msg', 'Add at least one time as HH:MM (example: 08:00, 20:00).'); return; }
+  if (activePatientMeds(list).length >= PATIENT_MAX) { showFormMsg('patient-form-msg', `Active medication limit is ${PATIENT_MAX}.`); return; }
+  if (list.some(m => m.name.toLowerCase() === name.toLowerCase())) { showFormMsg('patient-form-msg', 'That medication is already on your list.'); return; }
+
+  const draft = { name, note, times, foodNote, active: true };
+  const others = activePatientMeds(list).map(m => m.name);
+  if (!others.length) {
+    patientPending = { draft, pairs: [] };
+    renderPatientPending();
+    return;
+  }
+
+  btn.disabled = true;
+  const total = others.length;
+  let completed = 0;
+  progress.textContent = `Checking pair 1 of ${total}…`;
+  try {
+    const pairs = await Promise.all(others.map(async (other) => {
+      const result = await analyzePair(name, other);
+      completed += 1;
+      progress.textContent = `Checking pair ${Math.min(completed + 1, total)} of ${total}… (${completed} finished)`;
+      return { drugA: name, drugB: other, result };
+    }));
+    patientPending = { draft, pairs: sortPairsBySeverityDesc(pairs) };
+    renderPatientPending();
+    progress.textContent = `Done — ${total} of ${total} pairs`;
+  } catch (err) {
+    showFormMsg('patient-form-msg', err.message || 'Conflict check failed. Is the API running?');
+    progress.textContent = '';
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+function bindProfileFields() {
+  const profile = loadPatientProfile();
+  const ageEl = document.getElementById('profile-age');
+  const condEl = document.getElementById('profile-conditions');
+  const allEl = document.getElementById('profile-allergies');
+  if (ageEl) ageEl.value = profile.age ?? '';
+  if (condEl) condEl.value = profile.conditions ?? '';
+  if (allEl) allEl.value = profile.allergies ?? '';
+  const persist = () => {
+    savePatientProfile({
+      age: ageEl?.value ?? '',
+      conditions: condEl?.value ?? '',
+      allergies: allEl?.value ?? '',
+    });
+    renderPatientList();
+    const pname = (document.getElementById('patient-name')?.value || '').trim();
+    if (pname) renderAllergyBannerForName(pname);
+  };
+  [ageEl, condEl, allEl].forEach(el => { if (el) el.addEventListener('change', persist); });
+  if (allEl) allEl.addEventListener('blur', persist);
+}
+
+const DEMO_PATIENT_MEDS = [
+  { name: 'Warfarin', times: ['08:00', '20:00'], foodNote: '', note: '' },
+  { name: 'Aspirin', times: ['08:00'], foodNote: 'with food', note: '' },
+  { name: 'Simvastatin', times: ['21:00'], foodNote: '', note: '' },
+  { name: 'Amiodarone', times: ['08:00', '14:00'], foodNote: 'with food', note: '' },
+];
+
+function loadDemoPatient() {
+  const meds = DEMO_PATIENT_MEDS.map(entry => ({
+    id: (crypto.randomUUID ? crypto.randomUUID() : `m_${Date.now()}_${Math.random()}`),
+    name: entry.name,
+    note: entry.note || '',
+    times: entry.times,
+    foodNote: entry.foodNote || '',
+    active: true,
+    createdAt: new Date().toISOString(),
+  }));
+  savePatientMeds(meds);
+  patientPending = null;
+  renderPatientPending();
+  renderPatientList();
+  renderToday();
+  setMode('patient');
+}
+
+function resetDemoData() {
+  if (!confirm('Delete all saved data on this device?')) return;
+  localStorage.removeItem(PATIENT_MEDS_KEY);
+  localStorage.removeItem(PATIENT_TODAY_KEY);
+  patientPending = null;
+  document.getElementById('patient-name').value = '';
+  document.getElementById('patient-note').value = '';
+  document.getElementById('patient-times').value = '08:00, 20:00';
+  document.getElementById('patient-food').value = '';
+  renderPatientPending();
+  renderPatientList();
+  renderToday();
+  renderAllergyBannerForName('');
+  showFormMsg('reset-form-msg', 'Saved medications and today’s checklist were cleared.');
+}
+
+document.getElementById('load-demo-btn')?.addEventListener('click', loadDemoPatient);
+document.getElementById('reset-demo-btn')?.addEventListener('click', resetDemoData);
+document.getElementById('patient-name')?.addEventListener('input', e => renderAllergyBannerForName((e.target.value || '').trim()));
+document.getElementById('print-summary-btn')?.addEventListener('click', openPrintableSummary);
+document.getElementById('text-size-down')?.addEventListener('click', () => {
+  const idx = TEXT_SCALE_STEPS.indexOf(currentTextScale);
+  applyTextScale(TEXT_SCALE_STEPS[Math.max(0, (idx >= 0 ? idx : 1) - 1)]);
+});
+document.getElementById('text-size-up')?.addEventListener('click', () => {
+  const idx = TEXT_SCALE_STEPS.indexOf(currentTextScale);
+  applyTextScale(TEXT_SCALE_STEPS[Math.min(TEXT_SCALE_STEPS.length - 1, (idx >= 0 ? idx : 1) + 1)]);
+});
+
+document.getElementById('cta-patient')?.addEventListener('click', () => setMode('patient'));
+document.getElementById('cta-check')?.addEventListener('click', () => setMode('check'));
+document.getElementById('brand-home')?.addEventListener('click', e => { e.preventDefault(); setMode('home'); });
+document.getElementById('kg-load-btn')?.addEventListener('click', loadKgSubgraph);
+
+initTextScale();
+bindProfileFields();
+refreshHealthBanner();
+setInterval(refreshHealthBanner, 30000);
+setMode('home');
+renderPatientList();
 
 </script>
 </body>
