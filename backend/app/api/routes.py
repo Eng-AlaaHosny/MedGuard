@@ -2,11 +2,12 @@
 import os
 import pickle
 import sqlite3
+import time
 import torch
 import numpy as np
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from typing import List, Dict, Optional, Tuple
+from typing import List, Dict, Optional, Tuple, Any
 from app.models.medguard_model import MedGuardModel, DDI_LABELS, NER_LABELS, SEVERITY_LABELS, SEVERITY_COLORS, KG_DIM, LIPINSKI_DIM
 from app.knowledge_graph.graph_builder import DrugKnowledgeGraph
 from app.data.lipinski_processor import LipinskiProcessor
@@ -27,6 +28,9 @@ class DDIRequest(BaseModel):
     drug_a: str
     drug_b: str
     text: Optional[str] = ''
+    # When true, response includes a `trace` object (timings, tokens, rule flags).
+    # Default false keeps every existing client path unchanged.
+    trace: Optional[bool] = False
 
 # this class groups logic for DetectedEntity
 class DetectedEntity(BaseModel):
@@ -54,6 +58,7 @@ class DDIResponse(BaseModel):
     lipinski_context: Dict
     confidence: Dict
     modality_coverage: Dict
+    trace: Optional[Dict[str, Any]] = None
 
 # this function is used to get resources
 def get_resources():
@@ -243,35 +248,94 @@ def build_lipinski_context(drug_a: str, drug_b: str, lip: Optional[LipinskiProce
             result[drug_name] = {'available': False, 'status': 'Data Unavailable — drug not in Lipinski dataset'}
     return result
 
+def _ms_since(t0: float) -> float:
+    return round((time.perf_counter() - t0) * 1000, 1)
+
+def _sync_device(device: str) -> None:
+    if str(device).startswith('cuda') and torch.cuda.is_available():
+        torch.cuda.synchronize()
+
+def _token_trace(tokenizer, input_ids_1d, offset_mapping, attention_mask_1d) -> List[Dict[str, Any]]:
+    """Real tokenizer pieces only (non-pad). Spans are token index inclusive ranges from offset map."""
+    ids = input_ids_1d.tolist() if hasattr(input_ids_1d, 'tolist') else list(input_ids_1d)
+    mask = attention_mask_1d.tolist() if hasattr(attention_mask_1d, 'tolist') else list(attention_mask_1d)
+    pieces = tokenizer.convert_ids_to_tokens(ids)
+    out = []
+    for i, (tok, mid, off) in enumerate(zip(pieces, mask, offset_mapping)):
+        if int(mid) == 0:
+            continue
+        ts, te = int(off[0]), int(off[1])
+        out.append({'index': i, 'token': tok, 'id': int(ids[i]), 'char_start': ts, 'char_end': te})
+    return out
+
 # this function is used to handle run pair inference
-def run_pair_inference(drug_a: str, drug_b: str, inference_text: Optional[str]=None) -> DDIResponse:
+def run_pair_inference(drug_a: str, drug_b: str, inference_text: Optional[str]=None, include_trace: bool=False) -> DDIResponse:
     m, im, t, graph, lip = get_resources()
     device = str(next(m.parameters()).device)
     drug_a = drug_a.strip()
     drug_b = drug_b.strip()
     if not drug_a or not drug_b:
         raise HTTPException(status_code=400, detail='Both drug_a and drug_b are required.')
+    used_default_template = not (inference_text and inference_text.strip())
     if inference_text and inference_text.strip():
         infer_txt = inference_text.strip()
     else:
         infer_txt = f'{drug_a} and {drug_b} may interact. Concurrent use of {drug_a} with {drug_b} should be monitored.'
+    # Demo UI also sends a fixed template sentence; treat both as template for honest tracing.
+    frontend_template = f'The combination of {drug_a} and {drug_b} may result in a drug interaction.'
+    is_template_sentence = used_default_template or infer_txt == frontend_template
+
+    t_all = time.perf_counter()
+    trace: Dict[str, Any] = {}
+
+    t0 = time.perf_counter()
     encoding = t(infer_txt, return_tensors='pt', truncation=True, padding='max_length', max_length=MAX_LENGTH, return_offsets_mapping=True)
     input_ids = encoding['input_ids'].to(device)
     attention_mask = encoding['attention_mask'].to(device)
     offset_mapping = encoding['offset_mapping'].squeeze(0).tolist()
+    if include_trace:
+        trace['tokenization_ms'] = _ms_since(t0)
+
+    t0 = time.perf_counter()
     spans_a = find_token_span(drug_a, offset_mapping, infer_txt)
     spans_b = find_token_span(drug_b, offset_mapping, infer_txt)
+    if include_trace:
+        trace['span_lookup_ms'] = _ms_since(t0)
+
+    t0 = time.perf_counter()
     kg_emb_a = get_kg_tensor(drug_a, graph, device)
     kg_emb_b = get_kg_tensor(drug_b, graph, device)
     lip_feats_a = get_lipinski_tensor(drug_a, lip, graph, device)
     lip_feats_b = get_lipinski_tensor(drug_b, lip, graph, device)
+    if include_trace:
+        trace['modality_lookup_ms'] = _ms_since(t0)
+
     modality_coverage = {drug_a: {'kg_embedding': kg_emb_a is not None, 'lipinski_features': lip_feats_a is not None, 'token_span_found': spans_a is not None}, drug_b: {'kg_embedding': kg_emb_b is not None, 'lipinski_features': lip_feats_b is not None, 'token_span_found': spans_b is not None}}
+
+    dual_forward = not (im is None or im is m)
     with torch.no_grad():
+        t0 = time.perf_counter()
+        _sync_device(device)
         outputs = m(input_ids=input_ids, attention_mask=attention_mask, drug_a_spans=spans_a, drug_b_spans=spans_b, kg_embedding_a=kg_emb_a, kg_embedding_b=kg_emb_b, lipinski_feats_a=lip_feats_a, lipinski_feats_b=lip_feats_b)
-        if im is None or im is m:
+        _sync_device(device)
+        if include_trace:
+            # Live demo: stage3 checkpoint owns NER + severity heads on this forward.
+            trace['forward_ner_severity_ms'] = _ms_since(t0)
+        if not dual_forward:
             interaction_outputs = outputs
+            if include_trace:
+                trace['forward_interaction_ms'] = trace.get('forward_ner_severity_ms')
+                trace['dual_forward'] = False
         else:
+            t0 = time.perf_counter()
+            _sync_device(device)
             interaction_outputs = im(input_ids=input_ids, attention_mask=attention_mask, drug_a_spans=spans_a, drug_b_spans=spans_b, kg_embedding_a=kg_emb_a, kg_embedding_b=kg_emb_b, lipinski_feats_a=lip_feats_a, lipinski_feats_b=lip_feats_b)
+            _sync_device(device)
+            if include_trace:
+                trace['forward_interaction_ms'] = _ms_since(t0)
+                trace['dual_forward'] = True
+
+    t0 = time.perf_counter()
     interaction_probs = torch.softmax(interaction_outputs['interaction_logits'], dim=-1).squeeze(0)
     interaction_idx = int(interaction_probs.argmax().item())
     interaction_type = DDI_LABELS.get(interaction_idx, 'false')
@@ -294,12 +358,43 @@ def run_pair_inference(drug_a: str, drug_b: str, inference_text: Optional[str]=N
         if SEVERITY_RANK.get(kg_label, 0) > SEVERITY_RANK.get(severity_label, 0):
             guide_label = kg_label
     plain_guidance = SEVERITY_GUIDANCE.get(guide_label, 'Discuss this combination with a clinician/pharmacist before use.')
-    return DDIResponse(inference_text=infer_txt, detected_entities=entities, interaction_type=interaction_type, interaction_type_idx=interaction_idx, interaction_source=interaction_source, severity_label=severity_label, severity_level=severity_idx, severity_color=severity_color, severity_source=severity_source, interaction_reason=interaction_reason, evidence_text=evidence_text, evidence_source=evidence_source, plain_guidance=plain_guidance, kg_context=kg_context, lipinski_context=lipinski_context, confidence=confidence, modality_coverage=modality_coverage)
+    if include_trace:
+        trace['postprocess_ms'] = _ms_since(t0)
+        trace['total_ms'] = _ms_since(t_all)
+        pool_a = 'span-mean' if spans_a else 'CLS fallback (span not found)'
+        pool_b = 'span-mean' if spans_b else 'CLS fallback (span not found)'
+        trace['pooling'] = {'drug_a': pool_a, 'drug_b': pool_b, 'method_note': 'Live span-trained checkpoints use span-mean when the drug name is found in the inference text; otherwise CLS.'}
+        trace['spans'] = {
+            'drug_a': {'token_range': spans_a[0] if spans_a else None, 'found': spans_a is not None},
+            'drug_b': {'token_range': spans_b[0] if spans_b else None, 'found': spans_b is not None},
+        }
+        trace['tokens'] = _token_trace(t, input_ids.squeeze(0).cpu(), offset_mapping, attention_mask.squeeze(0).cpu())
+        trace['architecture'] = {
+            'kg_dim': KG_DIM,
+            'lipinski_dim': LIPINSKI_DIM,
+            'max_length': MAX_LENGTH,
+            'label': 'fixed architecture (not measured per request)',
+        }
+        trace['rule_flags'] = {
+            'template_sentence': is_template_sentence,
+            'kg_zero_vector_a': kg_emb_a is None,
+            'kg_zero_vector_b': kg_emb_b is None,
+            'lipinski_zero_vector_a': lip_feats_a is None,
+            'lipinski_zero_vector_b': lip_feats_b is None,
+            'span_missing_a': spans_a is None,
+            'span_missing_b': spans_b is None,
+            'dual_forward': dual_forward,
+            'heads_disagree': interaction_type == 'false' and severity_label in {'caution', 'warning', 'danger'},
+            'kg_edge_present': bool(known),
+        }
+        trace['device'] = device
+
+    return DDIResponse(inference_text=infer_txt, detected_entities=entities, interaction_type=interaction_type, interaction_type_idx=interaction_idx, interaction_source=interaction_source, severity_label=severity_label, severity_level=severity_idx, severity_color=severity_color, severity_source=severity_source, interaction_reason=interaction_reason, evidence_text=evidence_text, evidence_source=evidence_source, plain_guidance=plain_guidance, kg_context=kg_context, lipinski_context=lipinski_context, confidence=confidence, modality_coverage=modality_coverage, trace=trace if include_trace else None)
 
 @router.post('/analyze', response_model=DDIResponse)
 # this async function is used to handle analyze interaction
 async def analyze_interaction(request: DDIRequest):
-    return run_pair_inference(request.drug_a, request.drug_b, request.text)
+    return run_pair_inference(request.drug_a, request.drug_b, request.text, include_trace=bool(request.trace))
 
 @router.get('/health')
 # this function is used to handle health check
@@ -313,3 +408,28 @@ def list_kg_drugs(limit: int=50):
         raise HTTPException(status_code=503, detail='Knowledge Graph not loaded.')
     drugs = list(kg.drug_name_to_id.keys())[:limit]
     return {'count': len(kg.drug_name_to_id), 'sample': drugs}
+
+
+@router.get('/kg/subgraph')
+def kg_subgraph(drug_a: str, drug_b: str, limit: int = 8):
+    """Return a small DrugBank neighbourhood around two drugs for the demo graph view."""
+    if kg is None:
+        raise HTTPException(status_code=503, detail='Knowledge Graph not loaded.')
+    a = (drug_a or '').strip()
+    b = (drug_b or '').strip()
+    if not a or not b:
+        raise HTTPException(status_code=400, detail='drug_a and drug_b are required.')
+    limit = max(1, min(int(limit or 8), 20))
+    resolved_a = resolve_name_for_kg(a, kg) or a
+    resolved_b = resolve_name_for_kg(b, kg) or b
+    payload = kg.build_pair_subgraph(resolved_a, resolved_b, limit=limit)
+    payload['query_a'] = a
+    payload['query_b'] = b
+    payload['node_count'] = len(payload.get('nodes') or [])
+    payload['edge_count'] = len(payload.get('edges') or [])
+    if payload['node_count'] == 0:
+        raise HTTPException(
+            status_code=404,
+            detail=f'Neither "{a}" nor "{b}" resolved to a node in the local DrugBank knowledge graph.',
+        )
+    return payload

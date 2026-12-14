@@ -481,6 +481,72 @@
     margin-top: 1rem;
   }
   .signals-panel h3 { font-size: 1rem; color: var(--blue-800); margin-bottom: .65rem; }
+  .trace-time-bar {
+    display: flex;
+    height: 1.35rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    margin: .5rem 0 .75rem;
+    background: var(--gray-100);
+  }
+  .trace-time-bar span {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+  }
+  .trace-time-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .75rem;
+    font-size: .85rem;
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+  }
+  .trace-stage {
+    border: 1.5px solid var(--gray-200);
+    border-radius: 12px;
+    padding: .75rem .9rem;
+    margin-bottom: .55rem;
+    background: var(--white);
+  }
+  .trace-stage h4 {
+    font-size: .92rem;
+    color: var(--blue-800);
+    margin-bottom: .35rem;
+  }
+  .trace-stage p { font-size: .88rem; color: var(--gray-800); line-height: 1.45; margin: .2rem 0; }
+  .trace-stage .meta { font-size: .85rem; color: var(--gray-600); }
+  .trace-amber {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .trace-amber h4 { color: #92400e; }
+  .trace-token-chip {
+    display: inline-block;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: .85rem;
+    padding: .12rem .35rem;
+    margin: .12rem;
+    border-radius: 6px;
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    color: var(--blue-800);
+  }
+  .trace-token-chip.span-a { background: #dcfce7; border-color: #86efac; }
+  .trace-token-chip.span-b { background: #ffedd5; border-color: #fdba74; }
+  .btn-show-compute {
+    min-height: 48px;
+    margin: .75rem 0 1rem;
+    padding: .55rem 1rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--blue-600);
+    background: var(--blue-50);
+    color: var(--blue-800);
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
 
   .kg-explorer-wrap { margin-top: 1rem; }
   .kg-form-row {
@@ -1450,8 +1516,9 @@
         </svg>
       </div>
       <p class="patient-hint" style="margin-bottom:1rem">Template inference text means drug identity, KG embeddings, and Lipinski features usually matter more than free clinical wording.</p>
-      <div class="signals-panel">
-        <h3>Which signals were used</h3>
+      <div class="signals-panel" id="pipeline-compute">
+        <h3>How this was computed</h3>
+        <p class="patient-hint" style="margin-bottom:.65rem">Examiner walkthrough: run <strong>Warfarin + Aspirin</strong>, then open this panel and step 1→10 (~60s). Values marked “not measured” were not returned by the server.</p>
         <div id="pipeline-signals-content"><p class="patient-hint">Run a check on the <strong>Check interactions</strong> tab first; the last analyzed pair will appear here.</p></div>
       </div>
     </div>
@@ -2093,16 +2160,48 @@ function renderPipelineSignals() {
     return;
   }
   const data = ctx.result;
-  const drugs = [ctx.drugA, ctx.drugB].filter(Boolean);
+  const drugA = ctx.drugA;
+  const drugB = ctx.drugB;
+  const drugs = [drugA, drugB].filter(Boolean);
   const kg = data.kg_context || {};
-  const edge = kg.known_interaction ? 'Known KG edge (reference)' : 'No known edge for this pair';
+  const lip = data.lipinski_context || {};
+  const trace = data.trace || null;
+  const flags = trace?.rule_flags || {};
+  const arch = trace?.architecture || {};
+  const pool = trace?.pooling || {};
+  const edge = kg.known_interaction
+    ? `Known KG edge (reference)${kg.known_interaction.description ? ' — ' + String(kg.known_interaction.description).slice(0, 180) : ''}`
+    : (kg.status || 'No known edge for this pair');
+
+  const stage = (n, title, body, amber=false) =>
+    `<div class="trace-stage${amber ? ' trace-amber' : ''}" id="trace-stage-${n}">
+      <h4>${n}. ${title}</h4>${body}</div>`;
+
+  const entities = (data.detected_entities || []).map(e => esc(e.text)).join(', ') || 'none returned';
+  const intTop = Object.entries(data.confidence?.interaction || {}).sort((a,b)=>b[1]-a[1])[0];
+  const sevTop = Object.entries(data.confidence?.severity || {}).sort((a,b)=>b[1]-a[1])[0];
+
   el.innerHTML = `
-    <p style="font-size:.92rem;margin-bottom:.75rem"><strong>Last pair:</strong> ${ctx.drugA} + ${ctx.drugB} · ${SEVERITY_LABELS_NICE[data.severity_label] || data.severity_label} · ${getDisplayInteractionLabel(data.interaction_type, data.severity_label)}</p>
-    ${buildCoverageHtml(data, drugs)}
-  <h4 style="margin:.85rem 0 .45rem;font-size:.88rem;color:var(--blue-700)">KG edge</h4>
-  <p class="explain-line">${edge}${kg.known_interaction?.description ? ' — ' + kg.known_interaction.description.slice(0, 200) : ''}</p>
-  <h4 style="margin:.85rem 0 .45rem;font-size:.88rem;color:var(--blue-700)">Model outputs</h4>
-  <p class="explain-line">Interaction: <strong>${getDisplayInteractionLabel(data.interaction_type, data.severity_label)}</strong> · Severity: <strong>${SEVERITY_LABELS_NICE[data.severity_label] || data.severity_label}</strong></p>`;
+    <p style="font-size:.92rem;margin-bottom:.75rem"><strong>Last pair:</strong> ${esc(drugA)} + ${esc(drugB)} · ${SEVERITY_LABELS_NICE[data.severity_label] || data.severity_label} · Model category: ${esc(data.interaction_type || 'unknown')}</p>
+    ${buildTraceTimeBarHtml(trace)}
+    ${buildMissingDataCardsHtml(data, drugA, drugB)}
+    ${stage(1, 'Drugs entered', `<p><strong>${esc(drugA)}</strong> + <strong>${esc(drugB)}</strong></p><p class="meta">Source: request fields (real).</p>`)}
+    ${stage(2, 'Inference text', `<p>${esc(data.inference_text || 'not measured')}</p><p class="meta">${flags.template_sentence === true ? 'Template / demo sentence path (demo sends a fixed template).' : flags.template_sentence === false ? 'Caller-supplied text (not the server default).' : 'Template flag: not measured.'}</p>`, flags.template_sentence === true)}
+    ${stage(3, 'Tokenization', `<p>Time: <strong>${fmtMs(trace?.tokenization_ms)}</strong> · max_length ${arch.max_length != null ? arch.max_length : 'not measured'}</p>${buildTokenChipsHtml(trace)}`)}
+    ${stage(4, 'Span lookup & pooling', `<p>Drug A: <strong>${esc(pool.drug_a || (data.modality_coverage?.[drugA]?.token_span_found ? 'span found' : 'not measured'))}</strong></p><p>Drug B: <strong>${esc(pool.drug_b || (data.modality_coverage?.[drugB]?.token_span_found ? 'span found' : 'not measured'))}</strong></p><p class="meta">${esc(pool.method_note || 'Span-mean when found; CLS fallback otherwise (live span-trained checkpoints).')}</p><p class="meta">Span lookup: ${fmtMs(trace?.span_lookup_ms)}</p>`, !!(flags.span_missing_a || flags.span_missing_b))}
+    ${stage(5, 'DrugBank KG embeddings', `<p>${esc(drugA)}: ${data.modality_coverage?.[drugA]?.kg_embedding ? 'embedding present' : 'missing → zero vector'}</p><p>${esc(drugB)}: ${data.modality_coverage?.[drugB]?.kg_embedding ? 'embedding present' : 'missing → zero vector'}</p><p class="meta">Lookup time (KG+Lipinski together): ${fmtMs(trace?.modality_lookup_ms)}</p><p class="meta">Edge: ${esc(edge)}</p>`, !!(flags.kg_zero_vector_a || flags.kg_zero_vector_b || data.modality_coverage?.[drugA]?.kg_embedding === false || data.modality_coverage?.[drugB]?.kg_embedding === false))}
+    ${stage(6, 'Lipinski chemistry features', `<p>${esc(drugA)}: ${data.modality_coverage?.[drugA]?.lipinski_features ? 'features present' : 'missing → zero vector'}${lip[drugA]?.available ? ` · MW ${lip[drugA].molecular_weight}` : ''}</p><p>${esc(drugB)}: ${data.modality_coverage?.[drugB]?.lipinski_features ? 'features present' : 'missing → zero vector'}${lip[drugB]?.available ? ` · MW ${lip[drugB].molecular_weight}` : ''}</p>`, !!(flags.lipinski_zero_vector_a || flags.lipinski_zero_vector_b))}
+    ${stage(7, 'Feature fusion (architecture)', `<p>KG dim = <strong>${arch.kg_dim != null ? arch.kg_dim : 'not measured'}</strong> · Lipinski dim = <strong>${arch.lipinski_dim != null ? arch.lipinski_dim : 'not measured'}</strong></p><p class="meta">${esc(arch.label || 'Fixed architecture constants from the model definition — not measured per request.')}</p>`)}
+    ${stage(8, 'Forward pass — NER + severity checkpoint', `<p>Time: <strong>${fmtMs(trace?.forward_ner_severity_ms)}</strong></p><p class="meta">Device: ${esc(trace?.device || 'not measured')} · Dual-forward serving: ${flags.dual_forward === true ? 'yes (two FP32 forwards)' : flags.dual_forward === false ? 'no (single forward reused)' : 'not measured'}</p>`)}
+    ${stage(9, 'Forward pass — interaction checkpoint', `<p>Time: <strong>${fmtMs(trace?.forward_interaction_ms)}</strong></p><p class="meta">${flags.dual_forward === false ? 'Same forward as stage 8 (interaction head on shared pass).' : 'Separate stage-2 interaction checkpoint forward.'}</p>`)}
+    ${stage(10, 'Heads, confidence & guidance', `
+      <p>Model category: <strong>${esc(data.interaction_type || 'not measured')}</strong>${intTop ? ` (${Math.round(intTop[1]*100)}%)` : ''}</p>
+      <p>Severity: <strong>${esc(SEVERITY_LABELS_NICE[data.severity_label] || data.severity_label || 'not measured')}</strong>${sevTop ? ` (${Math.round(sevTop[1]*100)}%)` : ''}</p>
+      <p>NER entities: ${entities}</p>
+      <p class="meta">Post-process: ${fmtMs(trace?.postprocess_ms)} · Heads disagree flag: ${flags.heads_disagree === true ? 'yes' : flags.heads_disagree === false ? 'no' : 'not measured'} · KG edge present: ${flags.kg_edge_present === true ? 'yes' : flags.kg_edge_present === false ? 'no' : 'not measured'}</p>
+      ${buildCoverageHtml(data, drugs)}
+    `, !!flags.heads_disagree)}
+  `;
 }
 
 function renderProgressRing(total, taken, skipped) {
@@ -2217,13 +2316,106 @@ async function analyzePair(drugA, drugB) {
   const res = await fetch(`${API_BASE}/api/analyze`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ drug_a: drugA, drug_b: drugB, text })
+    body: JSON.stringify({ drug_a: drugA, drug_b: drugB, text, trace: true })
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: res.statusText }));
     throw new Error(err.detail || 'API error');
   }
   return res.json();
+}
+
+function jumpToPipelineCompute() {
+  setMode('pipeline');
+  renderPipelineSignals();
+  const host = document.getElementById('pipeline-compute');
+  if (host) host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showComputeButtonHtml() {
+  return `<button type="button" class="btn-show-compute" data-act="show-compute">Show how this was computed</button>`;
+}
+
+function bindShowComputeButtons(root) {
+  (root || document).querySelectorAll('[data-act="show-compute"]').forEach(btn => {
+    btn.addEventListener('click', jumpToPipelineCompute);
+  });
+}
+
+function fmtMs(v) {
+  if (v == null || v === '' || Number.isNaN(Number(v))) return 'not measured';
+  return `${Number(v)} ms`;
+}
+
+function buildMissingDataCardsHtml(data, drugA, drugB) {
+  const cov = data.modality_coverage || {};
+  const flags = data.trace?.rule_flags || {};
+  const cards = [];
+  const rows = [
+    { drug: drugA, kg: cov[drugA]?.kg_embedding, lip: cov[drugA]?.lipinski_features, span: cov[drugA]?.token_span_found,
+      kgZero: flags.kg_zero_vector_a, lipZero: flags.lipinski_zero_vector_a, spanMiss: flags.span_missing_a },
+    { drug: drugB, kg: cov[drugB]?.kg_embedding, lip: cov[drugB]?.lipinski_features, span: cov[drugB]?.token_span_found,
+      kgZero: flags.kg_zero_vector_b, lipZero: flags.lipinski_zero_vector_b, spanMiss: flags.span_missing_b },
+  ];
+  rows.forEach(r => {
+    if (!r.drug) return;
+    if (r.kg === false || r.kgZero === true) {
+      cards.push(`<div class="trace-stage trace-amber"><h4>${esc(r.drug)} — KG embedding missing</h4><p>KG embedding missing → zero vector used (real fusion path in the model).</p></div>`);
+    }
+    if (r.lip === false || r.lipZero === true) {
+      cards.push(`<div class="trace-stage trace-amber"><h4>${esc(r.drug)} — Lipinski features missing</h4><p>Lipinski features missing → zero vector used.</p></div>`);
+    }
+    if (r.span === false || r.spanMiss === true) {
+      cards.push(`<div class="trace-stage trace-amber"><h4>${esc(r.drug)} — token span not found</h4><p>Span missing → CLS fallback for that drug (not span-mean).</p></div>`);
+    }
+  });
+  return cards.join('');
+}
+
+function buildTraceTimeBarHtml(trace) {
+  if (!trace) {
+    return `<p class="patient-hint">Timing bar: not measured (request had no <code>trace</code>).</p>`;
+  }
+  const parts = [
+    { key: 'tokenization_ms', label: 'Tokenize', color: '#93c5fd' },
+    { key: 'span_lookup_ms', label: 'Spans', color: '#86efac' },
+    { key: 'modality_lookup_ms', label: 'KG/Lipinski', color: '#fcd34d' },
+    { key: 'forward_ner_severity_ms', label: 'Forward NER+sev', color: '#c4b5fd' },
+    { key: 'forward_interaction_ms', label: 'Forward interaction', color: '#fda4af' },
+    { key: 'postprocess_ms', label: 'Post', color: '#cbd5e1' },
+  ];
+  const measured = parts.map(p => ({ ...p, ms: trace[p.key] })).filter(p => p.ms != null && Number(p.ms) >= 0);
+  if (!measured.length) {
+    return `<p class="patient-hint">Timing bar: not measured.</p>`;
+  }
+  // Avoid double-counting when dual_forward is false (interaction ms copied from ner+sev).
+  let forBar = measured;
+  if (trace.dual_forward === false) {
+    forBar = measured.filter(p => p.key !== 'forward_interaction_ms');
+  }
+  const total = forBar.reduce((s, p) => s + Number(p.ms), 0) || 1;
+  const bar = forBar.map(p => `<span style="width:${Math.max(2, (Number(p.ms) / total) * 100)}%;background:${p.color}" title="${esc(p.label)}: ${p.ms} ms"></span>`).join('');
+  const legend = forBar.map(p => `<span><i style="display:inline-block;width:.65rem;height:.65rem;border-radius:2px;background:${p.color};margin-right:.25rem"></i>${esc(p.label)} ${p.ms} ms</span>`).join('');
+  const totalLine = trace.total_ms != null ? `<p class="meta">Total (server): <strong>${fmtMs(trace.total_ms)}</strong></p>` : `<p class="meta">Total (server): not measured</p>`;
+  return `<div class="trace-time-bar" aria-label="Inference time split">${bar}</div><div class="trace-time-legend">${legend}</div>${totalLine}`;
+}
+
+function buildTokenChipsHtml(trace) {
+  const tokens = trace?.tokens;
+  if (!Array.isArray(tokens) || !tokens.length) {
+    return `<p class="patient-hint">Tokens: not measured.</p>`;
+  }
+  const sa = trace.spans?.drug_a?.token_range;
+  const sb = trace.spans?.drug_b?.token_range;
+  const inRange = (i, rng) => Array.isArray(rng) && i >= rng[0] && i <= rng[1];
+  const chips = tokens.slice(0, 64).map(tok => {
+    let cls = 'trace-token-chip';
+    if (inRange(tok.index, sa)) cls += ' span-a';
+    if (inRange(tok.index, sb)) cls += ' span-b';
+    return `<span class="${cls}" title="id=${tok.id} chars ${tok.char_start}-${tok.char_end}">${esc(tok.token)}</span>`;
+  }).join('');
+  const more = tokens.length > 64 ? `<span class="patient-hint">… ${tokens.length - 64} more</span>` : '';
+  return `<div>${chips}${more}</div><p class="meta">Green = drug A span · Orange = drug B span</p>`;
 }
 
 async function analyze() {
@@ -2492,6 +2684,8 @@ function showResults(data, drugs) {
       </div>
     </div>
     ${drugBankFallbackStripHtml(data)}
+    ${buildMissingDataCardsHtml(data, drugs[0], drugs[1])}
+    ${showComputeButtonHtml()}
 
     <div class="guidance-block">
       <div class="section-label" style="margin-bottom:.4rem">What to do</div>
@@ -2573,6 +2767,7 @@ function showResults(data, drugs) {
   `;
 
   el.classList.add('visible');
+  bindShowComputeButtons(el);
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -2687,8 +2882,10 @@ function showMultiResults(pairResults, drugs) {
       <div>
         <div class="sev-label" style="text-transform:capitalize">Overall risk: ${SEVERITY_LABELS_NICE[topSev] || topSev}</div>
         <div class="sev-sub">${drugs.length} medications · ${pairResults.length} pairs analyzed · ${riskyCount} pair(s) with caution/warning/danger</div>
+        <div class="sev-sub">Pipeline stepper uses the top-severity pair (${esc(sorted[0]?.drugA || '')} + ${esc(sorted[0]?.drugB || '')}).</div>
       </div>
     </div>
+    ${showComputeButtonHtml()}
     ${heatmapMulti}
     <div class="cards-row">
       <div class="info-card">
@@ -2707,6 +2904,7 @@ function showMultiResults(pairResults, drugs) {
   `;
 
   el.classList.add('visible');
+  bindShowComputeButtons(el);
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -3114,6 +3312,7 @@ function renderPatientPending() {
     <div class="patient-pending-actions">
       <button type="button" id="patient-save-btn" class="patient-mini-btn" style="background:var(--blue-600);color:#fff;border-color:var(--blue-600)">Save to my list</button>
       <button type="button" id="patient-cancel-btn" class="patient-mini-btn">Cancel</button>
+      <button type="button" class="btn-show-compute" data-act="show-compute" style="margin:0">Show how this was computed</button>
       <span class="patient-hint">Save stays visible while you scroll the cards.</span>
     </div>
     ${cards || '<div class="patient-empty">No other active medicines to compare against.</div>'}`;
@@ -3141,6 +3340,7 @@ function renderPatientPending() {
     patientPending = null;
     renderPatientPending();
   });
+  bindShowComputeButtons(box);
 }
 
 document.getElementById('patient-check-btn').addEventListener('click', async () => {
@@ -3181,7 +3381,10 @@ document.getElementById('patient-check-btn').addEventListener('click', async () 
       progress.textContent = `Checking pair ${Math.min(completed + 1, total)} of ${total}… (${completed} finished)`;
       return { drugA: name, drugB: other, result };
     }));
-    patientPending = { draft, pairs: sortPairsBySeverityDesc(pairs) };
+    const sortedPairs = sortPairsBySeverityDesc(pairs);
+    patientPending = { draft, pairs: sortedPairs };
+    // Trace the last-checked set via the highest-severity pair (same as multi Check tab).
+    setLastAnalyzeFromMulti(sortedPairs, [name, ...others]);
     renderPatientPending();
     progress.textContent = `Done — ${total} of ${total} pairs`;
   } catch (err) {
