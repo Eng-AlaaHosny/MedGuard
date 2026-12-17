@@ -348,8 +348,33 @@ def run_pair_inference(drug_a: str, drug_b: str, inference_text: Optional[str]=N
     entities = decode_ner(infer_txt, outputs['ner_logits'], offset_mapping)
     confidence = {'interaction': {DDI_LABELS[i]: round(float(interaction_probs[i].item()), 4) for i in range(len(DDI_LABELS))}, 'severity': {SEVERITY_LABELS[i]: round(float(severity_probs[i].item()), 4) for i in range(len(SEVERITY_LABELS))}}
     kg_context = build_kg_context(drug_a, drug_b, graph)
+    model_severity_label = severity_label
+    model_interaction_type = interaction_type
+    kg_no_edge_note = ''
+    # Hybrid fallback (proposal §8): on the names-only template sentence the learned heads
+    # over-call risk, so when DrugBank has no interaction edge the model alone may not assert
+    # caution/warning/danger. Caller-supplied real text is left to the model.
+    if is_template_sentence and isinstance(kg_context, dict) and not kg_context.get('known_interaction') and SEVERITY_RANK.get(severity_label, 0) > 0:
+        both_in_kg = bool(kg_context.get('drug_a_in_graph')) and bool(kg_context.get('drug_b_in_graph'))
+        if both_in_kg:
+            severity_label = 'safe'
+            severity_idx = 0
+            severity_source = 'kg_no_edge'
+            kg_no_edge_note = f'No documented interaction in DrugBank. This is not proof of safety. (The model\'s {model_severity_label} score on the template sentence was overridden.)'
+            if interaction_type != 'false':
+                interaction_type = 'false'
+                interaction_idx = next((i for i, l in DDI_LABELS.items() if l == 'false'), 0)
+                interaction_source = 'kg_no_edge'
+        elif SEVERITY_RANK.get(severity_label, 0) > SEVERITY_RANK['caution']:
+            severity_label = 'caution'
+            severity_idx = SEVERITY_RANK['caution']
+            severity_source = 'kg_data_unavailable'
+            kg_no_edge_note = f'Data unavailable: at least one drug is not in the DrugBank knowledge graph, so the model\'s {model_severity_label} score could not be verified; capped at caution.'
+        severity_color = SEVERITY_COLORS.get(severity_label, '#28a745')
     lipinski_context = build_lipinski_context(drug_a, drug_b, lip, graph)
     interaction_reason = build_interaction_reason(interaction_type, kg_context, drug_a, drug_b, severity_label)
+    if kg_no_edge_note:
+        interaction_reason = f'{drug_a} and {drug_b}: {kg_no_edge_note}'
     evidence_text, evidence_source = extract_pair_evidence(kg_context, severity_label)
     guide_label = severity_label
     known = (kg_context or {}).get('known_interaction') if isinstance(kg_context, dict) else None
@@ -358,6 +383,10 @@ def run_pair_inference(drug_a: str, drug_b: str, inference_text: Optional[str]=N
         if SEVERITY_RANK.get(kg_label, 0) > SEVERITY_RANK.get(severity_label, 0):
             guide_label = kg_label
     plain_guidance = SEVERITY_GUIDANCE.get(guide_label, 'Discuss this combination with a clinician/pharmacist before use.')
+    if severity_source == 'kg_no_edge':
+        plain_guidance = 'No documented interaction was found in DrugBank for this pair. This is not proof of safety; confirm with a clinician or pharmacist.'
+    elif severity_source == 'kg_data_unavailable':
+        plain_guidance = 'Data unavailable for at least one medicine. Discuss this combination with a clinician or pharmacist before use.'
     if include_trace:
         trace['postprocess_ms'] = _ms_since(t0)
         trace['total_ms'] = _ms_since(t_all)
@@ -386,6 +415,9 @@ def run_pair_inference(drug_a: str, drug_b: str, inference_text: Optional[str]=N
             'dual_forward': dual_forward,
             'heads_disagree': interaction_type == 'false' and severity_label in {'caution', 'warning', 'danger'},
             'kg_edge_present': bool(known),
+            'kg_calibrated': severity_source != 'model',
+            'model_severity_label': model_severity_label,
+            'model_interaction_type': model_interaction_type,
         }
         trace['device'] = device
 

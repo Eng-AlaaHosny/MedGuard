@@ -11,6 +11,8 @@ Do **not** mix these categories. Several “false + danger” cases are **not** 
 
 ---
 
+> **Update 17 Dec 2026.** Pairs in this section were measured **before** the DrugBank fallback. On the demo’s template sentence, when DrugBank has no interaction edge for the pair, the banner now shows **“No documented interaction — not proof of safety”** instead of the raw model severity. Vitamin C + Vitamin D and Multivitamin + Loratadine now display that way. **The raw model output is unchanged** (Vitamin C + D is still *warning*, Multivitamin + Loratadine still *danger*; shown under the banner and in Technical details). Say so openly: the false alarm is a model weakness that the fallback **masks on the template path**, it is not a model fix. Real-sentence input is never overridden. Cause (measured): the model classifies the sentence, and the invented template sentence is not like the corpus sentences it was trained on.
+
 ## 1 · False alarms (severity over-prediction)
 
 | Pair | Model | Note |
@@ -19,7 +21,7 @@ Do **not** mix these categories. Several “false + danger” cases are **not** 
 | Multivitamin + Loratadine | advise / **danger** | Routine OTC; danger over-called |
 | Loratadine + Cetirizine | advise / **danger** | Duplicate antihistamine → caution at most, not danger |
 
-**Spoken:** “Vitamin C and Vitamin D is a false alarm. We do not hide it.”
+**Spoken:** “Vitamin C and Vitamin D is a false alarm of the raw model. The interface now shows ‘No documented interaction’ because DrugBank has no edge for the pair, and it still shows the raw model score underneath. We do not hide it.”
 
 ---
 

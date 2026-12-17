@@ -1,5 +1,8 @@
 venv/
 backend/venv/
+node_modules/
+patient-app/node_modules/
+patient-app/dist/
 **/__pycache__/
 *.pyc
 *.pyo
@@ -30,3 +33,18 @@ MedGuard_Report_220717702.pdf
 backend/app/reports/_make_*.py
 backend/app/reports/_integrity_check.py
 backend/app/reports/_pair_check.py
+
+# Defense-week local backup (checkpoints/KG/DB copies)
+_defense_backup_*/
+
+# Archived React prototype deps if present
+archive/patient-app/node_modules/
+archive/patient-app/dist/
+
+# Step-1 local backup of routes.py/demo.html (18 Dec)
+_backup_2026-12-18_step1/
+
+# Local run logs
+backend/app/reports/*.log
+backend/app/reports/*.err
+

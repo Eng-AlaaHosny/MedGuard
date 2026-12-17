@@ -8,7 +8,8 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from app.api.routes import run_pair_inference
 router = APIRouter(prefix='/assistant', tags=['assistant'])
-DEFAULT_ANTHROPIC_MODEL = os.environ.get('ANTHROPIC_MODEL', 'claude-3-5-haiku-20241022')
+# Prefer current Haiku; override with ANTHROPIC_MODEL if needed.
+DEFAULT_ANTHROPIC_MODEL = os.environ.get('ANTHROPIC_MODEL', 'claude-haiku-5-5')
 MAX_TOOL_ROUNDS = 6
 MAX_TOKENS = 4096
 MEDGUARD_TOOL = {'name': 'medguard_analyze_pair', 'description': 'Run the MedGuard Bio_ClinicalBERT pipeline on two explicit drug names: NER on the inference text, DDI interaction type, severity, KG context, and Lipinski features. Use this whenever the user asks about interactions, safety of combining two medications, or similar. Pass normalized generic names when possible (e.g. warfarin, ibuprofen). Optional clinical_context is a short user sentence passed through to the model.', 'input_schema': {'type': 'object', 'properties': {'drug_a': {'type': 'string', 'description': 'First drug name (ingredient preferred).'}, 'drug_b': {'type': 'string', 'description': 'Second drug name (ingredient preferred).'}, 'clinical_context': {'type': 'string', 'description': 'Optional short clinical sentence for context.'}}, 'required': ['drug_a', 'drug_b']}}

@@ -6,10 +6,15 @@ Model checkpoint files are intentionally excluded from this repository.
 Place downloaded files in:
 backend/app/models/checkpoints/
 
-Expected files:
+Expected live files (preferred by `main.py`):
+stage2_interaction_span.pt
+stage3_severity_span.pt
+
+Legacy / fallback / experiment files (do not overwrite during defense week):
 stage1_ner_best.pt
 stage2_interaction_best.pt
+stage2_interaction_best_baseline_04190.pt
 stage3_severity_best.pt
-
-Optional legacy fallback (runtime only if present):
+stage3_severity_frozen_trunk.pt
+stage3_severity_frozen_trunk_int8.pt
 best_model_3heads.pt

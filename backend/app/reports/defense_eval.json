@@ -1,0 +1,373 @@
+{
+  "device": "cpu",
+  "code_freeze_note": "Evaluation only. Live checkpoints not retrained.",
+  "ddi_disjoint_n": 1687,
+  "severity_disjoint_n": 260,
+  "sentence_split_leak_note": "Under the 15% sentence split, about 49% of DDI val pairs also appear in train; this script uses pair-disjoint subsets only.",
+  "checkpoints": {
+    "interaction": "C:\\Users\\a\\MedGuard-last\\backend\\app\\models\\checkpoints\\stage2_interaction_span.pt",
+    "severity": "C:\\Users\\a\\MedGuard-last\\backend\\app\\models\\checkpoints\\stage3_severity_span.pt"
+  },
+  "rule_baseline_drugbank_edge": {
+    "definition": "DrugBank KG edge exists -> predict interaction; else no_interaction. Gold positive = DDI label != false.",
+    "n": 1687,
+    "edge_hits": 417,
+    "gold_positives": 366,
+    "accuracy": 0.639,
+    "macro_f1": 0.4936,
+    "binary_f1_interaction": 0.2222,
+    "per_class": {
+      "no_interaction": {
+        "precision": 0.7803,
+        "recall": 0.7502,
+        "f1": 0.765,
+        "support": 1321
+      },
+      "interaction": {
+        "precision": 0.2086,
+        "recall": 0.2377,
+        "f1": 0.2222,
+        "support": 366
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "no_interaction",
+        "interaction"
+      ],
+      "matrix": [
+        [
+          991,
+          330
+        ],
+        [
+          279,
+          87
+        ]
+      ]
+    },
+    "note": "Rule baseline is binary. Neural model reports 5-class macro-F1; do not equate the two numbers directly."
+  },
+  "interaction_span": {
+    "macro_f1": 0.5098,
+    "accuracy": 0.8068,
+    "per_class": {
+      "false": {
+        "f1": 0.8804,
+        "support": 1321
+      },
+      "mechanism": {
+        "f1": 0.5439,
+        "support": 97
+      },
+      "effect": {
+        "f1": 0.6325,
+        "support": 172
+      },
+      "advise": {
+        "f1": 0.4921,
+        "support": 85
+      },
+      "int": {
+        "f1": 0.0,
+        "support": 12
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "false",
+        "mechanism",
+        "effect",
+        "advise",
+        "int"
+      ],
+      "matrix": [
+        [
+          1141,
+          66,
+          62,
+          52,
+          0
+        ],
+        [
+          32,
+          62,
+          2,
+          1,
+          0
+        ],
+        [
+          52,
+          3,
+          111,
+          6,
+          0
+        ],
+        [
+          35,
+          0,
+          3,
+          47,
+          0
+        ],
+        [
+          11,
+          0,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "bootstrap": {
+      "n": 1687,
+      "macro_f1": 0.5098,
+      "ci95_low": 0.4826,
+      "ci95_high": 0.538,
+      "note": "Bootstrap over this split predictions, not retraining seeds."
+    },
+    "sklearn_report": {
+      "false": {
+        "precision": 0.8977,
+        "recall": 0.8637,
+        "f1-score": 0.8804,
+        "support": 1321.0
+      },
+      "mechanism": {
+        "precision": 0.4733,
+        "recall": 0.6392,
+        "f1-score": 0.5439,
+        "support": 97.0
+      },
+      "effect": {
+        "precision": 0.6201,
+        "recall": 0.6453,
+        "f1-score": 0.6325,
+        "support": 172.0
+      },
+      "advise": {
+        "precision": 0.4434,
+        "recall": 0.5529,
+        "f1-score": 0.4921,
+        "support": 85.0
+      },
+      "int": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 12.0
+      },
+      "accuracy": 0.8068,
+      "macro avg": {
+        "precision": 0.4869,
+        "recall": 0.5402,
+        "f1-score": 0.5098,
+        "support": 1687.0
+      },
+      "weighted avg": {
+        "precision": 0.8157,
+        "recall": 0.8068,
+        "f1-score": 0.8099,
+        "support": 1687.0
+      }
+    },
+    "meta": {
+      "span_both_found": 1663,
+      "n": 1687
+    }
+  },
+  "modality_sensitivity_interaction": {
+    "label": "sensitivity analysis at inference (model trained WITH KG+Lipinski; zeroing is not a full ablation)",
+    "variants": {
+      "full": {
+        "macro_f1": 0.5098,
+        "note": "Same as interaction_span above."
+      },
+      "zero_kg": {
+        "macro_f1": 0.5093,
+        "bootstrap": {
+          "n": 1687,
+          "macro_f1": 0.5093,
+          "ci95_low": 0.4829,
+          "ci95_high": 0.5368,
+          "note": "Bootstrap over this split predictions, not retraining seeds."
+        }
+      },
+      "zero_lipinski": {
+        "macro_f1": 0.5069,
+        "bootstrap": {
+          "n": 1687,
+          "macro_f1": 0.5069,
+          "ci95_low": 0.479,
+          "ci95_high": 0.5362,
+          "note": "Bootstrap over this split predictions, not retraining seeds."
+        }
+      },
+      "zero_kg_and_lipinski": {
+        "macro_f1": 0.5011,
+        "bootstrap": {
+          "n": 1687,
+          "macro_f1": 0.5011,
+          "ci95_low": 0.474,
+          "ci95_high": 0.5285,
+          "note": "Bootstrap over this split predictions, not retraining seeds."
+        }
+      }
+    }
+  },
+  "severity_span": {
+    "macro_f1": 0.4421,
+    "accuracy": 0.6,
+    "per_class": {
+      "safe": {
+        "f1": 0.7863,
+        "support": 149
+      },
+      "caution": {
+        "f1": 0.0714,
+        "support": 7
+      },
+      "warning": {
+        "f1": 0.5273,
+        "support": 58
+      },
+      "danger": {
+        "f1": 0.3833,
+        "support": 46
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "safe",
+        "caution",
+        "warning",
+        "danger"
+      ],
+      "matrix": [
+        [
+          103,
+          11,
+          10,
+          25
+        ],
+        [
+          0,
+          1,
+          1,
+          5
+        ],
+        [
+          3,
+          5,
+          29,
+          21
+        ],
+        [
+          7,
+          4,
+          12,
+          23
+        ]
+      ]
+    },
+    "bootstrap": {
+      "n": 260,
+      "macro_f1": 0.4421,
+      "ci95_low": 0.3868,
+      "ci95_high": 0.5002,
+      "note": "Bootstrap over this split predictions, not retraining seeds."
+    },
+    "sklearn_report": {
+      "safe": {
+        "precision": 0.9115,
+        "recall": 0.6913,
+        "f1-score": 0.7863,
+        "support": 149.0
+      },
+      "caution": {
+        "precision": 0.0476,
+        "recall": 0.1429,
+        "f1-score": 0.0714,
+        "support": 7.0
+      },
+      "warning": {
+        "precision": 0.5577,
+        "recall": 0.5,
+        "f1-score": 0.5273,
+        "support": 58.0
+      },
+      "danger": {
+        "precision": 0.3108,
+        "recall": 0.5,
+        "f1-score": 0.3833,
+        "support": 46.0
+      },
+      "accuracy": 0.6,
+      "macro avg": {
+        "precision": 0.4569,
+        "recall": 0.4585,
+        "f1-score": 0.4421,
+        "support": 260.0
+      },
+      "weighted avg": {
+        "precision": 0.703,
+        "recall": 0.6,
+        "f1-score": 0.638,
+        "support": 260.0
+      }
+    },
+    "meta": {
+      "span_both_found": 255,
+      "n": 260
+    },
+    "danger_recall": 0.5,
+    "danger_support": 46
+  },
+  "modality_sensitivity_severity": {
+    "label": "sensitivity analysis at inference (not a full ablation)",
+    "variants": {
+      "full": {
+        "macro_f1": 0.4421
+      },
+      "zero_kg": {
+        "macro_f1": 0.431,
+        "bootstrap": {
+          "n": 260,
+          "macro_f1": 0.431,
+          "ci95_low": 0.3721,
+          "ci95_high": 0.498,
+          "note": "Bootstrap over this split predictions, not retraining seeds."
+        }
+      },
+      "zero_lipinski": {
+        "macro_f1": 0.452,
+        "bootstrap": {
+          "n": 260,
+          "macro_f1": 0.452,
+          "ci95_low": 0.3978,
+          "ci95_high": 0.5129,
+          "note": "Bootstrap over this split predictions, not retraining seeds."
+        }
+      },
+      "zero_kg_and_lipinski": {
+        "macro_f1": 0.4327,
+        "bootstrap": {
+          "n": 260,
+          "macro_f1": 0.4327,
+          "ci95_low": 0.3745,
+          "ci95_high": 0.4954,
+          "note": "Bootstrap over this split predictions, not retraining seeds."
+        }
+      }
+    }
+  },
+  "latency": {
+    "n_pairs": 30,
+    "total_seconds": 7.425,
+    "seconds_per_pair_dual_forward": 0.2475,
+    "target_seconds": 0.5,
+    "meets_500ms_target": true,
+    "device": "cpu",
+    "note": "Dual FP32 forwards (severity/NER checkpoint + interaction checkpoint), span pooling, batch size 1."
+  }
+}

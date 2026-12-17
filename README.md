@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| **Course** | SE 4003 — Multidisciplinary Engineering Projects |
+| **Course** | SE 4004 — Software Engineering Capstone Design II |
 | **Institution** | Muğla Sıtkı Koçman University — Software Engineering |
-| **Semester** | 2025–2026 Spring |
+| **Semester** | 2025–2026 |
 | **Author** | Alaa Hosny Saber Hassouba (220717702) |
 
 > **Safety — read first**  
@@ -61,17 +61,31 @@ Training follows a **three-stage curriculum** (NER → interaction → severity)
 
 ## Results
 
-All metrics are **macro-F1** on a **15% validation split** (single training run; no test-set tuning).
+### Live demo (pair-disjoint, span pooling) — prefer these for defense
+
+The demo API uses **span-mean pooling**. After span-consistent retraining, held-out (pair-disjoint) scores are:
+
+| Head | Macro-F1 | Notes |
+|------|----------|-------|
+| Interaction | **0.5098** | `stage2_interaction_span.pt` · n = 1,687 pairs |
+| Severity | **0.4421** | `stage3_severity_span.pt` · n = 260 pairs |
+| Danger recall | **0.50** | Same severity held-out set |
+
+**Proposal target was ~80–85% F1 — that target was not met.** Reasons to state openly: pair-disjoint evaluation is stricter than a leaked sentence split; MedGuard is multi-task and end-to-end; SemEval leaderboard numbers use a different protocol. Do not claim SOTA.
+
+Under the original 15% **sentence** split, about **49%** of DDI validation pairs also appear in training — that is why defense tables should use **pair-disjoint** numbers.
+
+Latency (CPU, dual FP32 forwards): about **0.24 s/pair**, under the **500 ms** target without ONNX.
+
+### Last-semester published path (CLS pooling, historical)
 
 | Stage | Task | Macro-F1 | Notes |
 |-------|------|----------|-------|
 | 1 | NER (B-DRUG + I-DRUG only) | **0.9517** | Class `O` excluded from metric |
-| 2 | Interaction type (5-class) | **0.4190** | DDI Corpus linguistic labels |
+| 2 | Interaction type (5-class) | **0.4190** | Same file under **span** falls to **0.2103** |
 | 3 | Severity (4-class) | **0.3602** | Limited by DDInter name coverage |
 
-**Stage 3 labelling:** **795 / 3,411** sentence pairs (23.31%) received a resolved DDInter severity label; **539** mentions were skipped as drug-class phrases (`class_routing`). The low severity F1 is primarily a **data-linking constraint**, not a modelling failure in isolation.
-
-**Danger recall** on that same severity validation set (68 danger pairs): **0.41** with the training pooling (CLS). The API’s span-mean pooling drops it to **0.16**.
+**Stage 3 labelling:** **795 / 3,411** sentence pairs (23.31%) received a resolved DDInter severity label; **539** mentions were skipped as drug-class phrases (`class_routing`).
 
 **Checkpoints** (not in git): [Google Drive folder](https://drive.google.com/drive/folders/1qBovw44ooOrlT1yP_onUIVjUtQX2CEAq?usp=sharing) — see [CHECKPOINTS.md](CHECKPOINTS.md).
 
@@ -86,14 +100,14 @@ All metrics are **macro-F1** on a **15% validation split** (single training run;
    Stage 3  severity head (trunk was trained again in the submitted run)
    KG and Lipinski are built here and joined at inference. They are not a second encoder.
 
-2. ONLINE — the demo loads two full-precision checkpoints
-   stage3_severity_best.pt       NER + severity
-   stage2_interaction_best.pt    interaction type
+2. ONLINE — the demo loads two full-precision span-trained checkpoints
+   stage3_severity_span.pt       NER + severity
+   stage2_interaction_span.pt    interaction type
    text + KG embedding + Lipinski vector, span-mean pooling
    demo.html  →  POST /api/analyze
 
 3. OPTIONAL
-   POST /api/assistant/chat   (only if ANTHROPIC_API_KEY is set)
+   POST /api/assistant/chat   (only if ANTHROPIC_API_KEY is set; default model claude-haiku-5-5)
 ```
 
 | Component | Details |
@@ -101,8 +115,8 @@ All metrics are **macro-F1** on a **15% validation split** (single training run;
 | **Encoder** | [`emilyalsentzer/Bio_ClinicalBERT`](https://huggingface.co/emilyalsentzer/Bio_ClinicalBERT) (768-d hidden) |
 | **KG** | NetworkX graph from DrugBank interactions; node2vec 128-d (`KG_DIM`) |
 | **Max tokens** | 128 (`MAX_LENGTH`) |
-| **Runtime checkpoints** | `stage3_severity_best.pt` (NER + severity) and `stage2_interaction_best.pt` (interaction). The frozen-trunk file is an experiment and is not what the demo loads. |
-| **Not loaded at runtime** | `stage3_severity_frozen_trunk.pt` and its INT8 copy. Those are experiment files. The original stage files are not overwritten. |
+| **Runtime checkpoints** | `stage3_severity_span.pt` (NER + severity) and `stage2_interaction_span.pt` (interaction). |
+| **Not loaded at runtime** | `stage3_severity_frozen_trunk.pt`, INT8 copy, and April CLS baselines. Experiments only — originals not overwritten. |
 
 
 ---
@@ -145,9 +159,10 @@ Place these files in `backend/app/models/checkpoints/`:
 
 | File | Runtime role |
 |------|----------------|
-| `stage2_interaction_best.pt` | Interaction-type head |
-| `stage3_severity_best.pt` | NER + severity heads |
+| `stage2_interaction_span.pt` | Interaction-type head (**live**) |
+| `stage3_severity_span.pt` | NER + severity heads (**live**) |
 
+Fallbacks if span files are missing: `stage2_interaction_best.pt`, `stage3_severity_best.pt`.  
 `stage1_ner_best.pt` is used only inside the training chain — **not** loaded by the API.
 
 Download: [Google Drive](https://drive.google.com/drive/folders/1qBovw44ooOrlT1yP_onUIVjUtQX2CEAq?usp=sharing) · [CHECKPOINTS.md](CHECKPOINTS.md)
@@ -287,8 +302,10 @@ python -m app.models.trainer --stage all
 
 | File | Loaded by API | Provides |
 |------|---------------|----------|
-| `stage3_severity_best.pt` | Yes (required) | NER + severity |
-| `stage2_interaction_best.pt` | Yes (recommended) | Interaction type |
+| `stage3_severity_span.pt` | Yes (preferred) | NER + severity |
+| `stage2_interaction_span.pt` | Yes (preferred) | Interaction type |
+| `stage3_severity_best.pt` | Fallback | Legacy CLS NER + severity |
+| `stage2_interaction_best.pt` | Fallback | Legacy interaction |
 | `stage1_ner_best.pt` | No | Training chain only |
 | `best_model_3heads.pt` | Legacy fallback | All heads if stage files absent |
 
@@ -317,10 +334,11 @@ Text normalisation for all KB lookups: `normalize_kb_text()` in `kb_normalizatio
 
 | Phase | How drug text is pooled |
 |-------|-------------------------|
-| Stages 2–3 **training** | **[CLS] token** (entity spans not passed to `forward`) |
-| **Inference** | **Token span mean-pooling** on `drug_a` / `drug_b` via `find_token_span()` |
+| Original Stages 2–3 training (April) | **[CLS] token** |
+| Live span-trained Stages 2–3 | **Span-mean** (matches the demo) |
+| **Inference (demo/API)** | **Token span mean-pooling** via `find_token_span()` |
 
-During training, sentence context plus KG/Lipinski side features carry drug identity. At inference, users supply explicit drug names, so span pooling is used. See [Known limitations](#known-limitations).
+**Key finding:** the April CLS report path scored interaction macro-F1 **0.4190**; the same weights under span pooling fell to **0.2103**. Span-consistent retraining restored pair-disjoint interaction macro-F1 to **0.5098**. See [Known limitations](#known-limitations).
 
 ---
 
@@ -330,8 +348,8 @@ During training, sentence context plus KG/Lipinski side features carry drug iden
 MedGuard/
 ├── README.md                     # This file
 ├── CHECKPOINTS.md                # Google Drive download links
-├── PRESENTATION_GUIDE.md         # Demo script and examiner Q&A
-├── ARCHITECTURE_GRAPHS_CN.md     # Mermaid architecture diagrams
+├── DEFENSE_WEEK_SCOPE.md         # Defense week freeze + plan
+├── archive/patient-app/          # Earlier React prototype (not live)
 └── backend/
     ├── main.py                   # FastAPI entry (lifespan loads models + KG)
     ├── requirements.txt          # Core: torch, transformers, fastapi, …
@@ -377,16 +395,20 @@ MedGuard/
 
 ## Known limitations
 
-- **DDInter coverage (~23%)** — only 795 / 3,411 pairs carry severity labels; constrains Stage 3 F1.
+- **DDInter coverage (~23%)** — only 795 / 3,411 pairs carry severity labels; severity measured on ~260 pair-disjoint pairs (wide CIs).
 - **Drug-class mentions** — 539 `class_routing` exclusions; no class→ingredient expansion yet.
-- **Train/inference span mismatch** — CLS pooling in Stages 2–3 vs span pooling at inference. On the report interaction file this changes macro-F1 from 0.4190 to 0.2103.
-- **Sentence-level validation split** — may be optimistic; pair- or document-level split would be stricter.
-- **No probability calibration** — confidences are raw softmax, not ECE-corrected.
+- **Historical CLS/span mismatch** — fixed for the live span checkpoints; April CLS numbers remain historical.
+- **Sentence-level validation split leakage** — ~49% DDI pair overlap; use pair-disjoint metrics for claims.
+- **Demo uses a template sentence** — the model leans on drug identity + KG + Lipinski more than free clinical text.
+- **Two BERT forwards** — quality-gated; one-forward and INT8 failed severity/interaction quality under span serving.
+- **No probability calibration** — confidences are raw softmax.
 - **No automated test suite** — pytest / CI not included.
-- **Incomplete KG/Lipinski coverage** — zero vectors + `modality_coverage` flags in API responses.
-- **No modality ablation** — contribution of text vs KG vs Lipinski not isolated in experiments.
+- **Incomplete KG/Lipinski coverage** — zero vectors + `modality_coverage` / UI “Data limited” chip.
+- **Sensitivity ≠ full ablation** — zeroing KG/Lipinski at inference is reported as sensitivity analysis.
 
-Future work: expand DDInter CSV coverage and fuzzy matching, span-consistent training, calibration metrics, pharmacist evaluation, full patient-facing React app.
+### Future work (explicitly out of defense-week scope)
+
+React rewrite / cloud deploy / distillation or INT16 / Turkish UI / expanding DDInter coverage / full train-time modality ablation.
 
 ---
 
@@ -418,7 +440,7 @@ Future work: expand DDInter CSV coverage and fuzzy matching, span-consistent tra
 Student ID: **220717702**  
 Email : alaahassouba@posta.mu.edu.tr
 Instructor: Doç.Dr. Selim Yılmaz  
-Course: **SE 4003** — Multidisciplinary Engineering Projects  
+Course: **SE 4004** — Software Engineering Capstone Design II  
 Institution: Muğla Sıtkı Koçman University — Faculty of Engineering, Software Engineering
 
 **Repository:** [github.com/Eng-AlaaHosny/MedGuard](https://github.com/Eng-AlaaHosny/MedGuard)

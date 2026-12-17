@@ -87,6 +87,109 @@ class DrugKnowledgeGraph:
                 return self.graph[drug_b_id][drug_a_id]
         return None
 
+    def resolve_drug_id(self, drug_name: str) -> Optional[str]:
+        if not drug_name:
+            return None
+        key = drug_name.lower().strip()
+        if key in self.drug_name_to_id:
+            return self.drug_name_to_id[key]
+        # fallback: scan values that match display name
+        for did, name in (self.drug_id_to_name or {}).items():
+            if str(name).lower() == key:
+                return did
+        return None
+
+    def get_neighbours(self, drug_name: str, limit: int = 8) -> List[Dict]:
+        """Return up to `limit` neighbour drugs with edge metadata (undirected view)."""
+        drug_id = self.resolve_drug_id(drug_name)
+        if drug_id is None or drug_id not in self.graph:
+            return []
+        seen = set()
+        rows: List[Dict] = []
+        # Prefer outgoing then incoming
+        for nbr in list(self.graph.successors(drug_id)) + list(self.graph.predecessors(drug_id)):
+            if nbr == drug_id or nbr in seen:
+                continue
+            seen.add(nbr)
+            edge = {}
+            if self.graph.has_edge(drug_id, nbr):
+                edge = dict(self.graph[drug_id][nbr])
+            elif self.graph.has_edge(nbr, drug_id):
+                edge = dict(self.graph[nbr][drug_id])
+            rows.append({
+                'id': nbr,
+                'name': self.drug_id_to_name.get(nbr, nbr),
+                'severity': edge.get('severity', 0),
+                'description': edge.get('description', ''),
+                'interaction_type': edge.get('interaction_type', edge.get('type', '')),
+            })
+            if len(rows) >= limit:
+                break
+        return rows
+
+    def build_pair_subgraph(self, drug_a_name: str, drug_b_name: str, limit: int = 8) -> Dict:
+        """Compact subgraph for UI: two focals + neighbours of each."""
+        id_a = self.resolve_drug_id(drug_a_name)
+        id_b = self.resolve_drug_id(drug_b_name)
+        nodes: Dict[str, Dict] = {}
+        edges = []
+        edge_keys = set()
+
+        def add_node(nid: str, name: str, focal: bool):
+            if nid not in nodes:
+                nodes[nid] = {'id': nid, 'name': name, 'focal': focal}
+
+        if id_a:
+            add_node(id_a, self.drug_id_to_name.get(id_a, drug_a_name), True)
+            for nbr in self.get_neighbours(drug_a_name, limit=limit):
+                add_node(nbr['id'], nbr['name'], False)
+                key = tuple(sorted((id_a, nbr['id'])))
+                if key not in edge_keys:
+                    edge_keys.add(key)
+                    edges.append({
+                        'source': id_a,
+                        'target': nbr['id'],
+                        'severity': nbr.get('severity', 0),
+                        'description': nbr.get('description', ''),
+                    })
+        if id_b:
+            add_node(id_b, self.drug_id_to_name.get(id_b, drug_b_name), True)
+            for nbr in self.get_neighbours(drug_b_name, limit=limit):
+                add_node(nbr['id'], nbr['name'], False)
+                key = tuple(sorted((id_b, nbr['id'])))
+                if key not in edge_keys:
+                    edge_keys.add(key)
+                    edges.append({
+                        'source': id_b,
+                        'target': nbr['id'],
+                        'severity': nbr.get('severity', 0),
+                        'description': nbr.get('description', ''),
+                    })
+        # Direct edge between focals if present
+        if id_a and id_b:
+            info = self.get_interaction_info(
+                self.drug_id_to_name.get(id_a, drug_a_name),
+                self.drug_id_to_name.get(id_b, drug_b_name),
+            )
+            key = tuple(sorted((id_a, id_b)))
+            if info and key not in edge_keys:
+                edge_keys.add(key)
+                edges.append({
+                    'source': id_a,
+                    'target': id_b,
+                    'severity': info.get('severity', 0),
+                    'description': info.get('description', ''),
+                })
+
+        return {
+            'drug_a': drug_a_name,
+            'drug_b': drug_b_name,
+            'resolved_a': self.drug_id_to_name.get(id_a, None) if id_a else None,
+            'resolved_b': self.drug_id_to_name.get(id_b, None) if id_b else None,
+            'nodes': list(nodes.values()),
+            'edges': edges,
+        }
+
     # this function is used to handle save
     def save(self, path: str):
         with open(path, 'wb') as f:

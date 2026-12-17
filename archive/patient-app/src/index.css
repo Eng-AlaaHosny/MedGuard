@@ -1,0 +1,58 @@
+:root {
+  --ink: #13231c;
+  --muted: #5b6b63;
+  --line: #d7e2db;
+  --paper: #f4f7f5;
+  --card: #ffffff;
+  --teal: #0f6b5c;
+  --teal-deep: #0a4f44;
+  --teal-soft: #e6f3ef;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --warning: #b54708;
+  --warning-bg: #fffaeb;
+  --caution: #a15c07;
+  --caution-bg: #fff8eb;
+  --safe: #067647;
+  --safe-bg: #ecfdf3;
+  --shadow: 0 10px 30px rgba(19, 35, 28, 0.06);
+  font-family: 'Manrope', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top left, rgba(15, 107, 92, 0.08), transparent 45%),
+    radial-gradient(ellipse at bottom right, rgba(19, 35, 28, 0.05), transparent 40%),
+    var(--paper);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--teal);
+}

@@ -19,7 +19,7 @@ The target was **not met**. Pair-disjoint evaluation is stricter; the system is 
 
 ### “The UI sends a template sentence, not real text.”
 
-Yes. With a fixed template, the model relies mainly on **drug identity + KG + Lipinski**, not free clinical prose. That is why we run a **modality sensitivity** test (zero KG / Lipinski at inference) and why we label it sensitivity, not a full ablation.
+Yes. **Update 17 Dec (corrects an earlier version of this answer):** the model was trained on real corpus sentences, so it is a sentence classifier. On the invented template sentence its output is driven mostly by the **wording**, not by the drug pair (template: 0 of 1,770 pairs safe, 1,602 danger; neutral sentence: 80/100 safe, even Warfarin + Aspirin). Do not say the model "relies on drug identity + KG + Lipinski". Mitigation: when DrugBank has no edge, the demo shows "No documented interaction (not proof of safety)" with the raw score visible; real sentences are never overridden. The modality sensitivity test (zero KG / Lipinski at inference) barely moves the scores; it is a sensitivity test, not a train-time ablation. Full slide: `defense/SLIDES_LIMITATION_AND_PROPOSAL_VS_DELIVERED.md`.
 
 ### “Is the KG or Lipinski actually helping?”
 
@@ -39,7 +39,7 @@ We chose a reliable single-file FastAPI demo for defense. The React folder is ar
 
 ### “Is it safe?”
 
-Disclaimers on every page; local-only storage; wording **“No interaction predicted. This is not a guarantee of safety.”**; academic-only use.
+Disclaimers on every page; local-only storage; academic-only use. Update 17 Dec: when DrugBank has no edge the banner reads **“No documented interaction. This is not proof of safety.”** (not “safe”).
 
 ### Blueprint vs reality
 

@@ -170,7 +170,10 @@ if os.path.isdir(STATIC_DIR):
     def serve_demo():
         demo_path = os.path.join(STATIC_DIR, 'demo.html')
         if os.path.exists(demo_path):
-            return FileResponse(demo_path)
+            return FileResponse(
+                demo_path,
+                headers={'Cache-Control': 'no-store, max-age=0'},
+            )
         return {'message': f'demo.html not found in {STATIC_DIR}'}
 else:
 
