@@ -1971,7 +1971,7 @@
           <rect x="616" y="98" width="62" height="52" rx="6" fill="#dbeafe" stroke="#2563eb"/><text x="647" y="128" text-anchor="middle" font-size="10">Severity</text>
         </svg>
       </div>
-      <p class="patient-hint" style="margin-bottom:1rem">Template inference text means drug identity, KG embeddings, and Lipinski features usually matter more than free clinical wording.</p>
+      <p class="patient-hint" style="margin-bottom:1rem">The template inference text is an invented sentence, not clinical prose. The model was trained on real corpus sentences, so on the template its output is driven mostly by that wording; where DrugBank has no interaction edge the demo shows “No documented interaction” instead, with the raw model score still visible.</p>
       <div class="signals-panel" id="pipeline-compute">
         <h3>How this was computed</h3>
         <p class="patient-hint" style="margin-bottom:.65rem">Values marked “not measured” were not returned by the server.</p>
@@ -4132,8 +4132,9 @@ function savePatientDraft(draft) {
   return id;
 }
 
-document.getElementById('patient-check-btn').addEventListener('click', () => {
+document.getElementById('patient-check-btn').addEventListener('click', async () => {
   const progress = document.getElementById('patient-progress');
+  const btn = document.getElementById('patient-check-btn');
   const name = (document.getElementById('patient-name').value || '').trim().replace(/\s+/g, ' ');
   const note = (document.getElementById('patient-note').value || '').trim();
   const times = parsePatientTimes(document.getElementById('patient-times').value);
@@ -4150,11 +4151,38 @@ document.getElementById('patient-check-btn').addEventListener('click', () => {
   if (activePatientMeds(list).length >= PATIENT_MAX) { showFormMsg('patient-form-msg', `You can save up to ${PATIENT_MAX} active medicines.`); return; }
   if (list.some(m => m.name.toLowerCase() === name.toLowerCase())) { showFormMsg('patient-form-msg', 'That medicine is already on your log.'); return; }
 
-  // Add only — interaction analysis (with dose timing) runs from "Check interactions" under the log.
   const draft = { name, note, times: resolvedTimes, foodNote, active: true };
-  savePatientDraft(draft);
-  progress.textContent = '';
+  const others = activePatientMeds(list);
+  const savedId = savePatientDraft(draft);
   showFormMsg('patient-form-msg', `"${name}" added to your log.`);
+  if (!others.length) {
+    patientPending = { draft, pairs: [], savedId };
+    renderPatientPending();
+    progress.textContent = '';
+    return;
+  }
+
+  // Check the new medicine against the ones already on the log straight away, so a
+  // conflict is visible at add time with one-click undo. "Check interactions" below
+  // the log re-checks every pair and adds the dose-timing notes.
+  btn.disabled = true;
+  let done = 0;
+  progress.textContent = `Checking ${name} against ${others.length} medicine${others.length === 1 ? '' : 's'}…`;
+  try {
+    const pairs = await runWithLimit(others, 4, async (other) => {
+      const result = await analyzePair(name, other.name);
+      done += 1;
+      progress.textContent = `Checking… ${done} of ${others.length}`;
+      return { drugA: name, drugB: other.name, result, medA: { name, times: resolvedTimes, foodNote }, medB: other };
+    });
+    patientPending = { draft, pairs: sortPairsBySeverityDesc(pairs), savedId };
+    renderPatientPending();
+    progress.textContent = '';
+  } catch (err) {
+    progress.textContent = err.message || 'Conflict check failed. Is the API running?';
+  } finally {
+    btn.disabled = false;
+  }
 });
 
 function bindProfileFields() {

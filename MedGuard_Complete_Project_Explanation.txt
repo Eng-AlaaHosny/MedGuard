@@ -400,7 +400,7 @@ Tab 1 — Demo (default):
 - A button to print/export a summary for a pharmacist.
 
 Tab 2 — My meds (patient tools; everything stored only in the browser's localStorage, nothing sent to any hospital server):
-- Add medicines by tapping the catalog or typing a name. Each new medicine is checked against the existing active ones (sequential API calls) and conflict cards are shown sorted by severity before saving.
+- Add medicines by tapping the catalog or typing a name. The medicine is saved to the log and immediately checked against the existing active ones (up to 4 parallel API calls); conflict cards are shown sorted by severity, with a one-click "Undo — remove X" button. (Between 14 and 18 December this check had been reduced to the "Check interactions" button only; add-time checking was restored on 18 December. The earlier design checked before saving; the current one saves first and offers undo.)
 - Optional details: note, how many times a day with a time picker, food note (with food / empty stomach; the user's own note, not advice).
 - A medicine log with pause/activate/remove and a limit of 12 active medicines, plus a "Check interactions" button for the whole list.
 - Today's dose checklist: every active medicine times each of its times, grouped by period of the day, with Taken / Skip / Undo and a progress ring; resets daily; explicitly not phone notifications.

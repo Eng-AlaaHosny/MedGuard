@@ -107,7 +107,7 @@ and runs **two** forward passes (one per checkpoint). Dynamic INT8 and single-en
 
 **Primary UI.** Opening `http://127.0.0.1:8000/` serves `backend/app/static/demo.html` with tabs (see the 17 December update at the top; the layout below is the 14 December one, the current UI has four tabs: Demo, My meds, How it works, Evidence):
 
-- **My medications** — local medication list with conflict checks before save  
+- **My medications** — local medication list with conflict checks at add time (18 Dec: saved first, with undo — see §16.2)  
 - **Quick pair check** — academic pair / multi-pair analyzer + optional LLM chat  
 - **Today** — local dose checklist for the calendar day  
 
@@ -642,6 +642,8 @@ Nothing is uploaded to a hospital server. Clearing site data clears the list.
 
 ### 16.2 My medications — add with conflict check
 
+> **Update 18 Dec 2026.** The flow below (“Check conflicts, then save” with Save/Cancel) is the 14 December design. The current UI is **save-then-check-with-undo**: the button is **Add**, the medicine is saved immediately, it is checked against every other active medicine straight away (up to **4 parallel** calls, not sequential), and the panel offers **“Undo — remove X”** instead of Save/Cancel. The conflict cards and the severity sort are unchanged. A separate **Check interactions** button under the log re-checks every pair and adds dose-timing notes. (Add-time checking was absent between 14 and 18 December; it was restored on 18 December.) The same correction applies to §§110, 778 and 948 of this document.
+
 Fields:
 
 - Medication name (required)  
@@ -775,7 +777,7 @@ Assistant panel shows disabled / not configured status. Structured Analyze Inter
 ### What it implemented
 
 - Medication list / add / today checklist with the **same localStorage keys**.  
-- Conflict check via `/api/analyze` before save.  
+- Conflict check via `/api/analyze` at add time (18 Dec: saved first, with undo — see §16.2).  
 - Health banner requiring API readiness before add.
 
 ### What it does **not** include
@@ -945,7 +947,7 @@ Then open: **http://localhost:8000/** (or the printed port if 8000 was busy).
 1. `GET /api/health` → models and tokenizer true.  
 2. Quick pair check: Warfarin + Aspirin (or Phenytoin + Simvastatin) → non-empty banner.  
 3. Technical details open → softmax bars + Lipinski raw numbers.  
-4. My medications → add a drug against an existing one → conflict cards appear before save.
+4. My medications → add a drug against an existing one → conflict cards appear immediately after Add, with “Undo — remove X” (18 Dec; see §16.2).
 
 ### Retrain (high level)
 

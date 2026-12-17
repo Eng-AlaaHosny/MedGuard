@@ -277,12 +277,14 @@ def run_pair_inference(drug_a: str, drug_b: str, inference_text: Optional[str]=N
     if not drug_a or not drug_b:
         raise HTTPException(status_code=400, detail='Both drug_a and drug_b are required.')
     used_default_template = not (inference_text and inference_text.strip())
+    # The demo UI sends this same sentence, so an empty request body and the UI take
+    # one identical path: different wording gives a different prediction (the model
+    # classifies the sentence), and two defaults would answer the same pair two ways.
+    frontend_template = f'The combination of {drug_a} and {drug_b} may result in a drug interaction.'
     if inference_text and inference_text.strip():
         infer_txt = inference_text.strip()
     else:
-        infer_txt = f'{drug_a} and {drug_b} may interact. Concurrent use of {drug_a} with {drug_b} should be monitored.'
-    # Demo UI also sends a fixed template sentence; treat both as template for honest tracing.
-    frontend_template = f'The combination of {drug_a} and {drug_b} may result in a drug interaction.'
+        infer_txt = frontend_template
     is_template_sentence = used_default_template or infer_txt == frontend_template
 
     t_all = time.perf_counter()
