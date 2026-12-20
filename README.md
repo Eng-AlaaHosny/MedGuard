@@ -154,12 +154,10 @@ pip install -r requirements.txt
 
 ### 2. Get the checkpoints
 
-Model weights are too large for git. Download them from the [Google Drive folder](https://drive.google.com/drive/folders/1qBovw44ooOrlT1yP_onUIVjUtQX2CEAq?usp=sharing) and place them in `backend/app/models/checkpoints/`. The two files the live service needs are:
+Model weights and the DrugBank files are too large for git. Download them from the [Google Drive folder](https://drive.google.com/drive/folders/1qBovw44ooOrlT1yP_onUIVjUtQX2CEAq?usp=sharing). The table in [`CHECKPOINTS.md`](CHECKPOINTS.md) says where each file goes. To run the demo you need:
 
-- `stage2_interaction_span.pt`
-- `stage3_severity_span.pt`
-
-The other files listed in [`CHECKPOINTS.md`](CHECKPOINTS.md) are experiment and fallback copies and are not loaded when the span files are present.
+- `stage2_interaction_span.pt` and `stage3_severity_span.pt` in `backend/app/models/checkpoints/`
+- `drugbank.db` and `knowledge_graph.pkl` in `backend/app/data/`
 
 ### 3. Run
 
@@ -176,7 +174,7 @@ Open **http://127.0.0.1:8000**. If port 8000 is busy, the server takes the next 
 | `/docs` | Interactive API documentation (Swagger) |
 | `/api/health` | Which components loaded |
 
-> The full DrugBank graph (`knowledge_graph.pkl`) and database (`drugbank.db`) are built from the DrugBank XML, which cannot be redistributed, so they are not in the repository. Without them the server falls back to a small demo graph, and predictions rely on the text and Lipinski inputs. To rebuild them, see [Training from scratch](#training-from-scratch).
+> `knowledge_graph.pkl` and `drugbank.db` come from the Drive folder above. Without them the server falls back to a small demo graph, and predictions rely on the text and Lipinski inputs. To rebuild them from the DrugBank XML, see [Training from scratch](#training-from-scratch).
 
 ---
 
