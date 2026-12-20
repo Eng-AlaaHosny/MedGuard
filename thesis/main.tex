@@ -1,0 +1,946 @@
+% =====================================================================
+%  MSKÜ UNDERGRADUATE (LİSANS) THESIS — MEDGUARD
+%  Muğla Sıtkı Koçman University, Faculty of Engineering,
+%  Department of Software Engineering.
+%  Preamble identical to the department template.
+%
+%  Reference style: IEEE (numeric [n], IEEEtran.bst).
+%  Compiler: pdflatex (Overleaf TeX Live 2026)
+% =====================================================================
+\documentclass[12pt,a4paper,oneside,fleqn]{report}
+
+% ---------- fonts: Times New Roman (newtx clone), T1 ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[turkish,english]{babel}
+
+% ---------- page geometry: A4, left 4 cm, others 2.5 cm ----------
+% includefoot keeps the page number INSIDE the text area (guide 2.4)
+\usepackage[a4paper,left=4cm,right=2.5cm,top=2.5cm,bottom=2.5cm,includefoot]{geometry}
+
+% ---------- spacing: body 1.5, 6 pt after paragraphs, no indent ----------
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% ---------- headings: max 3 levels (guide 2.6 + advisor checklist) ----------
+% L1: 14 pt bold, UPPERCASE, centered; L2/L3: 12 pt bold
+\usepackage{titlesec}
+\setcounter{secnumdepth}{2}   % chapter / section / subsection = 3 levels
+\setcounter{tocdepth}{2}
+\titleformat{\chapter}[hang]
+  {\normalfont\bfseries\centering\fontsize{14}{18}\selectfont}
+  {\thechapter.}{0.6em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{1cm}{18pt}   % heading ~3.5 cm from paper top
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{12}{15}\selectfont}
+  {\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{12}{15}\selectfont}
+  {\thesubsection.}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{6pt}
+
+% ---------- equations: 12 pt, 12 pt before / 18 pt after, 1 cm indent ----------
+\setlength{\mathindent}{1cm}
+\setlength{\abovedisplayskip}{12pt}
+\setlength{\belowdisplayskip}{18pt}
+\setlength{\abovedisplayshortskip}{12pt}
+\setlength{\belowdisplayshortskip}{18pt}
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+% ---------- captions: 10 pt bold, centered, period after number ----------
+\usepackage{graphicx}
+\usepackage[font={bf},labelsep=period,skip=6pt,justification=centering]{caption}
+\DeclareCaptionFont{tenpt}{\fontsize{10}{12}\selectfont}
+\captionsetup{labelfont={bf,tenpt},textfont={bf,tenpt}}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+
+% ---------- tables: booktabs (rule above/below header, bottom rule only) ----------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% ---------- references: IEEE numeric style ----------
+\usepackage{cite}
+\renewcommand{\bibname}{REFERENCES}
+
+% ---------- misc ----------
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listtablename}{INDEX OF TABLES}
+\renewcommand{\listfigurename}{INDEX OF FIGURES}
+
+% table body text: 10 pt, single spacing (guide 2.5)
+\newcommand{\tablefont}{\fontsize{10}{12}\selectfont}
+\newcommand{\ck}{$\boxtimes$}   % checked box
+\newcommand{\uk}{$\square$}     % unchecked box
+
+\begin{document}
+
+% babel installs its own caption names at \begin{document}; re-apply ours
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listtablename}{INDEX OF TABLES}
+\renewcommand{\listfigurename}{INDEX OF FIGURES}
+\renewcommand{\bibname}{REFERENCES}
+
+% =====================================================================
+%  FRONT MATTER
+% =====================================================================
+
+% ---------------- COVER ----------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\fontsize{16}{22}\selectfont
+MUĞLA SITKI KOÇMAN UNIVERSITY\\[8pt]
+FACULTY OF ENGINEERING\\[8pt]
+DEPARTMENT OF SOFTWARE ENGINEERING}
+\vfill
+{\fontsize{16}{22}\selectfont
+MEDGUARD: A MULTI-MODAL DEEP LEARNING\\SYSTEM FOR DRUG--DRUG INTERACTION\\DETECTION AND SEVERITY ASSESSMENT}
+\vfill
+{\fontsize{16}{22}\selectfont ALAA HOSNY SABER HASSOUBA\\[8pt]
+\fontsize{14}{18}\selectfont Advisor: Doç. Dr. Selim Yılmaz}
+\vfill
+{\fontsize{16}{22}\selectfont UNDERGRADUATE THESIS}
+\vfill
+{\fontsize{16}{22}\selectfont DECEMBER 2026\\[8pt] MUĞLA}
+\end{center}
+\end{titlepage}
+
+% ---------------- APPROVAL PAGE ----------------
+\clearpage
+\thispagestyle{empty}
+\begin{singlespace}
+\begin{center}
+{\bfseries\fontsize{14}{18}\selectfont
+MUĞLA SITKI KOÇMAN UNIVERSITY\\
+FACULTY OF ENGINEERING\\[12pt]
+THESIS APPROVAL}
+\end{center}
+\vspace{12pt}
+
+{\hyphenpenalty=10000 \exhyphenpenalty=10000 \uchyph=0 \lefthyphenmin=4 \righthyphenmin=4 \sloppy
+The thesis titled~\textbf{MEDGUARD: A MULTI-MODAL DEEP LEARNING SYSTEM FOR DRUG--DRUG INTERACTION DETECTION AND SEVERITY ASSESSMENT} prepared by~\textbf{ALAA HOSNY SABER HASSOUBA} was accepted as an Undergraduate Thesis in the Department of Software Engineering, Muğla Sıtkı Koçman University on \ldots/\ldots/20\ldots.\par}
+
+\vspace{30pt}
+Doç. Dr. Selim Yılmaz (Supervisor) \hfill Signature: \makebox[4cm]{\hrulefill}\\
+Department of Software Engineering, Muğla Sıtkı Koçman University
+
+\vspace{30pt}
+Date: \ldots/\ldots/20\ldots
+\end{singlespace}
+
+% ---------------- DECLARATION (ethics + AI use) ----------------
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{3}
+\begin{singlespace}
+\begin{center}\bfseries\fontsize{14}{18}\selectfont DECLARATION\end{center}
+\vspace{10pt}
+
+I hereby declare that in my undergraduate thesis, which I wrote through my own research and which was written in accordance with the Muğla Sıtkı Koçman University Faculty of Engineering Department of Software Engineering thesis writing rules, with the title ``MEDGUARD: A MULTI-MODAL DEEP LEARNING SYSTEM FOR DRUG--DRUG INTERACTION DETECTION AND SEVERITY ASSESSMENT'':
+
+I adhered to ethical principles in all processes from planning to writing my thesis, that I have obtained the information and documents related to my thesis within the framework of academic and scientific ethical rules, that I did not tamper with the data I used, that I cited the source of all visual and written materials I used in my thesis, and that all of the works I have used are included in the references section.
+
+\vspace{8pt}
+The use of artificial intelligence (AI) tools in this thesis is declared as follows. The names of the AI tools used, their versions, access dates, the stage of the study at which they were used, and their links are given in the Method chapter under the heading ``Artificial Intelligence (AI) Usage Method''; the affected sections are marked below with appropriate citation.
+
+\vspace{6pt}
+{\fontsize{9.5}{11.5}\selectfont
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{L c}
+\toprule
+\textbf{DECLARATION ON THE USE OF AI} (mark the applicable boxes) & \\
+\midrule
+Used in the review of the abstract section. & \ck \\
+Used in the literature review and for finding relevant resources. & \ck \\
+Used to determine the research hypothesis/hypotheses. & \uk \\
+Used in sample size determination / power analysis calculation. & \uk \\
+Used in data collection. & \uk \\
+Used for data storage. & \uk \\
+Used in statistical analysis, visualization or interpretation of data. & \uk \\
+Used to organize and verify the sources according to the required format. & \ck \\
+Used for grammar and spelling check. & \ck \\
+Used for the translation of academic texts or for checking expressions in a foreign language. & \uk \\
+Used to determine or shape the thesis title. & \uk \\
+Used to identify or optimize research questions. & \uk \\
+Used in creating tables, figures or graphs. & \ck \\
+Used to check plagiarism and similarity rates. & \uk \\
+Used in creating survey or interview questions. & \uk \\
+Other uses: debugging, design suggestions, and review of the draft (see Method chapter). & \ck \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{4pt}
+
+\vspace{14pt}
+\ldots/\ldots/20\ldots \hfill (Signature)\\[6pt]
+\hfill ALAA HOSNY SABER HASSOUBA
+\end{singlespace}
+
+% ---------------- ABSTRACT ----------------
+\clearpage
+\begin{singlespace}
+\begin{center}\bfseries\fontsize{14}{18}\selectfont ABSTRACT\end{center}
+\vspace{10pt}
+
+{\bfseries\hyphenpenalty=10000 \exhyphenpenalty=10000
+MEDGUARD: A MULTI-MODAL DEEP LEARNING SYSTEM FOR DRUG--DRUG INTERACTION DETECTION AND SEVERITY ASSESSMENT}
+
+Alaa Hosny Saber Hassouba\\
+Undergraduate Thesis\\
+Faculty of Engineering\\
+Department of Software Engineering\\
+Supervisor: Doç. Dr. Selim Yılmaz
+
+\vspace{10pt}
+Drug--drug interactions (DDIs) are a major source of preventable harm, and the evidence about them is divided between biomedical text and curated databases. This thesis presents MedGuard, a system that reads both. A multi-task Bio\_ClinicalBERT architecture fuses, for each drug, a 768-dimensional span-pooled text vector, a 128-dimensional DrugBank node2vec embedding, and five Lipinski descriptors, and predicts drug mentions, a five-class interaction type, and a four-level clinical severity grade. Training follows a three-stage curriculum on the DDI Corpus with severity labels linked from DDInter, and the model is served by a FastAPI backend and a browser interface that shows curated DrugBank evidence beside a per-request execution trace.
+
+On the official DDIExtraction-2013 test split---1{,}299 sentences held out from training and from model selection---MedGuard reaches a five-class interaction macro-F1 of 0.5951 and a four-level severity macro-F1 of 0.4590, labelling none of the 83 \emph{danger} pairs \emph{safe}. Collapsed to binary detection it scores 0.7658 macro-F1 against 0.4616 for a DrugBank edge-lookup baseline on the same pairs, and drug-mention recognition reaches 0.9625 token-level macro-F1 at 0.2475~s per pair on CPU. Correcting a pooling mismatch between training and serving raised interaction macro-F1 on the validation split from 0.2024 to 0.5098, and a quality gate rejected INT8 quantization after it collapsed the minority severity classes.
+
+\vspace{8pt}
+\textbf{Keywords:} Drug--Drug Interaction, Clinical BERT, Knowledge Graph, Multi-Task Learning, Severity Prediction, Software Architecture.
+\end{singlespace}
+
+% ---------------- PREFACE ----------------
+\clearpage
+\begin{singlespace}
+\chapter*{PREFACE}
+\addcontentsline{toc}{chapter}{PREFACE}
+
+The author would like to thank the supervisor, Doç. Dr. Selim Yılmaz, for guidance and feedback throughout the SE~4003 and SE~4004 courses, and the faculty of the Department of Software Engineering for their support.
+
+\end{singlespace}
+
+% ---------------- CONTENTS / INDEXES ----------------
+\clearpage
+\begin{singlespace}
+\tableofcontents
+\end{singlespace}
+
+\clearpage
+\begin{singlespace}
+\listoftables
+\addcontentsline{toc}{chapter}{INDEX OF TABLES}
+\end{singlespace}
+
+\clearpage
+\begin{singlespace}
+\listoffigures
+\addcontentsline{toc}{chapter}{INDEX OF FIGURES}
+\end{singlespace}
+
+\clearpage
+\begin{singlespace}
+\chapter*{INDEX OF SYMBOLS AND ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{INDEX OF SYMBOLS AND ABBREVIATIONS}
+{\tablefont
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}p{3.2cm}p{10.8cm}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+\endhead
+$\mathbf{h}_i,\;\mathbf{h}_{\mathrm{CLS}}$ & Encoder output vector of token $i$; of the [CLS] token (768-d) \\
+$S_A,\;S_B$ & Sets of token positions of drug $A$ and drug $B$ in the sentence \\
+$\mathbf{t}_A,\;\mathbf{t}_B$ & Span-mean text vectors of the two drugs (768-d) \\
+$\mathbf{g}_A,\;\mathbf{g}_B$ & Knowledge-graph embeddings (128-d) \\
+$\mathbf{l}_A,\;\mathbf{l}_B$ & Lipinski feature vectors (5-d) \\
+$\mathbf{u}_A,\;\mathbf{u}_B$ & Fused drug vectors (768-d) \\
+$\mathbf{p}$ & Pair representation (768-d) \\
+$\pi_c$ & Training-set prior of class $c$ \\
+$F_1$ & Harmonic mean of precision and recall \\
+\midrule
+\textbf{Abbreviation} & \textbf{Expansion} \\
+\midrule
+AdamW & Adam optimizer with decoupled weight decay \\
+API & Application Programming Interface \\
+ATC & Anatomical Therapeutic Chemical classification \\
+BERT & Bidirectional Encoder Representations from Transformers \\
+CI & Confidence Interval \\
+CLS & Classification token of BERT \\
+DDI & Drug--Drug Interaction \\
+DDInter & Drug--drug interaction database with severity levels \\
+GELU & Gaussian Error Linear Unit \\
+INT8 & 8-bit integer quantization \\
+KG & Knowledge Graph \\
+NER & Named Entity Recognition \\
+ONNX & Open Neural Network Exchange \\
+REST & Representational State Transfer \\
+SMILES & Simplified Molecular-Input Line-Entry System \\
+SUS & System Usability Scale \\
+UI & User Interface \\
+\bottomrule
+\end{longtable}}
+\end{singlespace}
+
+% =====================================================================
+%  BODY
+% =====================================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{INTRODUCTION}
+
+\section{Background and Motivation}
+
+A drug--drug interaction (DDI) occurs when taking two medicines together changes the effect of one or both. Some combinations are harmless or deliberately therapeutic; others carry real risk, such as the increased bleeding that follows combining an anticoagulant with a non-steroidal anti-inflammatory drug. For a patient on several medicines the problem compounds quickly, because the number of pairs grows quadratically with the length of the list.
+
+The evidence needed to judge those pairs exists in two forms. Unstructured text---product labels, abstracts, clinical notes---describes mechanisms, effects, and advice, and the DDI Corpus \cite{herrero2013ddi} with its SemEval-2013 Task~9 benchmark \cite{segura2013semeval} annotates exactly this material. Structured databases such as DrugBank \cite{wishart2018drugbank} and DDInter \cite{xiong2022ddinter} provide curated interaction networks and severity grades. Each answers a question the other cannot: text states what a source says about two drugs, a database states what is generally known about them. MedGuard combines both and keeps their contributions visible to the user.
+
+\section{Intended Users and Purpose}
+
+MedGuard is built for two groups. The first is people who take several medicines, such as older adults and patients with long-term conditions, who need a simple way to keep track of their list and to see which combinations deserve attention. For them the system offers a personal medicine list that stays in the browser and a plain-language rating for every pair, from safe to danger, with a short suggestion on what to do next. The second group is pharmacists, clinicians, and students who want to study interactions: for them the system shows what the model predicts, the curated DrugBank sentence that supports it, the class probabilities, and a step-by-step trace of how the answer was produced, so that every result can be checked rather than taken on trust.
+
+\section{Problem Statement}
+
+Three concrete challenges shape the work. Drug pairs recur across sentences in biomedical corpora, so a naive sentence-level split places the same pair on both sides and overstates generalization. Any difference between how a pair is represented during training and during live inference degrades accuracy silently, without raising an error. And a model trained on biomedical prose expects linguistic context, whereas an interactive medication checker receives two bare drug names.
+
+\section{Objectives and Scope}
+
+The objectives of this thesis are:
+\begin{enumerate}
+  \item Design and train a multi-task Bio\_ClinicalBERT model performing drug NER, five-class interaction classification, and four-level severity prediction by fusing text, knowledge-graph, and physicochemical features.
+  \item Build an auditable entity-linking pipeline connecting DDI Corpus mentions to DDInter severity records and DrugBank identifiers.
+  \item Evaluate the deployed serving path on the official held-out test split against majority-class and knowledge-base baselines, with latency and compression gates.
+  \item Deliver an observable FastAPI service and browser client that keep neural predictions separate from curated DrugBank evidence.
+\end{enumerate}
+
+The scope is English biomedical text, drugs covered by the local DDI Corpus, DrugBank, and DDInter builds, and local CPU execution. MedGuard is an academic prototype, not a clinical decision tool.
+
+\section{Contributions}
+
+\begin{enumerate}
+  \item \textbf{A multi-modal, multi-task DDI architecture} fusing Bio\_ClinicalBERT span representations (768-d), DrugBank node2vec embeddings (128-d), and Lipinski descriptors (5-d), trained through a three-stage curriculum with task-specific freezing.
+  \item \textbf{Audited cross-dataset entity linking:} a deterministic cascade mapping corpus mentions to DDInter grades and DrugBank nodes, logged to SQLite so any decision can be reproduced.
+  \item \textbf{Training--serving alignment:} repair of a \texttt{[CLS]}-versus-span pooling skew between training code and API, raising live pair-disjoint validation interaction macro-F1 from 0.2024 to 0.5098.
+  \item \textbf{Evaluation on the official test split:} single-shot scoring of the 1{,}299-sentence test corpus with matched baselines, supported by a pair-disjoint protocol quantifying sentence-split leakage at 49.11\%.
+  \item \textbf{A traceable serving stack:} a FastAPI service and browser client delivering 0.2475~s CPU inference, explicit DrugBank attribution, and an 11-step execution trace.
+\end{enumerate}
+
+\section{Thesis Outline}
+
+Chapter~2 reviews biomedical relation extraction and structured DDI resources. Chapter~3 details the datasets, entity linking, architecture, training curriculum, evaluation protocol, and software design. Chapter~4 presents the results. Chapter~5 concludes.
+
+\chapter{LITERATURE REVIEW}
+
+\section{DDI Extraction from Biomedical Text}
+
+The DDI Corpus \cite{herrero2013ddi}, introduced for SemEval-2013 Task~9 \cite{segura2013semeval}, annotates pharmacological entities and pairwise interactions across DrugBank labels and MEDLINE abstracts using five relation labels: \emph{false}, \emph{mechanism}, \emph{effect}, \emph{advise}, and \emph{int}. Each label records what a specific sentence states about two mentions, not a context-free fact about two compounds---a distinction that separates sentence-level extraction from database lookup throughout this work.
+
+Work on the benchmark moved through three generations \cite{zhang2020review}. Feature-based support vector machines and syntactic graph kernels gave way to recurrent architectures, and hierarchical BiLSTMs over token sequences and shortest dependency paths reached 0.729 F1 \cite{zhang2018hierarchical}. Pre-trained Transformers \cite{vaswani2017,devlin2019} set the current standard, with domain-pretrained encoders such as BioBERT \cite{lee2020biobert} and PubMedBERT \cite{gu2021pubmedbert}, the latter reporting 0.8236 F1. Later studies added external drug representations: BERTChem-DDI \cite{mondal2020bertchem} fused SMILES-derived chemical embeddings with BioBERT, and Asada et al.\ \cite{asada2021desc} integrated drug descriptions and molecular graphs to reach 0.8408 F1. MedGuard builds on clinical BERT representations \cite{alsentzer2019} using PyTorch \cite{paszke2019pytorch} and Hugging Face Transformers \cite{wolf2020transformers}.
+
+\section{Structured Knowledge, Chemistry, and Modeling Techniques}
+
+A parallel line of research predicts interactions from biological networks with no sentence context. Decagon \cite{zitnik2018decagon} framed polypharmacy side-effect prediction as multirelational link prediction over drug--protein graphs, and TWOSIDES \cite{tatonetti2012} mined adverse-event associations from pharmacovigilance reports. The curated repositories play distinct roles: DrugBank \cite{wishart2018drugbank} supplies identifiers, synonyms, and interaction statements whose topology can be embedded with node2vec random walks \cite{grover2016node2vec}; DDInter \cite{xiong2022ddinter} supplies clinician-curated severity levels; and Lipinski's rule of five \cite{lipinski2001} characterizes oral bioavailability through molecular mass, hydrogen bonding, and lipophilicity.
+
+Four established techniques support the method: logit adjustment, or balanced softmax, for long-tailed label distributions \cite{menon2021logit}; non-parametric bootstrap resampling for metric uncertainty \cite{efron1993bootstrap}; dynamic INT8 quantization for CPU inference \cite{jacob2018quant}; and retrieval-augmented generation for grounding predictions in retrieved text \cite{lewis2020}. Interface quality is inspected against Nielsen's heuristics \cite{nielsen1994heuristic} and measured with the System Usability Scale \cite{brooke1996sus}.
+
+\section{Research Gap}
+
+Prior DDI extraction studies typically evaluate single-task relation classifiers using gold entity spans, predict no clinical severity, and are not deployed behind an interface receiving bare drug names. Graph-only predictors, conversely, produce no sentence-level evidence. This thesis investigates a unified multi-task pipeline that links corpus sentences to DDInter severity grades, measures and controls pair leakage, reports on the official held-out test split, and examines the boundary between neural inference and knowledge-base lookup inside an interactive tool.
+
+\chapter{MATERIAL AND METHOD}
+
+\section{System Overview}
+
+MedGuard has three parts: an offline PyTorch training pipeline, a FastAPI service loading the trained checkpoints with DrugBank and Lipinski indices, and a browser interface served from the same host (Figure~\ref{fig:serving}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_serving.pdf}
+\caption{Serving architecture. Two full-precision checkpoints execute per pair alongside DrugBank knowledge-graph lookup, Lipinski descriptors, post-processing, and trace generation.}
+\label{fig:serving}
+\end{figure}
+
+\section{Data Sources}
+
+MedGuard rests on four datasets, and each one answers a different question about a pair of drugs. The DDI Corpus says what a particular sentence claims about the pair. DrugBank says what is generally known about it. DDInter says how serious the interaction is. The Lipinski table describes what each molecule is like. Figure~\ref{fig:dataflow} shows how each source is turned into model inputs or training targets, and Table~\ref{tab:datasets} lists their formats and sizes. Sections~\ref{sec:corpus} to~\ref{sec:lipinski} describe each source in turn, and Section~\ref{sec:derived} shows how they combine into the final datasets used for training and testing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_dataflow.pdf}
+\caption{How the four data sources feed the model. Each source is converted into either training targets (NER tags, interaction labels, severity labels) or model inputs (graph embedding, chemical descriptors).}
+\label{fig:dataflow}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Data sources, their role in MedGuard, and local size.}
+\label{tab:datasets}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm} p{3.1cm} L p{1.9cm}@{}}
+\toprule
+\textbf{Source} & \textbf{Format} & \textbf{Role in this work} & \textbf{Local size} \\
+\midrule
+DDI Corpus & 905 XML files & Sentences, drug mentions (NER labels), and pair interaction types & 8.4~MB \\
+DrugBank 5.0 & XML, SQLite, and graph & Interaction edges for node2vec, reference evidence text, and synonyms & about 1.8~GB XML; 566~MB SQLite; 119~MB graph \\
+DDInter & 8 CSV files & Curated clinical severity grade per drug pair & 13.1~MB \\
+Lipinski table & 1 CSV file & Five physicochemical descriptors per compound & 0.3~MB \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{DDI Corpus}
+\label{sec:corpus}
+
+\textbf{What it is.} The DDI Corpus \cite{herrero2013ddi} is the standard benchmark for extracting drug--drug interactions from text, and it was the data of SemEval-2013 Task~9 \cite{segura2013semeval}. Pharmacists read real sentences and marked every drug mention and every pair of mentions, saying whether the sentence describes an interaction between them and, if so, of what kind. It is the only source in this project whose labels describe \emph{sentences}, so it is the source of the NER task and of the five-class interaction task.
+
+\textbf{Where the text comes from.} The sentences come from two genres. \emph{DrugBank} documents are the interaction sections of drug product labels: short, formulaic, and prescriptive. \emph{MedLine} documents are abstracts of research papers: longer and more varied. The corpus is distributed as one XML file per document, already divided into a training part and a separate official test part. Table~\ref{tab:corpus} gives the size of each part.
+
+\begin{table}[htbp]
+\centering
+\caption{DDI Corpus size by split and text genre. Positive pairs are pairs annotated as an interaction of a named type. One training pair is marked as an interaction without a type and is therefore read as negative by the loader.}
+\label{tab:corpus}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l l C C C C C@{}}
+\toprule
+\textbf{Split} & \textbf{Genre} & \textbf{Documents} & \textbf{Sentences} & \textbf{Entities} & \textbf{Pairs} & \textbf{Positive} \\
+\midrule
+Train & DrugBank & 572 & 5{,}675 & 12{,}929 & 26{,}005 & 3{,}788 \\
+Train & MedLine & 142 & 1{,}301 & 1{,}836 & 1{,}787 & 232 \\
+\textbf{Train} & \textbf{Total} & \textbf{714} & \textbf{6{,}976} & \textbf{14{,}765} & \textbf{27{,}792} & \textbf{4{,}020} \\
+\midrule
+Test & DrugBank & 158 & 973 & 2{,}512 & 5{,}265 & 884 \\
+Test & MedLine & 33 & 326 & 528 & 451 & 95 \\
+\textbf{Test} & \textbf{Total} & \textbf{191} & \textbf{1{,}299} & \textbf{3{,}040} & \textbf{5{,}716} & \textbf{979} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Sentences are short, averaging 18 to 20 words in both genres. A sentence yields pairs only if it mentions at least two drugs, which 3{,}789 of the 6{,}976 training sentences do; the remaining 3{,}187 contribute to the NER task alone.
+
+\textbf{What one annotated sentence looks like.} Each sentence carries its text, its entities with character positions, and one pair record for every pair of entities. Table~\ref{tab:example} shows a complete example from the training part.
+
+\begin{table}[htbp]
+\centering
+\caption{One annotated training sentence (document \texttt{DDI-DrugBank.d75}), reduced to the fields MedGuard uses.}
+\label{tab:example}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} L@{}}
+\toprule
+\textbf{Sentence} & ``It is known that CYP1A2 is inhibited by several medicinal products, including fluvoxamine, and such medicinal products could theoretically adversely influence the clearance of anagrelide.'' \\
+\textbf{Entity 1} & \emph{fluvoxamine}, category \emph{drug}, characters 78--88 \\
+\textbf{Entity 2} & \emph{anagrelide}, category \emph{drug}, characters 176--185 \\
+\textbf{Pair label} & interaction present, type \emph{mechanism} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\textbf{Entities.} Every mention is tagged with one of four categories: \emph{drug} (9{,}425 generic names in training), \emph{group} (3{,}399 drug classes such as ``anticoagulants''), \emph{brand} (1{,}437 trade names such as INDOCIN), and \emph{drug\_n} (504 experimental substances not approved for use). MedGuard treats all four as drug mentions.
+
+\textbf{Interaction types.} Each pair receives one of five labels, described in Table~\ref{tab:ddi_classes}. The label describes what the \emph{sentence says}, not what is true of the two drugs in general: the same two drugs can be an \emph{effect} pair in one sentence and a \emph{false} pair in another.
+
+\begin{table}[htbp]
+\centering
+\caption{The five interaction classes with an example from the corpus, and their frequency in the training and official test portions.}
+\label{tab:ddi_classes}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{1.7cm} L p{1.5cm} p{1.5cm}@{}}
+\toprule
+\textbf{Class} & \textbf{Meaning and example} & \textbf{Train} & \textbf{Test} \\
+\midrule
+false & The sentence states no interaction. \emph{``No inhibition of deferasirox metabolism by hydroxyurea is expected\ldots''} & 23{,}772 (85.5\%) & 4{,}737 (82.9\%) \\
+mechanism & The sentence describes a pharmacokinetic mechanism, such as absorption, metabolism, or clearance. \emph{``\ldots could theoretically adversely influence the clearance of anagrelide.''} & 1{,}319 (4.7\%) & 302 (5.3\%) \\
+effect & The sentence describes a clinical effect or a pharmacodynamic mechanism. \emph{``Deaths from severe enterocolitis\ldots have been reported in elderly patients receiving weekly leucovorin and fluorouracil.''} & 1{,}687 (6.1\%) & 360 (6.3\%) \\
+advise & The sentence gives a recommendation or warning. \emph{``\ldots the patients should be observed for alterations of the prothrombin time.''} & 826 (3.0\%) & 221 (3.9\%) \\
+int & The sentence states that an interaction exists without giving any detail. \emph{``Beta-adrenergic blocking agents may also interact with sympathomimetics.''} & 188 (0.7\%) & 96 (1.7\%) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\textbf{Class imbalance.} Most pairs, 85.5\% in training, are negative, and the positive classes are small: \emph{int} makes up only 0.7\%. Training therefore uses class-balanced weights (and a logit-adjusted loss for severity), and results are reported as macro-F1, which gives every class equal weight regardless of its size. The official test part has the same shape, with slightly more positives (17.1\% against 14.5\%).
+
+\textbf{How the corpus becomes training data.} Two datasets are built from it. For \emph{NER}, each sentence is cut into word pieces, the first piece of every entity is tagged B-DRUG, the remaining pieces I-DRUG, and everything else O. For \emph{interaction classification}, every pair becomes one sample made of the sentence, the two drug names, and the class label; the positions of the two names are kept so the model can read the vectors of exactly those words (Section~\ref{sec:architecture}). The training part is split 85\%/15\% by sentence with a fixed seed (42), giving 5{,}929 training and 1{,}047 validation sentences, and 24{,}477 training and 3{,}315 validation pairs. The official test part is never used for fitting or for choosing epochs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_classdist.pdf}
+\caption{Class counts in the training and validation splits (an 85\%/15\% division of the official training part) and in the official test split, on a logarithmic scale. Left: five interaction types. Right: four severity levels (Section~\ref{sec:derived}).}
+\label{fig:classdist}
+\end{figure}
+
+\subsection{DrugBank and the Knowledge Graph}
+\label{sec:drugbank}
+
+\textbf{What it is.} DrugBank 5.0 \cite{wishart2018drugbank} is a curated pharmaceutical database. For each drug it records an accession ID (for example \texttt{DB00004}), the generic name, synonyms and brand names, a description, the mechanism of action, and a list of other drugs it interacts with, each with a sentence describing the interaction. The full release is a 1.8~GB XML file.
+
+\textbf{What was extracted.} The XML was parsed into a 566~MB SQLite database, and from it a graph was built. Each node is a drug, carrying its name, description, and mechanism of action. Each edge is a documented interaction, carrying a type, a numeric severity, and the description text, for example ``The risk or severity of Thrombosis can be increased when Darbepoetin alfa is combined with Denileukin diftitox''. The graph has 4{,}499 drugs and 811{,}621 interaction edges. It is dense: 4{,}456 drugs have at least one interaction, a typical drug has 179 (median), and the most connected has 3{,}276 (Figure~\ref{fig:kg}, left).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_kg.pdf}
+\caption{The DrugBank graph. Left: number of interactions per drug, for the 4{,}456 drugs with at least one. Right: the numeric severity stored on its 811{,}621 edges.}
+\label{fig:kg}
+\end{figure}
+
+\textbf{Why it is not used for severity.} The severity stored on a DrugBank edge is assigned by keyword rules over the description text, not by a clinician. As Figure~\ref{fig:kg} (right) shows, almost every edge falls on one value: 799{,}637 at level~2 and 11{,}931 at level~3, 53 at level~0, and none at level~1. A label that barely varies cannot teach a model to separate four grades, which is why the clinician-curated DDInter supplies the severity labels instead.
+
+\textbf{How it is used.} The graph serves the model in two ways. Offline, node2vec \cite{grover2016node2vec} (200 walks per node, walk length~30, window~10) turns each drug's position in the network into a 128-dimensional vector, so that drugs with similar interaction neighbourhoods receive similar embeddings; this is the knowledge-graph input of the model (Figure~\ref{fig:node2vec}). Online, the edge descriptions provide the curated evidence text shown to the user and support the serving rule of Section~\ref{sec:software}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_node2vec.pdf}
+\caption{From graph to vector: random walks over the interaction graph are fed to a skip-gram model, which produces one 128-dimensional embedding per drug (drug names in the walks are illustrative).}
+\label{fig:node2vec}
+\end{figure}
+
+\textbf{Name resolution.} Drug names in sentences and user queries are matched to graph nodes by exact lowercase match, then by a normalization step (removing parentheses, punctuation, and salt forms such as \emph{hydrochloride}), then by DrugBank synonym tables. A name that cannot be resolved receives a zero embedding and is reported to the interface as unrecognised.
+
+\subsection{DDInter Severity Labels}
+\label{sec:ddinter}
+
+\textbf{What it is.} DDInter \cite{xiong2022ddinter} is a curated database of drug--drug interactions in which each pair carries a clinical severity level. It is distributed as eight CSV files, one for each Anatomical Therapeutic Chemical (ATC) group that the first drug belongs to: A (alimentary tract and metabolism), B (blood), D (dermatologicals), H (systemic hormones), L (antineoplastic and immunomodulating agents), P (antiparasitic products), R (respiratory system), and V (various). Each row holds two drug names and a \texttt{Level}.
+
+\textbf{What is in it.} The files hold 222{,}383 rows across 1{,}939 drugs. Of these, 130{,}367 are \emph{Moderate}, 33{,}896 \emph{Major}, 10{,}938 \emph{Minor}, and 47{,}182 (21.2\%) \emph{Unknown} (Figure~\ref{fig:ddinter}, left). Rows marked \emph{Unknown} carry no grade and are discarded rather than guessed. The remaining graded rows, after normalizing drug names and merging duplicates, give 119{,}973 unique drug pairs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_ddinter.pdf}
+\caption{DDInter. Left: share of each severity level in the eight ATC files, with the number of rows per file. Right: unique drug pairs per model class after discarding \emph{Unknown} rows and merging duplicates.}
+\label{fig:ddinter}
+\end{figure}
+
+\textbf{How it becomes a model label.} Table~\ref{tab:sevmap} gives the mapping. Three DDInter levels become three severity classes. The fourth class, \emph{safe}, does not exist in DDInter and is built from the corpus: it is assigned only to pairs that the corpus annotators explicitly marked as \emph{not} interacting, and these are subsampled to the same number as the graded positive pairs (1:1). Positive pairs whose drugs cannot be matched to DDInter are left out rather than assumed safe, which is the conservative choice for a safety task.
+
+\begin{table}[htbp]
+\centering
+\caption{Mapping from DDInter levels to MedGuard severity classes.}
+\label{tab:sevmap}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L C C L@{}}
+\toprule
+\textbf{DDInter level} & \textbf{Unique pairs} & \textbf{Model class} & \textbf{Meaning for the user} \\
+\midrule
+Minor & 6{,}061 & caution & Limited clinical significance; be aware \\
+Moderate & 88{,}524 & warning & Monitoring or dose adjustment may be needed \\
+Major & 25{,}388 & danger & Potentially serious; avoid or seek advice \\
+Unknown & discarded & --- & No grade available \\
+Corpus pair marked not interacting & subsampled 1:1 & safe & No interaction asserted by the sentence \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\textbf{Linking corpus sentences to DDInter.} The corpus and DDInter use different drug names, so each corpus pair has to be matched to a DDInter pair. This is done by the deterministic linker of Figure~\ref{fig:linker}. Because corpus mentions often name drug classes or compounds that DDInter does not cover, only part of the positive pairs can be graded: 804 of the 3{,}411 positive training pairs (23.57\%), 168 of 609 in validation (27.6\%), and 307 of 979 in the official test part (31.4\%). The graded pairs form the severity dataset of Section~\ref{sec:derived}.
+
+\subsection{Lipinski Descriptors}
+\label{sec:lipinski}
+
+\textbf{What it is.} Lipinski's rule of five \cite{lipinski2001} is a classic summary of whether a molecule is likely to be absorbed when taken orally. It looks at four properties and sets a limit for each. MedGuard uses a local table of 2{,}647 DrugBank compounds with their chemical structure (SMILES string) and five values per compound, listed in Table~\ref{tab:lipinski}.
+
+\begin{table}[htbp]
+\centering
+\caption{The five Lipinski descriptors, the rule-of-five limit for each, and the median over the 2{,}647 compounds.}
+\label{tab:lipinski}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L L C C@{}}
+\toprule
+\textbf{Descriptor} & \textbf{Meaning} & \textbf{Limit} & \textbf{Median} \\
+\midrule
+Molecular weight & Mass of the molecule, in g/mol & $\le 500$ & 336 \\
+Hydrogen-bond acceptors & Atoms that can accept a hydrogen bond & $\le 10$ & 4 \\
+Hydrogen-bond donors & Atoms that can donate a hydrogen bond & $\le 5$ & 2 \\
+logP & How readily the molecule dissolves in fat rather than water & $\le 5$ & 2.35 \\
+Rule-of-five flag & Whether all four limits are met & true/false & 2{,}281 true \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\textbf{What the data looks like.} Most drugs fall within the limits (Figure~\ref{fig:lipinski}); 2{,}281 compounds (86.2\%) satisfy the whole rule and 366 do not, mostly large molecules such as peptides.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_lipinski.pdf}
+\caption{Distribution of the four numeric Lipinski descriptors over 2{,}647 compounds. The dashed line marks the rule-of-five limit.}
+\label{fig:lipinski}
+\end{figure}
+
+\textbf{How it is used.} The descriptors give the model a coarse chemical profile of each drug. They are z-score standardized before fusion, and the raw values are kept for display. A drug with no entry receives a zero vector.
+
+\subsection{The Final Datasets}
+\label{sec:derived}
+
+Combining the sources gives one dataset per task (Table~\ref{tab:derived}). The sizes below are counted directly from the code that builds them. The interaction and severity datasets differ greatly in size because severity needs a DDInter grade, which only a fraction of corpus pairs can obtain; this is the main reason the severity task has fewer examples and wider confidence intervals than the interaction task. The class counts of both are shown in Figure~\ref{fig:classdist}.
+
+\begin{table}[htbp]
+\centering
+\caption{Datasets used for each task. Validation counts are before the pair-disjoint filtering of Section~\ref{sec:fix}.}
+\label{tab:derived}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} L C C C@{}}
+\toprule
+\textbf{Task} & \textbf{Sample and label source} & \textbf{Train} & \textbf{Validation} & \textbf{Official test} \\
+\midrule
+NER & Sentence; entity positions from the corpus & 5{,}929 & 1{,}047 & 1{,}299 \\
+Interaction & Drug pair in a sentence; corpus pair label & 24{,}477 & 3{,}315 & 5{,}716 \\
+Severity & Linked drug pair; DDInter grade, plus corpus negatives & 1{,}608 & 336 & 614 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Each drug in a sample is described by three kinds of input: its text vector from the sentence, its 128-dimensional graph embedding from DrugBank, and its five Lipinski values. The next section explains how the model combines them.
+
+\section{Entity Linking and Model Architecture}
+\label{sec:architecture}
+
+\subsection{Entity Linking}
+
+A deterministic linker attaches DDInter grades to corpus mentions through the ordered cascade of Figure~\ref{fig:linker}: the first step that succeeds decides, and every decision is written to SQLite so it can be re-examined.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_linker.pdf}
+\caption{The entity-linking cascade that turns corpus pairs into graded severity samples.}
+\label{fig:linker}
+\end{figure}
+
+\subsection{The Network}
+
+MedGuard is a single network with three outputs (Figure~\ref{fig:model}). A shared encoder, Bio\_ClinicalBERT \cite{alsentzer2019} (hidden size 768, dropout 0.3, maximum length 128 tokens), reads the sentence and produces one vector $\mathbf{h}_i$ for every token and one sentence vector $\mathbf{h}_{\mathrm{CLS}}$. Everything after the encoder is small: 2.47~M of the 110.78~M parameters.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_model.pdf}
+\caption{MedGuard at a glance: one encoder, a fusion stage that adds graph and chemistry information, and three output heads.}
+\label{fig:model}
+\end{figure}
+
+Figure~\ref{fig:archdetail} follows one sentence through the network in seven steps. The numbers in the figure match the numbered steps in the text, and the equations below state each step precisely.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig_arch_detail.pdf}
+\caption{Step-by-step data flow through MedGuard for one sentence. The dashed line carries the sentence vector $\mathbf{h}_{\mathrm{CLS}}$ past the drug-specific steps to the pair projection.}
+\label{fig:archdetail}
+\end{figure}
+
+\textbf{Steps 1--2.} The sentence is split into word-piece tokens, and the encoder turns each token into a 768-dimensional vector. A linear NER head reads each token vector and tags it O, B-DRUG, or I-DRUG.
+
+\textbf{Step 3.} For each drug $k\in\{A,B\}$ occupying token indices $S_k$, span-mean pooling averages the token vectors of the drug's name into a text vector, falling back to $\mathbf{h}_{\mathrm{CLS}}$ if no span matches:
+\begin{equation}
+\mathbf{t}_k = \frac{1}{|S_k|}\sum_{i \in S_k}\mathbf{h}_i .
+\end{equation}
+\textbf{Steps 4--5.} Concatenating $\mathbf{t}_k$ with the graph vector $\mathbf{g}_k \in \mathbb{R}^{128}$ and the Lipinski vector $\mathbf{l}_k \in \mathbb{R}^{5}$, zero-filled when unavailable, yields a 901-dimensional vector projected to 768:
+\begin{equation}
+\mathbf{u}_k = \mathrm{Drop}\big(\mathrm{GELU}(W_f[\mathbf{t}_k;\mathbf{g}_k;\mathbf{l}_k] + b_f)\big),\qquad [\mathbf{t}_k;\mathbf{g}_k;\mathbf{l}_k]\in\mathbb{R}^{901}.
+\end{equation}
+\textbf{Steps 6--7.} The pair representation concatenates both fused vectors with $\mathbf{h}_{\mathrm{CLS}}$, giving a 2{,}304-dimensional input to the projection that drives the interaction and severity heads, while a token-level head predicts the NER tags O, B-DRUG, and I-DRUG:
+\begin{equation}
+\mathbf{p} = \mathrm{Drop}\big(\mathrm{GELU}(W_p[\mathbf{u}_A;\mathbf{u}_B;\mathbf{h}_{\mathrm{CLS}}] + b_p)\big),
+\end{equation}
+\begin{equation}
+\hat{\mathbf{y}}^{\mathrm{int}} = \mathrm{softmax}(W_I\mathbf{p}),\qquad
+\hat{\mathbf{y}}^{\mathrm{sev}} = \mathrm{softmax}(W_S\mathbf{p}).
+\end{equation}
+Figure~\ref{fig:dims} lists the size of every layer and its parameter count. The text, graph, and chemistry blocks have very different sizes, yet the fusion layer gives all three a place in one 768-dimensional drug vector, and over 97\% of the parameters sit in the pre-trained encoder.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_dims.pdf}
+\caption{Layer sizes and parameter counts of the fusion layers and the three output heads.}
+\label{fig:dims}
+\end{figure}
+
+\section{Training Curriculum and Evaluation Protocol}
+\label{sec:protocol}
+
+Supervision density differs sharply across tasks, so training proceeds in the three stages of Table~\ref{tab:stages}, using AdamW (weight decay 0.01), linear warmup over 10\% of steps, gradient-norm clipping at 1.0, and balanced inverse-frequency weights $w_c = N/(K\,n_c)$ in Stages~1 and~2. Stage~3 minimizes logit-adjusted cross-entropy \cite{menon2021logit} with class priors $\pi_c$:
+\begin{equation}
+\mathcal{L}_{\mathrm{sev}} = -\log\frac{\exp\!\big(f_y + \log\pi_y\big)}{\sum_{c}\exp\!\big(f_c + \log\pi_c\big)} .
+\end{equation}
+
+A Stage~2 epoch costs about 78 minutes on CPU, so the encoder is fine-tuned once in Stage~1 and frozen thereafter; all three tasks then share one encoder within the available budget. Because Stage~3 updates the shared fusion layers, serving loads two checkpoints---Stage~3 for NER and severity, Stage~2 for interaction---and runs two forward passes per pair.
+
+Figure~\ref{fig:training} shows which modules each stage updates and which it keeps fixed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_training.pdf}
+\caption{The three training stages: green cells are updated, grey cells are kept fixed, and white cells are not part of that stage.}
+\label{fig:training}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Three-stage training curriculum (85\%/15\% sentence split, seed 42).}
+\label{tab:stages}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} L L L@{}}
+\toprule
+\textbf{Stage} & \textbf{Trained modules} & \textbf{Schedule} & \textbf{Loss and selection metric} \\
+\midrule
+1: NER & Encoder + NER head & 5 epochs, batch 16, lr $2\times10^{-5}$ & Weighted cross-entropy; B-/I-DRUG macro-F1 \\
+2: Interaction & Fusion, pair proj., interaction head & 10 epochs, batch $4\times4$, lr $10^{-4}$ & Balanced cross-entropy; 5-class macro-F1 \\
+3: Severity & Fusion, pair proj., severity head & 10 epochs, batch $4\times4$, lr $10^{-4}$, 1:1 neg. & Balanced softmax; 4-class macro-F1 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Evaluation uses two splits for different purposes. The \emph{official test split} of 1{,}299 sentences is the primary result: separate documents, used neither for training nor for epoch selection, scored once. The \emph{validation split}---15\% of training sentences---drives epoch selection and the controlled comparisons of Sections~\ref{sec:fix} and~\ref{sec:sens}, which require both arms on identical data. Because a plain sentence split leaves 49.11\% of validation interaction pairs and 22.62\% of severity pairs also present in training, all validation metrics restrict evaluation to strictly unseen pairs ($n=1{,}687$ interaction, $n=260$ severity). Results are reported as macro-F1 with 95\% bootstrap confidence intervals \cite{efron1993bootstrap}, with per-class F1, confusion matrices, majority-class and DrugBank-edge baselines, inference-time modality zeroing, and single-pair CPU latency.
+
+\section{Software Design, Serving Rule, and Optimization Gates}
+\label{sec:software}
+
+MedGuard exposes four typed FastAPI endpoints: \texttt{POST /api/analyze}, returning predictions, source flags, DrugBank evidence, modality coverage, and an optional 11-step timing trace, plus \texttt{GET} endpoints for health, the drug catalog, and knowledge-graph subgraphs. The design requirements were sub-500~ms CPU response, client-side \texttt{localStorage} persistence so no medication list leaves the browser, explicit separation of neural output from database text, and scripted reproducible evaluation.
+
+When a user selects names without supplying a clinical sentence, the frontend wraps them in the template ``The combination of X and Y may result in a drug interaction.'' On this template path only, if both drugs resolve in the graph and share no DrugBank edge, the interface reports ``No interaction found'' and states that absence from the database is not proof of safety, while raw model probabilities stay visible in the technical panel. If either drug fails to resolve, no severity verdict is shown at all: the medicine is reported as unrecognised, since a prediction about an unknown compound carries no meaning. A sentence supplied by the user is never overridden. Figure~\ref{fig:inference} traces a request from the two selected medicines to the response, including these rules.
+
+Multi-drug results are ordered highest risk first, and the interface separates the model's interaction and severity predictions from DrugBank's reference text while reporting which modalities were available for each drug (Figure~\ref{fig:ui}). 
+
+The picker offers a curated catalogue of 2{,}157 DrugBank compounds in 61 categories, chosen for convenience only; categories never enter the model. Coverage of the catalogue is high but not complete: 2{,}148 of 2{,}156 resolved names (99.6\%) have a graph embedding and 2{,}145 (99.5\%) have Lipinski descriptors, and a missing vector is zero-filled and reported in the trace.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_inference.pdf}
+\caption{Inference flow from the user's selection to the response, with the serving rule applied after the model's prediction.}
+\label{fig:inference}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth]{fig_ui.png}
+\caption{MedGuard interaction checker on Warfarin and Aspirin: (a) selected pair and verdict card showing the model's \emph{danger} severity rating, \emph{advise} interaction type, and DrugBank summary; (b) expanded provenance and modality-coverage panel separating the model prediction from DrugBank reference evidence and confirming text, graph, and Lipinski inputs for both drugs.}
+\label{fig:ui}
+\end{figure}
+
+Four optimization candidates were considered---frozen-trunk Stage~3, single-pass encoder sharing, dynamic INT8 quantization \cite{jacob2018quant}, and distillation. The first three were measured against a quality gate fixed in advance, requiring severity macro-F1 to stay within the baseline 95\% bootstrap interval. 
+
+Service behaviour is covered by 22 automated API tests (Python \texttt{unittest}) that start the real application with the deployed checkpoints and knowledge graph. They check that the service reports every component loaded, that every response carries valid class labels with probabilities summing to one, that empty or missing names are rejected, and that repeated requests give identical answers. They also check the serving rules: an unrecognised name never receives a severity above caution, a names-only pair with no DrugBank edge reports no interaction, and a sentence typed by the user is never overridden. All 22 tests pass in 27 seconds on CPU. Interface quality was inspected against Nielsen's heuristics \cite{nielsen1994heuristic} with timed walkthroughs, and a System Usability Scale packet \cite{brooke1996sus} was prepared for future participant testing.
+
+\section{Artificial Intelligence (AI) Usage Method}
+
+AI tools were used in this thesis as support tools, not as authors. The research question, the experimental design, the model, the evaluation, the interpretation of the results, and the text of this report are the author's own work, and the author is responsible for all of its content. The tools were ChatGPT Plus (OpenAI, \texttt{chatgpt.com}), used during 2026 across the development of the project and the writing of this report, and Claude (Anthropic, \texttt{claude.ai}), used in December 2026 to review the draft. The models were selected by the services and their version names were not recorded. The uses were:
+
+\begin{itemize}
+  \item \textbf{Research.} Finding and summarizing background material on drug--drug interaction extraction, the datasets, and evaluation methods; the author read the original sources.
+  \item \textbf{Suggestions.} Discussing options for design and evaluation choices; the author made each decision.
+  \item \textbf{Debugging.} Helping to locate the causes of errors and troubleshoot issues when stuck.
+  \item \textbf{Figures.} Assisting with creating the diagrams and charts of this report; the numbers they show were checked against the project's result files.
+  \item \textbf{References.} Checking the reference entries for completeness and correctness and formatting them in the required IEEE style; the author confirmed the entries against the original publications.
+  \item \textbf{Review and language.} Reviewing the draft for inconsistencies and errors, including a final consistency check by Claude in December 2026, and checking spelling and grammar.
+\end{itemize}
+
+All reported metrics come from the project's own evaluation scripts and result files. No experimental data were generated by AI, and the author reviewed the final text.
+
+\chapter{RESULTS AND DISCUSSION}
+
+\section{Performance on the Official Test Split}
+\label{sec:test}
+
+The headline results come from the official DDIExtraction-2013 test corpus: 1{,}299 sentences used neither for training nor for epoch selection, giving 5{,}716 interaction pairs and 614 severity pairs, scored once with the deployed checkpoints. Table~\ref{tab:main} gives the scores with their baselines on identical pairs, and Figures~\ref{fig:perclass} and~\ref{fig:confusion} the per-class structure. Interaction reaches 0.5951 macro-F1 (95\% CI 0.5665--0.6222) and severity 0.4590 (95\% CI 0.4178--0.4982). Drug-mention recognition is scored over the 47{,}989 test tokens, against 0.9716 over 34{,}707 validation tokens; because the encoder and NER head are frozen after Stage~1, it describes the checkpoint serving live traffic.
+
+\begin{table}[htbp]
+\centering
+\caption{Results on the official test split against matched baselines (interaction $n=5{,}716$; severity $n=614$).}
+\label{tab:main}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L C C C@{}}
+\toprule
+\textbf{Task} & \textbf{MedGuard} & \textbf{Majority class} & \textbf{DrugBank lookup} \\
+\midrule
+Drug NER, token level ($n=47{,}989$ tokens) & \textbf{0.9625} & --- & --- \\
+Interaction, 5 classes & \textbf{0.5951} (0.5665--0.6222) & 0.1813 & --- \\
+Interaction, yes/no & \textbf{0.7658} & 0.4532 & 0.4616 \\
+Severity, 4 levels & \textbf{0.4590} (0.4178--0.4982) & 0.1667 & --- \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_perclass.png}
+\caption{Per-class F1 on the official test split, with class support annotated above each bar and macro-F1 shown as a dashed line.}
+\label{fig:perclass}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_confusion.png}
+\caption{Confusion matrices on the official test split for five-class interaction ($n=5{,}716$) and four-level severity ($n=614$), shaded by row proportion.}
+\label{fig:confusion}
+\end{figure}
+
+Performance tracks class support, as the long-tailed distribution predicts: \emph{false} reaches 0.9103 and \emph{advise} 0.6000, while \emph{int}, the rarest and least specific class, reaches 0.4228. Severity errors run towards over-warning rather than under-warning: 43 of the 307 true \emph{safe} pairs are called \emph{danger}, while the reverse direction does not occur. \emph{Caution} is weakest at 0.2241, following from its scarcity in the linked data. Most importantly for a safety tool, none of the 83 true \emph{danger} pairs was labelled \emph{safe}: 47 were recovered as \emph{danger} and the other 36 were still flagged at an elevated level. The interaction head errs in the opposite direction, labelling 299 of the 979 true interaction pairs \emph{false}, so the two heads should be read together rather than separately.
+
+One property of the benchmark belongs beside these numbers. The test sentences are entirely disjoint from training, but common drugs recur throughout the literature, so 1{,}768 of the 5{,}716 test pairs (30.9\%) also appear in some training sentence, and 39 of 614 (6.4\%) for severity. This characterizes the standard split and applies equally to published results on it; it was measured rather than assumed. Restricting the test set to pairs never seen in training settles what it costs: interaction macro-F1 is 0.6182 (95\% CI 0.5879--0.6471, $n=3{,}948$) and severity 0.4522 (95\% CI 0.4127--0.4945, $n=575$). Both lie inside the confidence interval of the full test score, and the interaction score is higher on unseen pairs than on the split as a whole, so the headline numbers are not carried by repeated pairs.
+
+\section{Leakage Control and the Training--Serving Fix}
+\label{sec:fix}
+
+The validation split supports two controlled experiments that the test split cannot, since each needs both arms scored on identical data.
+
+The first concerns leakage: 1{,}628 of 3{,}315 validation interaction pairs (49.11\%) and 76 of 336 severity pairs (22.62\%) also occur in training sentences. Restricting evaluation to strictly unseen pairs reduces the sample to 1{,}687 interaction and 260 severity pairs and lowers the reported scores; this stricter protocol was adopted for all validation figures here.
+
+The second concerns a defect found by auditing the inference path. The original Stage~2 and Stage~3 checkpoints were trained with \texttt{[CLS]} pooling while the API extracted drug-span means---a mismatch producing no error and no warning, only degraded predictions. Serving the \texttt{[CLS]}-trained checkpoint through span pooling cut interaction macro-F1 from 0.4190 to 0.2103 on the sentence-level validation set. Retraining Stages~2 and~3 with span-mean pooling aligned the two paths and improved every metric (Table~\ref{tab:span}), reaching 0.5098 interaction macro-F1 (95\% CI 0.4826--0.5380) and 0.4421 severity macro-F1 (95\% CI 0.3868--0.5002)---both below the official test scores of Section~\ref{sec:test}.
+
+\begin{table}[htbp]
+\centering
+\caption{Pair-disjoint validation before and after span-consistent retraining (interaction $n=1{,}687$, severity $n=260$).}
+\label{tab:span}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L C C@{}}
+\toprule
+\textbf{Metric} & \textbf{Before (CLS-trained, span-served)} & \textbf{After (span-trained)} \\
+\midrule
+Interaction macro-F1 & 0.2024 & \textbf{0.5098} \\
+Interaction accuracy & 0.24 & \textbf{0.81} \\
+Severity macro-F1 & 0.3285 & \textbf{0.4421} \\
+Severity danger recall & 0.15 & \textbf{0.50} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Baselines and Modality Sensitivity}
+\label{sec:sens}
+
+Two baselines test whether something simpler could do the same work. A majority-class predictor reaches 0.1813 five-class macro-F1 and 0.1667 on severity. The more demanding comparison is the rule ``a DrugBank edge implies an interaction'', scored on the same 5{,}716 pairs: 0.4616 macro-F1 at 0.6113 accuracy, with interaction-class F1 of only 0.1776. Collapsing MedGuard's predictions to that binary task gives 0.7658 macro-F1 (interaction F1 0.6213, accuracy 0.8550), as Figure~\ref{fig:baselines} shows. The gap follows from what each system answers: a DrugBank edge records that two drugs can interact in general, whereas the task is to judge whether this sentence asserts an interaction. The database over-predicts by design, producing 1{,}483 false positives against 240 true positives.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_baselines.png}
+\caption{Comparison against majority-class and DrugBank edge baselines on identical official test pairs ($n=5{,}716$).}
+\label{fig:baselines}
+\end{figure}
+
+Table~\ref{tab:sens} reports what happens when the knowledge-graph or Lipinski inputs are zeroed at inference. Every shift falls inside the 95\% bootstrap interval, the largest being 0.0111 F1. Sentence text therefore dominates inference in this frozen-encoder configuration, and any transductive effect from embedding node2vec on the full graph is bounded at 0.0111 F1---the reason the measurement was made. The knowledge graph earns its place for a second reason this table cannot capture: it supplies the curated DrugBank description and the neighbourhood view shown to the user. Whether the extra modalities would help a model trained with them from the start requires train-time ablations, which remain future work.
+
+\begin{table}[htbp]
+\centering
+\caption{Inference-time modality sensitivity on pair-disjoint validation data (macro-F1 and 95\% bootstrap CI).}
+\label{tab:sens}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L C C@{}}
+\toprule
+\textbf{Input configuration} & \textbf{Interaction ($n=1{,}687$)} & \textbf{Severity ($n=260$)} \\
+\midrule
+Full model & 0.5098 (0.4826--0.5380) & 0.4421 (0.3868--0.5002) \\
+KG embedding zeroed & 0.5093 (0.4829--0.5368) & 0.4310 (0.3721--0.4980) \\
+Lipinski descriptors zeroed & 0.5069 (0.4790--0.5362) & 0.4520 (0.3978--0.5129) \\
+Both non-text modalities zeroed & 0.5011 (0.4740--0.5285) & 0.4327 (0.3745--0.4954) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Latency and Compression}
+
+Dual full-precision CPU inference averages 0.2475~s per pair ($n=30$, batch size~1, 845.4~MB on disk, 1{,}388~MB resident), meeting the sub-500~ms requirement without ONNX export or quantization. Table~\ref{tab:compress} summarizes the optimization trials. The quality gate, 0.2915--0.4271, is the 95\% bootstrap interval of the pre-retrain serving baseline of 0.3602 severity macro-F1 recorded in \texttt{serving\_baseline.json}; the pre-retrain Stage~3 score on the pair-disjoint split was 0.3285. The INT8 result is the informative one: dynamic quantization halved both disk footprint and latency, exactly as promised, but severity macro-F1 fell from 0.3173 to 0.1647 because every minority class collapsed to zero F1 while \emph{safe} survived. Accuracy alone would have hidden this; the gate caught it, and full-precision checkpoints were kept.
+
+\begin{table}[htbp]
+\centering
+\caption{Optimization experiments evaluated against the pre-retrain quality gate (the 95\% CI of the 0.3602 serving baseline).}
+\label{tab:compress}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{3.3cm} L L@{}}
+\toprule
+\textbf{Candidate} & \textbf{Measured outcome} & \textbf{Decision} \\
+\midrule
+A: Frozen-trunk Stage~3 & Severity macro-F1 0.3214, within gate (single run, not archived) & Retained as reference only \\
+B: Shared single pass & Latency $0.243 \rightarrow 0.121$~s; RAM $1{,}388 \rightarrow 1{,}153$~MB (single run, not archived); interaction quality drop & Rejected \\
+C: Dynamic INT8 & Disk $422.7 \rightarrow 171.0$~MB ($-60\%$); latency $0.132 \rightarrow 0.066$~s; macro-F1 $0.3173 \rightarrow 0.1647$ & Rejected \\
+D: Distillation & Encoder dominates footprint; requires full retraining & Not attempted \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section{Behaviour on Names-Only Queries}
+
+Corpus labels describe sentences, so a system receiving only two names operates outside its training distribution. Probing all 1{,}770 pairs among 60 catalog drugs with the fixed template produced 0 \emph{safe}, 2 \emph{caution}, 166 \emph{warning}, and 1{,}602 \emph{danger} predictions, while the phrasing ``The patient is taking X and Y'' moved 80\% of sampled pairs to \emph{safe}, including hazardous combinations. In an exploratory probe that was not archived, supplying retrieved DrugBank edge descriptions instead of a template \cite{lewis2020} raised agreement with DDInter severity from 21\% to 33\% ($n=114$). Sentence phrasing governs the text head when no real clinical prose is available, which is why the deployed system does not present a bare model verdict on the template path. With the DrugBank rule active, a manual 300-pair audit, also unarchived, produced 88 ``no interaction found'' results from graph absence, 202 \emph{danger}, and 10 \emph{warning}. Table~\ref{tab:sent} shows sentence-mode inference on four unseen validation sentences, quoted in Appendix~A.
+
+\begin{table}[htbp]
+\centering
+\caption{Four unseen pair-disjoint validation sentences used to illustrate sentence-mode inference.}
+\label{tab:sent}
+{\tablefont
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L L L C@{}}
+\toprule
+\textbf{Drug pair} & \textbf{Gold label} & \textbf{Predicted type} & \textbf{Predicted severity} \\
+\midrule
+fluvoxamine + anagrelide & mechanism & mechanism & danger \\
+leucovorin + fluorouracil & effect & effect & danger \\
+INDOCIN + anticoagulant & advise & effect & warning \\
+deferasirox + hydroxyurea & false & false & warning \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Heuristic inspection on 14~December~2026 produced concrete interface changes: distinct severity iconography, keyboard tab navigation, visible focus outlines, and a four-tab layout. In informal timed walkthroughs by the author, logging three medications took 13 actions and about 18~s, and checking a pair took 6 actions and 1--3~s.
+
+\section{Discussion}
+
+Two lessons emerge. Pipeline correctness mattered more than architectural sophistication: aligning training with span-pooled serving more than doubled live interaction macro-F1, a gain larger than any architectural change tried here. Measuring leakage changed what a score means---removing the 49.11\% pair overlap lowered the validation numbers, and the official test split holds up under the same treatment: 0.6182 on pairs never seen in training, against 0.5951 on the split as a whole.
+
+The comparison with published work needs stating precisely. Systems reporting 0.80--0.84 F1 on this benchmark \cite{lee2020biobert,mondal2020bertchem,asada2021desc} fine-tune the Transformer end-to-end for single-task relation extraction using gold entity spans. MedGuard freezes the encoder after Stage~1 to fit a CPU budget, predicts entities jointly rather than receiving them, and adds a severity task the benchmark does not define. The gap is therefore partly one of task and budget, and the most promising next step is GPU fine-tuning of the encoder in Stages~2 and~3.
+
+\chapter{CONCLUSION}
+
+\textbf{Summary.} This thesis presented MedGuard, a multi-modal, multi-task Bio\_ClinicalBERT system combining biomedical text, DrugBank node2vec embeddings, and Lipinski descriptors to recognise drug mentions, classify five interaction types, and assess four levels of clinical severity. On the official DDIExtraction-2013 test split, held out from training and model selection, it achieves 0.5951 interaction macro-F1 and 0.4590 severity macro-F1, with 0.9625 token-level NER macro-F1, at 0.2475~s per pair on CPU, and 0.7658 binary macro-F1 against 0.4616 for DrugBank lookup on identical pairs. Repairing a training--serving pooling mismatch raised deployed interaction macro-F1 on the validation split from 0.2024 to 0.5098, a pre-set quality gate prevented a silent minority-class collapse under INT8 quantization, and the resulting FastAPI service pairs curated DrugBank evidence with an 11-step execution trace.
+
+\textbf{Limitations.} Entity-linking coverage restricts severity supervision to 23.57\% of positive corpus pairs, leaving \emph{int} and \emph{caution} with too few examples, and overall macro-F1 below the 80--85\% target set in the project proposal. The encoder was frozen after Stage~1 to fit a CPU budget, and checkpoints come from single-seed runs. The contribution of the knowledge-graph and chemical modalities is bounded at inference time but not established at training time, since no ablation arm was trained. Names-only queries fall outside the training distribution and are handled by an explicit DrugBank rule rather than by the model, leaving uncatalogued pairs such as St John's Wort with warfarin outside the system's reach. TWOSIDES integration, cloud hosting, and participant SUS sessions remain undone, and the automated tests cover the API rather than the training pipeline.
+
+\textbf{Future work.} Four steps follow directly: fine-tune the encoder end-to-end on GPU in Stages~2 and~3, the most likely route to closing the gap with published results; run train-time modality ablations with fold-restricted node2vec embeddings; train on pair-level or multi-template inputs so names-only estimation no longer depends on phrasing; and add probability calibration, extend the automated tests to the training and evaluation pipeline, and run a formal SUS evaluation.
+
+% =====================================================================
+%  REFERENCES - IEEE style
+% =====================================================================
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{REFERENCES}
+\begin{singlespace}
+\setlength{\parskip}{6pt}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{singlespace}
+
+% =====================================================================
+%  APPENDICES
+% =====================================================================
+\appendix
+\chapter{CORPUS PRESET SENTENCES}
+
+The four pair-disjoint validation sentences in Table~\ref{tab:sent} are quoted verbatim from the DDI Corpus:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{fluvoxamine + anagrelide (mechanism):} ``It is known that CYP1A2 is inhibited by several medicinal products, including fluvoxamine, and such medicinal products could theoretically adversely influence the clearance of anagrelide.''
+  \item \textbf{leucovorin + fluorouracil (effect):} ``Deaths from severe enterocolitis, diarrhea, and dehydration have been reported in elderly patients receiving weekly leucovorin and fluorouracil.''
+  \item \textbf{INDOCIN + anticoagulant (advise):} ``However, when any additional drug, including INDOCIN, is added to the treatment of patients on anticoagulant therapy, the patients should be observed for alterations of the prothrombin time.''
+  \item \textbf{deferasirox + hydroxyurea (false):} ``No inhibition of deferasirox metabolism by hydroxyurea is expected based on the results of an in vitro study.''
+\end{enumerate}
+
+\chapter{REPRODUCTION NOTES}
+
+Start the web service from \texttt{backend/} with \texttt{python main.py}, which serves \texttt{http://127.0.0.1:8000/} (the first free port from 8000 is chosen, and the chosen address is printed at startup) and loads \texttt{stage3\_severity\_span.pt} for NER and severity and \texttt{stage2\_interaction\_span.pt} for interaction.
+
+The official test results of Section~\ref{sec:test} are reproduced by \texttt{python -m app.models.official\_test\_eval}, whose JSON report carries the confusion matrices from which the binary and majority-class baselines of Table~\ref{tab:main} are derived; the validation results, baselines, modality sensitivity, and latency of Sections~\ref{sec:fix} and~\ref{sec:sens} by \texttt{python -m app.models.defense\_eval}. Each writes a JSON report under \texttt{backend/app/reports/}, runs inference only, and modifies no checkpoint.
+
+\end{document}

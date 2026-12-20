@@ -1,0 +1,238 @@
+{
+  "split": "official DDIExtraction-2013 test corpus (data/DDICorpus/Test)",
+  "code_freeze_note": "Evaluation only. Checkpoints not retrained or modified.",
+  "test_sentences": 1299,
+  "ner_official_test": {
+    "macro_f1_BI": 0.9625,
+    "tokens": 47989,
+    "checkpoint": "stage3_severity_span.pt"
+  },
+  "severity_pair_disjoint": {
+    "macro_f1": 0.4522,
+    "accuracy": 0.5513,
+    "per_class": {
+      "safe": {
+        "f1": 0.7814,
+        "support": 283
+      },
+      "caution": {
+        "f1": 0.2243,
+        "support": 31
+      },
+      "warning": {
+        "f1": 0.4575,
+        "support": 187
+      },
+      "danger": {
+        "f1": 0.3457,
+        "support": 74
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "safe",
+        "caution",
+        "warning",
+        "danger"
+      ],
+      "matrix": [
+        [
+          193,
+          28,
+          20,
+          42
+        ],
+        [
+          1,
+          12,
+          6,
+          12
+        ],
+        [
+          17,
+          27,
+          70,
+          73
+        ],
+        [
+          0,
+          9,
+          23,
+          42
+        ]
+      ]
+    },
+    "bootstrap": {
+      "n": 575,
+      "macro_f1": 0.4522,
+      "ci95_low": 0.4127,
+      "ci95_high": 0.4945,
+      "note": "Bootstrap over this split predictions, not retraining seeds."
+    },
+    "sklearn_report": {
+      "safe": {
+        "precision": 0.9147,
+        "recall": 0.682,
+        "f1-score": 0.7814,
+        "support": 283.0
+      },
+      "caution": {
+        "precision": 0.1579,
+        "recall": 0.3871,
+        "f1-score": 0.2243,
+        "support": 31.0
+      },
+      "warning": {
+        "precision": 0.5882,
+        "recall": 0.3743,
+        "f1-score": 0.4575,
+        "support": 187.0
+      },
+      "danger": {
+        "precision": 0.2485,
+        "recall": 0.5676,
+        "f1-score": 0.3457,
+        "support": 74.0
+      },
+      "accuracy": 0.5513,
+      "macro avg": {
+        "precision": 0.4773,
+        "recall": 0.5027,
+        "f1-score": 0.4522,
+        "support": 575.0
+      },
+      "weighted avg": {
+        "precision": 0.682,
+        "recall": 0.5513,
+        "f1-score": 0.5899,
+        "support": 575.0
+      }
+    },
+    "n": 575
+  },
+  "interaction_pair_disjoint": {
+    "macro_f1": 0.6182,
+    "accuracy": 0.8153,
+    "per_class": {
+      "false": {
+        "f1": 0.8921,
+        "support": 3111
+      },
+      "mechanism": {
+        "f1": 0.5196,
+        "support": 259
+      },
+      "effect": {
+        "f1": 0.5477,
+        "support": 299
+      },
+      "advise": {
+        "f1": 0.6364,
+        "support": 201
+      },
+      "int": {
+        "f1": 0.4952,
+        "support": 78
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "false",
+        "mechanism",
+        "effect",
+        "advise",
+        "int"
+      ],
+      "matrix": [
+        [
+          2716,
+          172,
+          136,
+          86,
+          1
+        ],
+        [
+          91,
+          159,
+          6,
+          3,
+          0
+        ],
+        [
+          96,
+          15,
+          178,
+          10,
+          0
+        ],
+        [
+          45,
+          4,
+          12,
+          140,
+          0
+        ],
+        [
+          30,
+          3,
+          19,
+          0,
+          26
+        ]
+      ]
+    },
+    "bootstrap": {
+      "n": 3948,
+      "macro_f1": 0.6182,
+      "ci95_low": 0.5879,
+      "ci95_high": 0.6471,
+      "note": "Bootstrap over this split predictions, not retraining seeds."
+    },
+    "sklearn_report": {
+      "false": {
+        "precision": 0.912,
+        "recall": 0.873,
+        "f1-score": 0.8921,
+        "support": 3111.0
+      },
+      "mechanism": {
+        "precision": 0.4504,
+        "recall": 0.6139,
+        "f1-score": 0.5196,
+        "support": 259.0
+      },
+      "effect": {
+        "precision": 0.5071,
+        "recall": 0.5953,
+        "f1-score": 0.5477,
+        "support": 299.0
+      },
+      "advise": {
+        "precision": 0.5858,
+        "recall": 0.6965,
+        "f1-score": 0.6364,
+        "support": 201.0
+      },
+      "int": {
+        "precision": 0.963,
+        "recall": 0.3333,
+        "f1-score": 0.4952,
+        "support": 78.0
+      },
+      "accuracy": 0.8153,
+      "macro avg": {
+        "precision": 0.6837,
+        "recall": 0.6224,
+        "f1-score": 0.6182,
+        "support": 3948.0
+      },
+      "weighted avg": {
+        "precision": 0.8355,
+        "recall": 0.8153,
+        "f1-score": 0.8207,
+        "support": 3948.0
+      }
+    },
+    "n": 3948
+  }
+}

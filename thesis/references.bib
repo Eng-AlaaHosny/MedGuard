@@ -1,0 +1,244 @@
+% =====================================================================
+%  REFERENCES - IEEE style (IEEEtran.bst)
+%  MedGuard thesis. Checked on 18 Dec 2026 against Crossref / ACL
+%  Anthology (title, authors, venue, volume, pages, year): herrero2013ddi,
+%  segura2013semeval, alsentzer2019, lee2020biobert, devlin2019,
+%  wishart2018drugbank, xiong2022ddinter, grover2016node2vec, lipinski2001,
+%  tatonetti2012, jacob2018quant, nielsen1994heuristic, wolf2020transformers.
+%  Added and checked on 18 Dec 2026 against Crossref / ACL Anthology:
+%  asada2021desc, mondal2020bertchem, gu2021pubmedbert, zhang2018hierarchical,
+%  zhang2020review, zitnik2018decagon.
+%  NOT yet checked online: vaswani2017, lewis2020, menon2021logit,
+%  efron1993bootstrap, brooke1996sus, paszke2019pytorch (confirm on
+%  arXiv / publisher page). Delete any entry not cited in main.tex.
+% =====================================================================
+
+@article{zhang2020review,
+  author  = {Zhang, Tianlin and Leng, Jiaxu and Liu, Ying},
+  title   = {Deep learning for drug--drug interaction extraction from the literature: a review},
+  journal = {Briefings in Bioinformatics},
+  volume  = {21},
+  number  = {5},
+  pages   = {1609--1627},
+  year    = {2020},
+  note    = {doi:10.1093/bib/bbz087}
+}
+
+@article{zhang2018hierarchical,
+  author  = {Zhang, Yijia and Zheng, Wei and Lin, Hongfei and Wang, Jian and Yang, Zhihao and Dumontier, Michel},
+  title   = {Drug--drug interaction extraction via hierarchical {RNNs} on sequence and shortest dependency paths},
+  journal = {Bioinformatics},
+  volume  = {34},
+  number  = {5},
+  pages   = {828--835},
+  year    = {2018},
+  note    = {doi:10.1093/bioinformatics/btx659}
+}
+
+@article{asada2021desc,
+  author  = {Asada, Masaki and Miwa, Makoto and Sasaki, Yutaka},
+  title   = {Using drug descriptions and molecular structures for drug--drug interaction extraction from literature},
+  journal = {Bioinformatics},
+  volume  = {37},
+  number  = {12},
+  pages   = {1739--1746},
+  year    = {2021},
+  note    = {doi:10.1093/bioinformatics/btaa907}
+}
+
+@inproceedings{mondal2020bertchem,
+  author    = {Mondal, Ishani},
+  title     = {{BERTChem-DDI}: Improved Drug-Drug Interaction Prediction from text using Chemical Structure Information},
+  booktitle = {Proceedings of the First Workshop on Knowledgeable {NLP} (KnowledgeNLP)},
+  pages     = {27--32},
+  year      = {2020},
+  publisher = {Association for Computational Linguistics}
+}
+
+@article{gu2021pubmedbert,
+  author  = {Gu, Yu and Tinn, Robert and Cheng, Hao and Lucas, Michael and Usuyama, Naoto and Liu, Xiaodong and Naumann, Tristan and Gao, Jianfeng and Poon, Hoifung},
+  title   = {Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing},
+  journal = {ACM Transactions on Computing for Healthcare},
+  volume  = {3},
+  number  = {1},
+  pages   = {1--23},
+  year    = {2021},
+  note    = {doi:10.1145/3458754}
+}
+
+@article{zitnik2018decagon,
+  author  = {Zitnik, Marinka and Agrawal, Monica and Leskovec, Jure},
+  title   = {Modeling polypharmacy side effects with graph convolutional networks},
+  journal = {Bioinformatics},
+  volume  = {34},
+  number  = {13},
+  pages   = {i457--i466},
+  year    = {2018},
+  note    = {doi:10.1093/bioinformatics/bty294}
+}
+
+@article{herrero2013ddi,
+  author  = {Herrero-Zazo, Mar{\'\i}a and Segura-Bedmar, Isabel and Mart{\'\i}nez, Paloma and Declerck, Thierry},
+  title   = {The {DDI} corpus: An annotated corpus with pharmacological substances and drug--drug interactions},
+  journal = {Journal of Biomedical Informatics},
+  volume  = {46},
+  number  = {5},
+  pages   = {914--920},
+  year    = {2013}
+}
+
+@inproceedings{segura2013semeval,
+  author    = {Segura-Bedmar, Isabel and Mart{\'\i}nez, Paloma and Herrero-Zazo, Mar{\'\i}a},
+  title     = {{SemEval}-2013 Task 9: Extraction of Drug-Drug Interactions from Biomedical Texts ({DDIExtraction} 2013)},
+  booktitle = {Proceedings of the Seventh International Workshop on Semantic Evaluation (SemEval 2013)},
+  pages     = {341--350},
+  year      = {2013}
+}
+
+@inproceedings{alsentzer2019,
+  author    = {Alsentzer, Emily and Murphy, John and Boag, William and Weng, Wei-Hung and Jin, Di and Naumann, Tristan and McDermott, Matthew},
+  title     = {Publicly Available Clinical {BERT} Embeddings},
+  booktitle = {Proceedings of the 2nd Clinical Natural Language Processing Workshop},
+  pages     = {72--78},
+  year      = {2019},
+  note      = {arXiv:1904.03323}
+}
+
+@article{lee2020biobert,
+  author  = {Lee, Jinhyuk and Yoon, Wonjin and Kim, Sungdong and Kim, Donghyeon and Kim, Sunkyu and So, Chan Ho and Kang, Jaewoo},
+  title   = {{BioBERT}: a pre-trained biomedical language representation model for biomedical text mining},
+  journal = {Bioinformatics},
+  volume  = {36},
+  number  = {4},
+  pages   = {1234--1240},
+  year    = {2020}
+}
+
+@inproceedings{devlin2019,
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  booktitle = {Proceedings of NAACL-HLT},
+  pages     = {4171--4186},
+  year      = {2019},
+  note      = {arXiv:1810.04805}
+}
+
+@inproceedings{vaswani2017,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017},
+  note      = {arXiv:1706.03762}
+}
+
+@article{wishart2018drugbank,
+  author  = {Wishart, David S. and Feunang, Yannick D. and Guo, An C. and others},
+  title   = {{DrugBank} 5.0: a major update to the {DrugBank} database for 2018},
+  journal = {Nucleic Acids Research},
+  volume  = {46},
+  number  = {D1},
+  pages   = {D1074--D1082},
+  year    = {2018}
+}
+
+@article{xiong2022ddinter,
+  author  = {Xiong, Guoli and Yang, Zhijiang and Yi, Jiacai and others},
+  title   = {{DDInter}: an online drug--drug interaction database towards improving clinical decision-making and patient safety},
+  journal = {Nucleic Acids Research},
+  volume  = {50},
+  number  = {D1},
+  pages   = {D1200--D1207},
+  year    = {2022}
+}
+
+@inproceedings{grover2016node2vec,
+  author    = {Grover, Aditya and Leskovec, Jure},
+  title     = {node2vec: Scalable Feature Learning for Networks},
+  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {855--864},
+  year      = {2016}
+}
+
+@article{lipinski2001,
+  author  = {Lipinski, Christopher A. and Lombardo, Franco and Dominy, Beryl W. and Feeney, Paul J.},
+  title   = {Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings},
+  journal = {Advanced Drug Delivery Reviews},
+  volume  = {46},
+  number  = {1--3},
+  pages   = {3--26},
+  year    = {2001}
+}
+
+@article{tatonetti2012,
+  author  = {Tatonetti, Nicholas P. and Ye, Patrick P. and Daneshjou, Roxana and Altman, Russ B.},
+  title   = {Data-driven prediction of drug effects and interactions},
+  journal = {Science Translational Medicine},
+  volume  = {4},
+  number  = {125},
+  pages   = {125ra31},
+  year    = {2012}
+}
+
+@inproceedings{menon2021logit,
+  author    = {Menon, Aditya Krishna and Jayasumana, Sadeep and Rawat, Ankit Singh and Jain, Himanshu and Veit, Andreas and Kumar, Sanjiv},
+  title     = {Long-tail learning via logit adjustment},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  note      = {arXiv:2007.07314}
+}
+
+@book{efron1993bootstrap,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall},
+  year      = {1993}
+}
+
+@inproceedings{jacob2018quant,
+  author    = {Jacob, Benoit and Kligys, Skirmantas and Chen, Bo and Zhu, Menglong and Tang, Matthew and Howard, Andrew and Adam, Hartwig and Kalenichenko, Dmitry},
+  title     = {Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {2704--2713},
+  year      = {2018}
+}
+
+@inproceedings{lewis2020,
+  author    = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title     = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2020},
+  note      = {arXiv:2005.11401}
+}
+
+@inproceedings{nielsen1994heuristic,
+  author    = {Nielsen, Jakob},
+  title     = {Enhancing the explanatory power of usability heuristics},
+  booktitle = {Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '94)},
+  pages     = {152--158},
+  year      = {1994}
+}
+
+@incollection{brooke1996sus,
+  author    = {Brooke, John},
+  title     = {{SUS}: A ``quick and dirty'' usability scale},
+  booktitle = {Usability Evaluation in Industry},
+  publisher = {Taylor \& Francis},
+  pages     = {189--194},
+  year      = {1996}
+}
+
+@inproceedings{paszke2019pytorch,
+  author    = {Paszke, Adam and Gross, Sam and Massa, Francisco and others},
+  title     = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  pages     = {8024--8035},
+  year      = {2019}
+}
+
+@inproceedings{wolf2020transformers,
+  author    = {Wolf, Thomas and Debut, Lysandre and Sanh, Victor and others},
+  title     = {Transformers: State-of-the-Art Natural Language Processing},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations},
+  pages     = {38--45},
+  year      = {2020}
+}

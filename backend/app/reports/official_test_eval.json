@@ -1,0 +1,300 @@
+{
+  "split": "official DDIExtraction-2013 test corpus (data/DDICorpus/Test)",
+  "device": "cpu",
+  "code_freeze_note": "Evaluation only. Live checkpoints not retrained or modified.",
+  "why": "defense_eval.py and trainer.py both score the 15% validation split of Train, which was also used for epoch selection. This file scores the held-out official test split.",
+  "test_sentences": 1299,
+  "train_sentences_used_for_fitting": 5929,
+  "checkpoints": {
+    "interaction": "C:\\Users\\a\\MedGuard-last\\backend\\app\\models\\checkpoints\\stage2_interaction_span.pt",
+    "severity": "C:\\Users\\a\\MedGuard-last\\backend\\app\\models\\checkpoints\\stage3_severity_span.pt"
+  },
+  "ddi_n": 5716,
+  "severity_n": 614,
+  "pair_overlap_interaction": {
+    "n_test": 5716,
+    "test_pairs_also_in_train": 1768,
+    "fraction": 0.3093,
+    "note": "Drug pairs recur across sentences in this corpus; the sentences themselves are disjoint."
+  },
+  "pair_overlap_severity": {
+    "n_test": 614,
+    "test_pairs_also_in_train": 39,
+    "fraction": 0.0635,
+    "note": "Drug pairs recur across sentences in this corpus; the sentences themselves are disjoint."
+  },
+  "rule_baseline_drugbank_edge": {
+    "definition": "DrugBank KG edge exists -> predict interaction; else no_interaction. Gold positive = DDI label != false.",
+    "n": 5716,
+    "edge_hits": 1723,
+    "gold_positives": 979,
+    "accuracy": 0.6113,
+    "macro_f1": 0.4616,
+    "binary_f1_interaction": 0.1776,
+    "per_class": {
+      "no_interaction": {
+        "precision": 0.8149,
+        "recall": 0.6869,
+        "f1": 0.7455,
+        "support": 4737
+      },
+      "interaction": {
+        "precision": 0.1393,
+        "recall": 0.2451,
+        "f1": 0.1776,
+        "support": 979
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "no_interaction",
+        "interaction"
+      ],
+      "matrix": [
+        [
+          3254,
+          1483
+        ],
+        [
+          739,
+          240
+        ]
+      ]
+    },
+    "note": "Rule baseline is binary. Neural model reports 5-class macro-F1; do not equate the two numbers directly."
+  },
+  "interaction_span": {
+    "macro_f1": 0.5951,
+    "accuracy": 0.8383,
+    "per_class": {
+      "false": {
+        "f1": 0.9103,
+        "support": 4737
+      },
+      "mechanism": {
+        "f1": 0.518,
+        "support": 302
+      },
+      "effect": {
+        "f1": 0.5245,
+        "support": 360
+      },
+      "advise": {
+        "f1": 0.6,
+        "support": 221
+      },
+      "int": {
+        "f1": 0.4228,
+        "support": 96
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "false",
+        "mechanism",
+        "effect",
+        "advise",
+        "int"
+      ],
+      "matrix": [
+        [
+          4207,
+          228,
+          173,
+          128,
+          1
+        ],
+        [
+          97,
+          194,
+          7,
+          4,
+          0
+        ],
+        [
+          122,
+          18,
+          209,
+          11,
+          0
+        ],
+        [
+          49,
+          4,
+          12,
+          156,
+          0
+        ],
+        [
+          31,
+          3,
+          36,
+          0,
+          26
+        ]
+      ]
+    },
+    "bootstrap": {
+      "n": 5716,
+      "macro_f1": 0.5951,
+      "ci95_low": 0.5665,
+      "ci95_high": 0.6222,
+      "note": "Bootstrap over this split predictions, not retraining seeds."
+    },
+    "sklearn_report": {
+      "false": {
+        "precision": 0.9336,
+        "recall": 0.8881,
+        "f1-score": 0.9103,
+        "support": 4737.0
+      },
+      "mechanism": {
+        "precision": 0.434,
+        "recall": 0.6424,
+        "f1-score": 0.518,
+        "support": 302.0
+      },
+      "effect": {
+        "precision": 0.4783,
+        "recall": 0.5806,
+        "f1-score": 0.5245,
+        "support": 360.0
+      },
+      "advise": {
+        "precision": 0.5217,
+        "recall": 0.7059,
+        "f1-score": 0.6,
+        "support": 221.0
+      },
+      "int": {
+        "precision": 0.963,
+        "recall": 0.2708,
+        "f1-score": 0.4228,
+        "support": 96.0
+      },
+      "accuracy": 0.8383,
+      "macro avg": {
+        "precision": 0.6661,
+        "recall": 0.6176,
+        "f1-score": 0.5951,
+        "support": 5716.0
+      },
+      "weighted avg": {
+        "precision": 0.8631,
+        "recall": 0.8383,
+        "f1-score": 0.8451,
+        "support": 5716.0
+      }
+    },
+    "meta": {
+      "span_both_found": 5293,
+      "n": 5716
+    }
+  },
+  "severity_span": {
+    "macro_f1": 0.459,
+    "accuracy": 0.5619,
+    "per_class": {
+      "safe": {
+        "f1": 0.7918,
+        "support": 307
+      },
+      "caution": {
+        "f1": 0.2241,
+        "support": 33
+      },
+      "warning": {
+        "f1": 0.4586,
+        "support": 191
+      },
+      "danger": {
+        "f1": 0.3615,
+        "support": 83
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "safe",
+        "caution",
+        "warning",
+        "danger"
+      ],
+      "matrix": [
+        [
+          213,
+          30,
+          21,
+          43
+        ],
+        [
+          1,
+          13,
+          6,
+          13
+        ],
+        [
+          17,
+          28,
+          72,
+          74
+        ],
+        [
+          0,
+          12,
+          24,
+          47
+        ]
+      ]
+    },
+    "bootstrap": {
+      "n": 614,
+      "macro_f1": 0.459,
+      "ci95_low": 0.4178,
+      "ci95_high": 0.4982,
+      "note": "Bootstrap over this split predictions, not retraining seeds."
+    },
+    "sklearn_report": {
+      "safe": {
+        "precision": 0.9221,
+        "recall": 0.6938,
+        "f1-score": 0.7918,
+        "support": 307.0
+      },
+      "caution": {
+        "precision": 0.1566,
+        "recall": 0.3939,
+        "f1-score": 0.2241,
+        "support": 33.0
+      },
+      "warning": {
+        "precision": 0.5854,
+        "recall": 0.377,
+        "f1-score": 0.4586,
+        "support": 191.0
+      },
+      "danger": {
+        "precision": 0.2655,
+        "recall": 0.5663,
+        "f1-score": 0.3615,
+        "support": 83.0
+      },
+      "accuracy": 0.5619,
+      "macro avg": {
+        "precision": 0.4824,
+        "recall": 0.5077,
+        "f1-score": 0.459,
+        "support": 614.0
+      },
+      "weighted avg": {
+        "precision": 0.6874,
+        "recall": 0.5619,
+        "f1-score": 0.5995,
+        "support": 614.0
+      }
+    },
+    "meta": {
+      "span_both_found": 582,
+      "n": 614
+    }
+  }
+}
