@@ -938,6 +938,8 @@ The four pair-disjoint validation sentences in Table~\ref{tab:sent} are quoted v
 
 \chapter{REPRODUCTION NOTES}
 
+The source code, tests, evaluation scripts, and the DDI Corpus are available at \url{https://github.com/Eng-AlaaHosny/MedGuard}. The trained checkpoints, \texttt{drugbank.db}, and \texttt{knowledge\_graph.pkl} are shared through the Google Drive folder linked in \texttt{CHECKPOINTS.md} of that repository.
+
 Start the web service from \texttt{backend/} with \texttt{python main.py}, which serves \texttt{http://127.0.0.1:8000/} (the first free port from 8000 is chosen, and the chosen address is printed at startup) and loads \texttt{stage3\_severity\_span.pt} for NER and severity and \texttt{stage2\_interaction\_span.pt} for interaction.
 
 The official test results of Section~\ref{sec:test} are reproduced by \texttt{python -m app.models.official\_test\_eval}, whose JSON report carries the confusion matrices from which the binary and majority-class baselines of Table~\ref{tab:main} are derived; the validation results, baselines, modality sensitivity, and latency of Sections~\ref{sec:fix} and~\ref{sec:sens} by \texttt{python -m app.models.defense\_eval}. Each writes a JSON report under \texttt{backend/app/reports/}, runs inference only, and modifies no checkpoint.
