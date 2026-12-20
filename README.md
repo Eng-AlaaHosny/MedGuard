@@ -334,7 +334,6 @@ All 22 pass in about 27 seconds on CPU. The tests cover the API, not the trainin
 MedGuard/
 ├── README.md
 ├── CHECKPOINTS.md                  # where to get the model weights
-├── MedGuard_FULL_AUDIT_AND_COVERAGE.txt  # where every reported number comes from
 ├── thesis/                         # report source (main.tex, references.bib, figures)
 └── backend/
     ├── main.py                     # FastAPI entry point; loads models and graph at start-up
