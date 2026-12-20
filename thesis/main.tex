@@ -712,7 +712,7 @@ MedGuard exposes four typed FastAPI endpoints: \texttt{POST /api/analyze}, retur
 
 When a user selects names without supplying a clinical sentence, the frontend wraps them in the template ``The combination of X and Y may result in a drug interaction.'' On this template path only, if both drugs resolve in the graph and share no DrugBank edge, the interface reports ``No interaction found'' and states that absence from the database is not proof of safety, while raw model probabilities stay visible in the technical panel. If either drug fails to resolve, no severity verdict is shown at all: the medicine is reported as unrecognised, since a prediction about an unknown compound carries no meaning. A sentence supplied by the user is never overridden. Figure~\ref{fig:inference} traces a request from the two selected medicines to the response, including these rules.
 
-Multi-drug results are ordered highest risk first, and the interface separates the model's interaction and severity predictions from DrugBank's reference text while reporting which modalities were available for each drug (Figure~\ref{fig:ui}). 
+Multi-drug results are ordered highest risk first, and the interface separates the model's interaction and severity predictions from DrugBank's reference text while reporting which modalities were available for each drug in a collapsible technical panel. Figure~\ref{fig:ui} shows the checker on one pair.
 
 The picker offers a curated catalogue of 2{,}157 DrugBank compounds in 61 categories, chosen for convenience only; categories never enter the model. Coverage of the catalogue is high but not complete: 2{,}148 of 2{,}156 resolved names (99.6\%) have a graph embedding and 2{,}145 (99.5\%) have Lipinski descriptors, and a missing vector is zero-filled and reported in the trace.
 
@@ -725,8 +725,8 @@ The picker offers a curated catalogue of 2{,}157 DrugBank compounds in 61 catego
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.76\textwidth]{fig_ui.png}
-\caption{MedGuard interaction checker on Warfarin and Aspirin: (a) selected pair and verdict card showing the model's \emph{danger} severity rating, \emph{advise} interaction type, and DrugBank summary; (b) expanded provenance and modality-coverage panel separating the model prediction from DrugBank reference evidence and confirming text, graph, and Lipinski inputs for both drugs.}
+\includegraphics[width=0.62\textwidth]{fig_ui.png}
+\caption{MedGuard interaction checker on Warfarin and Aspirin: the selected pair, the model's \emph{danger} severity verdict with its \emph{advise} interaction type and recommended action, and the short DrugBank explanation. Model probabilities, modality coverage, and the step-by-step trace are kept in a collapsed technical panel below the verdict.}
 \label{fig:ui}
 \end{figure}
 
