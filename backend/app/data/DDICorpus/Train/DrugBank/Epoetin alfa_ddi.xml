@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:24a228852e437f729df653eda6c0c8947f82642422bde671fe5b395e37e53c20
-size 357
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d496">
+    <sentence id="DDI-DrugBank.d496.s0" text="No evidence of interaction of PROCRIT with other drugs was observed in the course of clinical trials.">
+        <entity id="DDI-DrugBank.d496.s0.e0" charOffset="30-36"
+            type="brand" text="PROCRIT"/>
+    </sentence>
+</document>

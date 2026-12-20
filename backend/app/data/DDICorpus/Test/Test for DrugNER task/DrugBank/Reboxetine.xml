@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:fa0c59029f0fc998907ec5dfc9efa33f79fe5aaa375b896899966be945654f33
-size 313
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d719">
+    <sentence id="DDI-DrugBank.d719.s0" text="Combined usage of MAO inhibitors should be avoided">
+        <entity id="DDI-DrugBank.d719.s0.e0" charOffset="18-31"
+            type="group" text="MAO inhibitors"/>
+    </sentence>
+</document>

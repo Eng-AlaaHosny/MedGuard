@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:8d04594ab0e42a29372fc830b3286ec8673cf0c469087ec3e2f1f848b790e38b
-size 634
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d444">
+    <sentence id="DDI-DrugBank.d444.s0" text="The use of FLUDARA FOR INJECTION in combination with pentostatin is not recommended due to the risk of severe pulmonary toxicity.">
+        <entity id="DDI-DrugBank.d444.s0.e0" charOffset="11-17"
+            type="brand" text="FLUDARA"/>
+        <entity id="DDI-DrugBank.d444.s0.e1" charOffset="53-63"
+            type="drug" text="pentostatin"/>
+        <pair id="DDI-DrugBank.d444.s0.p0" e1="DDI-DrugBank.d444.s0.e0"
+            e2="DDI-DrugBank.d444.s0.e1" ddi="true" type="advise"/>
+    </sentence>
+</document>

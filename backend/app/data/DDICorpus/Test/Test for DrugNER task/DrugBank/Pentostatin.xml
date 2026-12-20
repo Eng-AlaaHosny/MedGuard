@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:cb81d4bf235a3644e77f60ce4ff208cec91892b0e7bd8aecab220114fa3373c8
-size 557
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d594">
+    <sentence id="DDI-DrugBank.d594.s0" text="Interactions with cylcopholsphamide, fludarabine and vidarabine">
+        <entity id="DDI-DrugBank.d594.s0.e0" charOffset="37-47"
+            type="drug" text="fludarabine"/>
+        <entity id="DDI-DrugBank.d594.s0.e1" charOffset="53-62"
+            type="drug" text="vidarabine"/>
+        <pair id="DDI-DrugBank.d594.s0.p0" e1="DDI-DrugBank.d594.s0.e0"
+            e2="DDI-DrugBank.d594.s0.e1" ddi="false"/>
+    </sentence>
+</document>

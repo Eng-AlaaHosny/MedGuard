@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:6335660bb90072da9a12715b86706b3a04a4aba63915b7918763db1c090f7d52
-size 323
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d534">
+    <sentence id="DDI-DrugBank.d534.s0" text="No formal drug interaction studies of Aranesp  have been performed.">
+        <entity id="DDI-DrugBank.d534.s0.e0" charOffset="38-44"
+            type="brand" text="Aranesp"/>
+    </sentence>
+</document>

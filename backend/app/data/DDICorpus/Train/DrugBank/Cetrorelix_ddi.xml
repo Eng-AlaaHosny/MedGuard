@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4bc090cb9069e6e853dc869e033a70ecd027b578967cbb2de75bb028d06a1376
-size 329
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d540">
+    <sentence id="DDI-DrugBank.d540.s0" text="No formal drug interaction studies have been performed with Cetrotide .">
+        <entity id="DDI-DrugBank.d540.s0.e0" charOffset="60-68"
+            type="brand" text="Cetrotide"/>
+    </sentence>
+</document>

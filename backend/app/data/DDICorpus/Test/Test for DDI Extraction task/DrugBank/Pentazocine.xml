@@ -1,3 +1,17 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:cd3c216c80f030e15f19e959cf62a43b36a53a1785760f217bceac2067b9c170
-size 1033
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d757">
+    <sentence id="DDI-DrugBank.d757.s0" text="Usage with Alcohol: Due to the potential for increased CNS depressants effects, alcohol should be used with caution in patients who are currently receiving pentazocine.">
+        <entity id="DDI-DrugBank.d757.s0.e0" charOffset="11-17"
+            type="drug" text="Alcohol"/>
+        <entity id="DDI-DrugBank.d757.s0.e1" charOffset="80-86"
+            type="drug" text="alcohol"/>
+        <entity id="DDI-DrugBank.d757.s0.e2" charOffset="156-166"
+            type="drug" text="pentazocine"/>
+        <pair id="DDI-DrugBank.d757.s0.p0" e1="DDI-DrugBank.d757.s0.e0"
+            e2="DDI-DrugBank.d757.s0.e1" ddi="false"/>
+        <pair id="DDI-DrugBank.d757.s0.p1" e1="DDI-DrugBank.d757.s0.e0"
+            e2="DDI-DrugBank.d757.s0.e2" ddi="false"/>
+        <pair id="DDI-DrugBank.d757.s0.p2" e1="DDI-DrugBank.d757.s0.e1"
+            e2="DDI-DrugBank.d757.s0.e2" ddi="true" type="advise"/>
+    </sentence>
+</document>

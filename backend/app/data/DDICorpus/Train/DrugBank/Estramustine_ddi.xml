@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:82a0c1924e85a32104d189ff48f02c4a5916ab82f0b82b84a0259eae25cc70c6
-size 590
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d481">
+    <sentence id="DDI-DrugBank.d481.s0" text="Milk, milk products, and calcium-rich foods or drugs may impair the absorption of EMCYT.">
+        <entity id="DDI-DrugBank.d481.s0.e0" charOffset="25-31"
+            type="drug" text="calcium"/>
+        <entity id="DDI-DrugBank.d481.s0.e1" charOffset="82-86"
+            type="brand" text="EMCYT"/>
+        <pair id="DDI-DrugBank.d481.s0.p0" e1="DDI-DrugBank.d481.s0.e0"
+            e2="DDI-DrugBank.d481.s0.e1" ddi="true" type="mechanism"/>
+    </sentence>
+</document>

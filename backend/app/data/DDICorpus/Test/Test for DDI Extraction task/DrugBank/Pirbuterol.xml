@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:10f581cca133979612cbc4b6663ae29ac1934f74a95023b6d2c5aa5cea1c4d49
-size 709
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d635">
+    <sentence id="DDI-DrugBank.d635.s0" text="Other short-acting beta adrenergic aerosol bronchodilators should not be used concomitantly with MAXAIR AUTOHALER because they may have additive effects.">
+        <entity id="DDI-DrugBank.d635.s0.e0" charOffset="6-57"
+            type="group" text="short-acting beta adrenergic aerosol bronchodilators"/>
+        <entity id="DDI-DrugBank.d635.s0.e1" charOffset="97-112"
+            type="brand" text="MAXAIR AUTOHALER"/>
+        <pair id="DDI-DrugBank.d635.s0.p0" e1="DDI-DrugBank.d635.s0.e0"
+            e2="DDI-DrugBank.d635.s0.e1" ddi="true" type="advise"/>
+    </sentence>
+</document>

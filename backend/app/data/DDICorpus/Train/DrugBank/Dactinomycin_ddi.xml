@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:ad0f80bd0ac7624fb25c8694681adabab0abdecf58c96fb9d230624035fce7c1
-size 642
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d294">
+    <sentence id="DDI-DrugBank.d294.s0" text="Drug/LaboratoryTest Interactions Dactinomycin may interfere with bioassay procedures for the determination of antibacterial drug levels.">
+        <entity id="DDI-DrugBank.d294.s0.e0" charOffset="33-44"
+            type="drug" text="Dactinomycin"/>
+        <entity id="DDI-DrugBank.d294.s0.e1" charOffset="110-127"
+            type="group" text="antibacterial drug"/>
+        <pair id="DDI-DrugBank.d294.s0.p0" e1="DDI-DrugBank.d294.s0.e0"
+            e2="DDI-DrugBank.d294.s0.e1" ddi="false"/>
+    </sentence>
+</document>

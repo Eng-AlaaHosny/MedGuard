@@ -1,3 +1,8 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4adef660c0b842a694a08aa337768206487f11bbe762e9c63d6bfcd6957df55f
-size 465
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d182">
+    <sentence id="DDI-DrugBank.d182.s0" text="No clinical drug interaction studies have been conducted."/>
+    <sentence id="DDI-DrugBank.d182.s1" text="However, in a single in vivo rodent study denileukin diftitox had no effect on P450 levels.">
+        <entity id="DDI-DrugBank.d182.s1.e0" charOffset="42-60"
+            type="drug" text="denileukin diftitox"/>
+    </sentence>
+</document>

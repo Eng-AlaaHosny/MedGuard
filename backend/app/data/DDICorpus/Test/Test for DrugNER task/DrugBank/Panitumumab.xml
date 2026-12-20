@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b883ad0a2863fc7d4d0760705f2e0f754dc5c717a2ae514cad3802d72fc2f031
-size 331
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d708">
+    <sentence id="DDI-DrugBank.d708.s0" text="No formal drug-drug interaction studies have been conducted with Vectibix.">
+        <entity id="DDI-DrugBank.d708.s0.e0" charOffset="65-72"
+            type="brand" text="Vectibix"/>
+    </sentence>
+</document>

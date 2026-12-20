@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:214002219ee3f78c180b20344abd1f01ad8b1fa1eea772a56c95b0c995c0df9c
-size 308
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d92">
+    <sentence id="DDI-DrugBank.d92.s0" text="No well-known drug interactions with glutamic acid">
+        <entity id="DDI-DrugBank.d92.s0.e0" charOffset="37-49"
+            type="drug" text="glutamic acid"/>
+    </sentence>
+</document>

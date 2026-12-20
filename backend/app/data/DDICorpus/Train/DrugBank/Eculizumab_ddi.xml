@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:bc92c02618ccaa237f632ec315eb7c4d6651d349584a5b0f07d8a5ffe30bc08c
-size 315
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d49">
+    <sentence id="DDI-DrugBank.d49.s0" text="Drug interaction studies have not been performed with Soliris.">
+        <entity id="DDI-DrugBank.d49.s0.e0" charOffset="54-60"
+            type="brand" text="Soliris"/>
+    </sentence>
+</document>

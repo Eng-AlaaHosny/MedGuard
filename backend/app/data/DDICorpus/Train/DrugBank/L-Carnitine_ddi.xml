@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:371346035092b8700c8ede3f1dce4145899116b7e19dd03e375c1cb386273295
-size 289
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d539">
+    <sentence id="DDI-DrugBank.d539.s0" text="Interacts with valproic acid">
+        <entity id="DDI-DrugBank.d539.s0.e0" charOffset="15-27"
+            type="drug" text="valproic acid"/>
+    </sentence>
+</document>

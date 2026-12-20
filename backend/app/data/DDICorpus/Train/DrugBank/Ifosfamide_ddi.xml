@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:b638219583622286fca463f27aaa0e12d704407dd81dc699626d3b8be4b66be2
-size 723
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d515">
+    <sentence id="DDI-DrugBank.d515.s0" text="The physician should be alert for possible combined drug actions, desirable or undesirable, involving ifosfamide even though ifosfamide has been used successfully concurrently with other drugs, including other cytotoxic drugs.">
+        <entity id="DDI-DrugBank.d515.s0.e0" charOffset="102-111"
+            type="drug" text="ifosfamide"/>
+        <entity id="DDI-DrugBank.d515.s0.e1" charOffset="125-134"
+            type="drug" text="ifosfamide"/>
+        <pair id="DDI-DrugBank.d515.s0.p0" e1="DDI-DrugBank.d515.s0.e0"
+            e2="DDI-DrugBank.d515.s0.e1" ddi="false"/>
+    </sentence>
+</document>

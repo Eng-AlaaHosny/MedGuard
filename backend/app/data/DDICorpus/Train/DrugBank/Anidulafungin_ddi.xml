@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3ff1984d6d5e6d5b07f25a625cdc0faf2c79becc4c939ac5056aeb3b1764b188
-size 387
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d445">
+    <sentence id="DDI-DrugBank.d445.s0" text="No clinically relevant drug-drug interactions have been observed with drugs likely to be co-administered with anidulafungin.">
+        <entity id="DDI-DrugBank.d445.s0.e0" charOffset="110-122"
+            type="drug" text="anidulafungin"/>
+    </sentence>
+</document>

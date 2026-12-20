@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:0d697e3181f935784ca79237eaaf8c1e89808c19b1eb09aec7f80a077f378078
-size 663
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d134">
+    <sentence id="DDI-DrugBank.d134.s0" text="There are no known drug interactions with LEUSTATIN Injection.">
+        <entity id="DDI-DrugBank.d134.s0.e0" charOffset="42-50"
+            type="brand" text="LEUSTATIN"/>
+    </sentence>
+    <sentence id="DDI-DrugBank.d134.s1" text="Caution should be exercised if LEUSTATIN Injection is administered before, after, or in conjunction with other drugs known to cause immunosuppression or myelosuppression.">
+        <entity id="DDI-DrugBank.d134.s1.e0" charOffset="31-39"
+            type="brand" text="LEUSTATIN"/>
+    </sentence>
+</document>

@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:544276b74da82551df8a769d2dab0c2d016039584c456c1e5a7ad7ae18d0f3a7
-size 762
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d218">
+    <sentence id="DDI-DrugBank.d218.s0" text="No pharmacokinetic-based drug-drug interaction studies have been conducted with SYNAREL.">
+        <entity id="DDI-DrugBank.d218.s0.e0" charOffset="80-86"
+            type="brand" text="SYNAREL"/>
+    </sentence>
+    <sentence id="DDI-DrugBank.d218.s1" text="However, because nafarelin acetate is a peptide that is primarily degraded by peptidase and not by cytochrome P-450 enzymes, and the drug is only about 80% bound to plasma proteins at 4 C, drug interactions would not be expected to occur.">
+        <entity id="DDI-DrugBank.d218.s1.e0" charOffset="17-33"
+            type="drug" text="nafarelin acetate"/>
+    </sentence>
+</document>

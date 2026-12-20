@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:c000d40e57864efe14456dc1bc6d1c976c61e9b096f22f719baf869a3f679328
-size 355
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d729">
+    <sentence id="DDI-DrugBank.d729.s0" text="Potential drug interactions between OXISTAT and other drugs have not been systematically evaluated.">
+        <entity id="DDI-DrugBank.d729.s0.e0" charOffset="36-42"
+            type="brand" text="OXISTAT"/>
+    </sentence>
+</document>

@@ -1,3 +1,7 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:05e54e50e63c2499da11d1f81b97de36e29de3a8acf1dd3ffb990ebe9d500abb
-size 337
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d778">
+    <sentence id="DDI-DrugBank.d778.s0" text="No data are available regarding interaction of BILTRICIDE    with other drugs.">
+        <entity id="DDI-DrugBank.d778.s0.e0" charOffset="47-56"
+            type="brand" text="BILTRICIDE"/>
+    </sentence>
+</document>

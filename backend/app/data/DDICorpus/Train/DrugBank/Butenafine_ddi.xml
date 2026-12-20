@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:42ccfa9726552c8429124c2fa0f7f99d1ac4259e82e79d6fe0f7b3d9b226571e
-size 619
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d80">
+    <sentence id="DDI-DrugBank.d80.s0" text="Potential drug interactions between Mentax (butenafine HCl cream) Cream, 1%, and other drugs have not been systematically evaluated.">
+        <entity id="DDI-DrugBank.d80.s0.e0" charOffset="36-41"
+            type="brand" text="Mentax"/>
+        <entity id="DDI-DrugBank.d80.s0.e1" charOffset="44-57"
+            type="drug" text="butenafine HCl"/>
+        <pair id="DDI-DrugBank.d80.s0.p0" e1="DDI-DrugBank.d80.s0.e0"
+            e2="DDI-DrugBank.d80.s0.e1" ddi="false"/>
+    </sentence>
+</document>
