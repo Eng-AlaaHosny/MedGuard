@@ -15,6 +15,7 @@ patient-app/dist/
 .env
 .DS_Store
 *.xml
+!backend/app/data/DDICorpus/**/*.xml
 .venv/
 **/.venv/
 backend/.venv/

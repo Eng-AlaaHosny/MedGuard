@@ -236,14 +236,14 @@ Responses include a `tool_trace`, so you can see what was called.
 
 ## Training from scratch
 
-Run everything from `backend/`. The raw datasets are not in the repository, so first place them as shown:
+Run everything from `backend/`. The DDI Corpus, DDInter tables and Lipinski table are in the repository. The DrugBank XML cannot be redistributed, so `drugbank.db` and `knowledge_graph.pkl` are provided on Drive instead (see [`CHECKPOINTS.md`](CHECKPOINTS.md)). Rebuilding them from scratch needs the XML from [go.drugbank.com](https://go.drugbank.com) (free academic account), placed as shown:
 
 | Asset | Path | Purpose |
 |---|---|---|
-| DDI Corpus (SemEval-2013 Task 9) XML | `app/data/DDICorpus/` | Stages 1–3 sentences and labels |
-| DrugBank 5.0 XML | `app/data/drugbank_full.xml/full database.xml` | `drugbank.db` and the graph |
-| DDInter CSVs | `app/data/ddinter_code_*.csv` | Severity labels (included) |
-| Lipinski table | `app/data/DB_compounds_lipinski.csv` | Chemistry features (included) |
+| DDI Corpus (SemEval-2013 Task 9) XML | `app/data/DDICorpus/` (included) | Stages 1–3 sentences and labels |
+| DrugBank 5.0 XML | `app/data/drugbank_full.xml/full database.xml` (not included) | `drugbank.db` and the graph |
+| DDInter CSVs | `app/data/ddinter_code_*.csv` (included) | Severity labels |
+| Lipinski table | `app/data/DB_compounds_lipinski.csv` (included) | Chemistry features |
 
 ```bash
 # 1. DrugBank XML -> SQLite
